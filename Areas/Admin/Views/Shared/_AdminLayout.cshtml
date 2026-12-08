@@ -1,0 +1,234 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using KolevMetal.Entities
+
+@inject UserManager<ApplicationUser> UserManager
+
+@{
+    var currentUser = await UserManager.GetUserAsync(User);
+}
+
+<!DOCTYPE html>
+
+<html lang="bg">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - Колев Метал Admin
+    </title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/admin.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- SIDEBAR -->
+
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <a asp-area="Admin"
+               asp-controller="Dashboard"
+               asp-action="Index"
+               class="admin-brand">
+
+                КОЛЕВ <strong>МЕТАЛ</strong>
+
+                <span>ADMINISTRATION</span>
+
+            </a>
+
+            <div class="admin-menu-label">
+                УПРАВЛЕНИЕ
+            </div>
+
+            <nav class="admin-navigation">
+
+                <a asp-area="Admin"
+                   asp-controller="Dashboard"
+                   asp-action="Index"
+                   class="admin-nav-link active">
+
+                    <i class="bi bi-grid"></i>
+
+                    <span>Табло</span>
+
+                </a>
+
+                <span class="admin-nav-link disabled">
+                    <i class="bi bi-box-seam"></i>
+                    <span>Продукти</span>
+                </span>
+
+                <span class="admin-nav-link disabled">
+                    <i class="bi bi-collection"></i>
+                    <span>Категории</span>
+                </span>
+
+                <span class="admin-nav-link disabled">
+                    <i class="bi bi-cart3"></i>
+                    <span>Поръчки</span>
+                </span>
+
+                <span class="admin-nav-link disabled">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>Запитвания</span>
+                </span>
+
+                <span class="admin-nav-link disabled">
+                    <i class="bi bi-images"></i>
+                    <span>Галерия</span>
+                </span>
+
+                <span class="admin-nav-link disabled">
+                    <i class="bi bi-tools"></i>
+                    <span>Услуги</span>
+                </span>
+
+                <span class="admin-nav-link disabled">
+                    <i class="bi bi-envelope"></i>
+                    <span>Съобщения</span>
+                </span>
+
+                <span class="admin-nav-link disabled">
+                    <i class="bi bi-people"></i>
+                    <span>Потребители</span>
+                </span>
+
+                <span class="admin-nav-link disabled">
+                    <i class="bi bi-star"></i>
+                    <span>Отзиви</span>
+                </span>
+
+                <span class="admin-nav-link disabled">
+                    <i class="bi bi-gear"></i>
+                    <span>Настройки</span>
+                </span>
+
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index"
+                   class="admin-nav-link">
+
+                    <i class="bi bi-box-arrow-up-right"></i>
+
+                    <span>Към сайта</span>
+
+                </a>
+
+                <form asp-area="Identity"
+                      asp-page="/Account/Logout"
+                      asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                      method="post">
+
+                    <button type="submit"
+                            class="admin-logout">
+
+                        <i class="bi bi-box-arrow-right"></i>
+
+                        Изход
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="admin-main">
+
+            <header class="admin-topbar">
+
+                <div class="admin-topbar-left">
+
+                    <button type="button"
+                            id="adminMenuToggle"
+                            class="admin-menu-toggle"
+                            aria-label="Отвори меню"
+                            aria-controls="adminSidebar"
+                            aria-expanded="false">
+
+                        <i class="bi bi-list"></i>
+
+                    </button>
+
+                    <span>Административен панел</span>
+
+                </div>
+
+                <div class="admin-user">
+
+                    <div class="admin-user-icon">
+
+                        <i class="bi bi-person"></i>
+
+                    </div>
+
+                    <div class="admin-user-info">
+
+                        <strong>
+                            @currentUser?.FirstName
+                            @currentUser?.LastName
+                        </strong>
+
+                        <span>Администратор</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <main class="admin-content">
+
+                @RenderBody()
+
+            </main>
+
+            <footer class="admin-footer">
+
+                © @DateTime.Now.Year Колев Метал
+                — Административна система
+
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script src="~/js/admin.js"
+            asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

@@ -6955,3 +6955,71 @@ body:has(.inquiry-section) .main-navbar {
         width: 20px;
     }
 }
+
+/* ADMIN ACCOUNT LINK */
+
+.km-account-menu .km-admin-link {
+    color: #ff6a00;
+    font-weight: 600;
+}
+
+    .km-account-menu .km-admin-link:hover {
+        background: rgba(255, 106, 0, .08);
+        color: #ff6a00;
+    }
+
+/* ACCESS DENIED PAGE */
+
+.km-access-denied {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px 70px;
+    background: #080808;
+}
+
+.km-access-denied-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 50px 30px;
+    text-align: center;
+    background: #111111;
+    border: 1px solid #292929;
+}
+
+.km-access-denied-icon {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    color: #ff6a00;
+    background: rgba(255, 106, 0, .06);
+    border: 1px solid rgba(255, 106, 0, .2);
+    border-radius: 50%;
+}
+
+.km-access-code {
+    display: block;
+    color: #ff6a00;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.km-access-denied-card h1 {
+    color: #ffffff;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.km-access-denied-card p {
+    color: #999999;
+    font-size: .95rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}

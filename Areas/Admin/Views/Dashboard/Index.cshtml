@@ -1,0 +1,289 @@
+﻿@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Табло";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">
+            КОЛЕВ МЕТАЛ / УПРАВЛЕНИЕ
+        </span>
+
+        <h1>Административно табло</h1>
+
+        <p>Обобщение на дейността на Вашия сайт.</p>
+
+    </div>
+
+    <div class="admin-current-date">
+
+        <i class="bi bi-calendar3"></i>
+
+        @DateTime.Now.ToString("dd.MM.yyyy") г.
+
+    </div>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="admin-stats-grid">
+
+    <article class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-cart3"></i>
+        </div>
+
+        <span>Общо поръчки</span>
+
+        <strong>@Model.OrdersCount</strong>
+
+        <small>
+            @Model.PendingOrdersCount очакват потвърждение
+        </small>
+
+    </article>
+
+    <article class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-file-earmark-text"></i>
+        </div>
+
+        <span>Индивидуални запитвания</span>
+
+        <strong>@Model.InquiriesCount</strong>
+
+        <small>
+            @Model.NewInquiriesCount нови запитвания
+        </small>
+
+    </article>
+
+    <article class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-box-seam"></i>
+        </div>
+
+        <span>Продукти</span>
+
+        <strong>@Model.ProductsCount</strong>
+
+        <small>
+            @Model.CategoriesCount категории
+        </small>
+
+    </article>
+
+    <article class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-envelope"></i>
+        </div>
+
+        <span>Непрочетени съобщения</span>
+
+        <strong>@Model.UnreadMessagesCount</strong>
+
+        <small>Контактна форма</small>
+
+    </article>
+
+    <article class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-people"></i>
+        </div>
+
+        <span>Регистрирани потребители</span>
+
+        <strong>@Model.UsersCount</strong>
+
+        <small>Всички акаунти</small>
+
+    </article>
+
+    <article class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-currency-euro"></i>
+        </div>
+
+        <span>Завършени поръчки</span>
+
+        <strong>
+            @Model.CompletedOrdersAmount.ToString("F2") €
+        </strong>
+
+        <small>Обща стойност</small>
+
+    </article>
+
+</div>
+
+
+<!-- RECENT ACTIVITY -->
+
+<div class="admin-dashboard-grid">
+
+    <!-- ORDERS -->
+
+    <section class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <div>
+
+                <h2>Последни поръчки</h2>
+
+                <p>Последните 5 създадени поръчки</p>
+
+            </div>
+
+            <i class="bi bi-cart3"></i>
+
+        </div>
+
+        @if (!Model.RecentOrders.Any())
+        {
+            <div class="admin-empty">
+
+                Няма създадени поръчки.
+
+            </div>
+        }
+        else
+        {
+            <div class="admin-table-wrapper">
+
+                <table class="admin-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Поръчка</th>
+                            <th>Клиент</th>
+                            <th>Стойност</th>
+                            <th>Статус</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var order in Model.RecentOrders)
+                        {
+                            <tr>
+
+                                <td>
+
+                                    <strong>#@order.Id</strong>
+
+                                    <small>
+                                        @order.CreatedOn.ToString("dd.MM.yyyy")
+                                    </small>
+
+                                </td>
+
+                                <td>@order.CustomerName</td>
+
+                                <td class="admin-price">
+
+                                    @order.TotalAmount.ToString("F2") €
+
+                                </td>
+
+                                <td>
+
+                                    <span class="admin-status status-@order.Status.ToString().ToLowerInvariant()">
+
+                                        @order.StatusName
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+
+    </section>
+
+
+    <!-- INQUIRIES -->
+
+    <section class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <div>
+
+                <h2>Последни запитвания</h2>
+
+                <p>Последните 5 индивидуални проекта</p>
+
+            </div>
+
+            <i class="bi bi-file-earmark-text"></i>
+
+        </div>
+
+        @if (!Model.RecentInquiries.Any())
+        {
+            <div class="admin-empty">
+
+                Няма изпратени запитвания.
+
+            </div>
+        }
+        else
+        {
+            @foreach (var inquiry in Model.RecentInquiries)
+            {
+                <article class="admin-inquiry-row">
+
+                    <div class="admin-inquiry-info">
+
+                        <span class="admin-inquiry-number">
+                            KM-INQ-@inquiry.Id.ToString("D6")
+                        </span>
+
+                        <h3>@inquiry.Subject</h3>
+
+                        <p>
+                            @inquiry.CustomerName
+                            ·
+                            @inquiry.ServiceName
+                        </p>
+
+                        <small>
+                            @inquiry.CreatedOn.ToString("dd.MM.yyyy")
+                        </small>
+
+                    </div>
+
+                    <span class="admin-status status-@inquiry.Status.ToString().ToLowerInvariant()">
+
+                        @inquiry.StatusName
+
+                    </span>
+
+                </article>
+            }
+        }
+
+    </section>
+
+</div>

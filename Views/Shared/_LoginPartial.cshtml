@@ -88,6 +88,23 @@
                     </a>
 
                 </li>
+                @if (User.IsInRole("Admin"))
+                {
+                    <li>
+                        <hr class="dropdown-divider" />
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item km-admin-link"
+                           asp-area="Admin"
+                           asp-controller="Dashboard"
+                           asp-action="Index">
+
+                            Административен панел →
+
+                        </a>
+                    </li>
+                }
 
                 <li>
                     <hr class="dropdown-divider" />
