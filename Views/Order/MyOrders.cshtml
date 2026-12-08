@@ -1,0 +1,165 @@
+﻿@model IEnumerable<KolevMetal.ViewModels.Order.OrderHistoryViewModel>
+
+@{
+    ViewData["Title"] = "Моите поръчки";
+}
+
+<section class="order-history-section">
+
+    <div class="container">
+
+        <div class="checkout-heading reveal-up">
+
+            <span class="products-heading-line"></span>
+
+            <h1>МОИТЕ ПОРЪЧКИ</h1>
+
+            <span class="products-heading-line"></span>
+
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="cart-empty reveal-up">
+
+                <div class="cart-empty-icon">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="36"
+                         height="36"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <rect x="4" y="3"
+                              width="16" height="18"
+                              rx="2" />
+
+                        <path d="M8 8h8M8 12h8M8 16h5" />
+
+                    </svg>
+
+                </div>
+
+                <h2>Все още нямате поръчки</h2>
+
+                <p>
+                    Тук ще откриете информация за всички
+                    поръчки, направени през Вашия профил.
+                </p>
+
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="km-btn km-btn-primary">
+
+                    РАЗГЛЕДАЙ ПРОДУКТИТЕ →
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="order-history-list">
+
+                @foreach (var order in Model)
+                {
+                    <article class="order-history-card reveal-up">
+
+                        <div class="order-history-header">
+
+                            <div>
+
+                                <span class="order-history-label">
+                                    НОМЕР НА ПОРЪЧКА
+                                </span>
+
+                                <h2>@order.OrderNumber</h2>
+
+                                <span class="order-history-date">
+
+                                    @order.CreatedOn.ToString("dd.MM.yyyy") г.
+
+                                </span>
+
+                            </div>
+
+                            <span class="order-status @order.StatusCssClass">
+
+                                @order.StatusName
+
+                            </span>
+
+                        </div>
+
+                        <div class="order-history-items">
+
+                            @foreach (var item in order.Items)
+                            {
+                                <div class="order-history-item">
+
+                                    <div>
+
+                                        <h3>@item.ProductName</h3>
+
+                                        <span>
+
+                                            @item.Quantity бр. ×
+                                            @item.UnitPrice.ToString("F2") €
+
+                                        </span>
+
+                                    </div>
+
+                                    <strong>
+
+                                        @item.TotalPrice.ToString("F2") €
+
+                                    </strong>
+
+                                </div>
+                            }
+
+                        </div>
+
+                        <div class="order-history-footer">
+
+                            <div>
+
+                                <span class="order-history-label">
+
+                                    ОБЩО · @order.TotalQuantity бр.
+
+                                </span>
+
+                                <div class="order-history-total">
+
+                                    @order.TotalAmount.ToString("F2") €
+
+                                </div>
+
+                            </div>
+
+                            <a asp-controller="Order"
+                               asp-action="Details"
+                               asp-route-id="@order.Id"
+                               class="order-details-link">
+
+                                ВИЖ ПОРЪЧКАТА →
+
+                            </a>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</section>

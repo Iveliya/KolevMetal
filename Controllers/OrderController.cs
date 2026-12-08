@@ -8,24 +8,29 @@ using KolevMetal.ViewModels.Cart;
 using KolevMetal.ViewModels.Order;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 
 namespace KolevMetal.Controllers
 {
     public class OrderController : Controller
     {
         private readonly ApplicationDbContext context;
-
+        private readonly UserManager<ApplicationUser> userManager;
         private const string CartKey = "ShoppingCart";
         private const string SuccessKey = "LastSuccessfulOrder";
 
-        public OrderController(ApplicationDbContext context)
+        public OrderController(
+    ApplicationDbContext context,
+    UserManager<ApplicationUser> userManager)
         {
             this.context = context;
+            this.userManager = userManager;
         }
 
         // GET: Checkout
         [HttpGet]
-        public IActionResult Checkout()
+        public async Task<IActionResult> Checkout()
         {
             var cart = GetCart();
 
@@ -38,6 +43,21 @@ namespace KolevMetal.Controllers
             {
                 Cart = cart
             };
+
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                var user = await userManager.GetUserAsync(User);
+
+                if (user != null)
+                {
+                    model.CustomerName =
+                        $"{user.FirstName} {user.LastName}";
+
+                    model.Email = user.Email ?? string.Empty;
+
+                    model.Phone = user.PhoneNumber ?? string.Empty;
+                }
+            }
 
             return View(model);
         }
@@ -221,6 +241,91 @@ namespace KolevMetal.Controllers
             }
 
             return View(model);
+        }
+        // GET: MyOrders
+        [HttpGet]
+        [Authorize]
+        public async Task<IActionResult> MyOrders()
+        {
+            var userId = userManager.GetUserId(User);
+
+            if (userId == null)
+            {
+                return Challenge();
+            }
+
+            var orders = await context.Orders
+                .AsNoTracking()
+                .Where(o => o.UserId == userId)
+                .OrderByDescending(o => o.CreatedOn)
+                .Select(o => new OrderHistoryViewModel
+                {
+                    Id = o.Id,
+                    OrderNumber = o.OrderNumber,
+                    CreatedOn = o.CreatedOn,
+                    TotalAmount = o.TotalAmount,
+                    Status = o.Status,
+
+                    Items = o.OrderItems
+                        .Select(i => new OrderItemViewModel
+                        {
+                            ProductName = i.ProductName,
+                            Quantity = i.Quantity,
+                            UnitPrice = i.UnitPrice
+                        })
+                        .ToList()
+                })
+                .ToListAsync();
+
+            return View(orders);
+        }
+
+
+        // GET: Details
+        [HttpGet]
+        [Authorize]
+        public async Task<IActionResult> Details(int id)
+        {
+            var userId = userManager.GetUserId(User);
+
+            if (userId == null)
+            {
+                return Challenge();
+            }
+
+            var order = await context.Orders
+                .AsNoTracking()
+                .Where(o => o.Id == id && o.UserId == userId)
+                .Select(o => new OrderDetailsViewModel
+                {
+                    Id = o.Id,
+                    OrderNumber = o.OrderNumber,
+                    CreatedOn = o.CreatedOn,
+                    TotalAmount = o.TotalAmount,
+                    Status = o.Status,
+                    CustomerName = o.CustomerName,
+                    Email = o.Email,
+                    Phone = o.Phone,
+                    DeliveryAddress = o.DeliveryAddress,
+                    Notes = o.Notes,
+
+                    Items = o.OrderItems
+                        .Select(i => new OrderItemViewModel
+                        {
+                            ProductName = i.ProductName,
+                            Quantity = i.Quantity,
+                            UnitPrice = i.UnitPrice
+                        })
+                        .ToList()
+                })
+                .FirstOrDefaultAsync();
+
+            if (order == null)
+            {
+                return NotFound();
+            }
+
+            return View(order);
         }
 
         // Get cart from session

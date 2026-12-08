@@ -1,0 +1,196 @@
+﻿@model KolevMetal.ViewModels.Order.OrderDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли на поръчката";
+}
+
+<section class="order-history-section">
+
+    <div class="container">
+
+        <div class="checkout-heading reveal-up">
+
+            <span class="products-heading-line"></span>
+
+            <h1>ДЕТАЙЛИ НА ПОРЪЧКАТА</h1>
+
+            <span class="products-heading-line"></span>
+
+        </div>
+
+        <div class="order-history-card order-details-header reveal-up">
+
+            <div class="order-history-header">
+
+                <div>
+
+                    <span class="order-history-label">
+                        НОМЕР НА ПОРЪЧКА
+                    </span>
+
+                    <h2>@Model.OrderNumber</h2>
+
+                    <span class="order-history-date">
+
+                        @Model.CreatedOn.ToString("dd.MM.yyyy") г.
+
+                    </span>
+
+                </div>
+
+                <span class="order-status @Model.StatusCssClass">
+
+                    @Model.StatusName
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="order-details-layout">
+
+            <div class="checkout-panel reveal-left">
+
+                <h2>Данни за доставка</h2>
+
+                <div class="checkout-line"></div>
+
+                <div class="order-info-field">
+
+                    <span>Име и фамилия</span>
+
+                    <strong>@Model.CustomerName</strong>
+
+                </div>
+
+                <div class="order-info-field">
+
+                    <span>Имейл адрес</span>
+
+                    <strong>@Model.Email</strong>
+
+                </div>
+
+                <div class="order-info-field">
+
+                    <span>Телефон</span>
+
+                    <strong>@Model.Phone</strong>
+
+                </div>
+
+                <div class="order-info-field">
+
+                    <span>Адрес за доставка</span>
+
+                    <strong>@Model.DeliveryAddress</strong>
+
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Notes))
+                {
+                    <div class="order-info-field">
+
+                        <span>Допълнителна бележка</span>
+
+                        <strong>@Model.Notes</strong>
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="checkout-panel reveal-right">
+
+                <h2>Поръчани изделия</h2>
+
+                <div class="checkout-line"></div>
+
+                @foreach (var item in Model.Items)
+                {
+                    <div class="order-history-item">
+
+                        <div>
+
+                            <h3>@item.ProductName</h3>
+
+                            <span>
+
+                                @item.Quantity бр. ×
+                                @item.UnitPrice.ToString("F2") €
+
+                            </span>
+
+                        </div>
+
+                        <strong>
+
+                            @item.TotalPrice.ToString("F2") €
+
+                        </strong>
+
+                    </div>
+                }
+
+                <div class="checkout-payment">
+
+                    <h3>Начин на плащане</h3>
+
+                    <div class="checkout-payment-option">
+
+                        <span class="checkout-payment-dot"></span>
+
+                        <div>
+
+                            <strong>Наложен платеж</strong>
+
+                            <p>Плащане при получаване.</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="checkout-summary-row">
+
+                    <span>Общо изделия</span>
+
+                    <strong>@Model.TotalQuantity бр.</strong>
+
+                </div>
+
+                <div class="checkout-total">
+
+                    <span>ОБЩО ЗА ПРОДУКТИТЕ</span>
+
+                    <strong>
+
+                        @Model.TotalAmount.ToString("F2") €
+
+                    </strong>
+
+                </div>
+
+                <p class="checkout-delivery-note">
+
+                    Доставката се уточнява допълнително.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <a asp-controller="Order"
+           asp-action="MyOrders"
+           class="order-details-back">
+
+            ← НАЗАД КЪМ МОИТЕ ПОРЪЧКИ
+
+        </a>
+
+    </div>
+
+</section>
