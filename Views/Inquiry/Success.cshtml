@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Успешно запитване";
+}
+
+<section class="inquiry-section">
+
+    <div class="container">
+
+        <div class="inquiry-success reveal-up">
+
+            <div class="inquiry-success-icon">✓</div>
+
+            <h1>Запитването е изпратено!</h1>
+
+            <p>
+                Благодарим Ви за проявения интерес.
+                Ще се свържем с Вас след разглеждане на проекта.
+            </p>
+
+            <div class="inquiry-success-number">
+
+                <span>НОМЕР НА ЗАПИТВАНЕТО</span>
+
+                <strong>
+                    @TempData.Peek("InquiryNumber")
+                </strong>
+
+            </div>
+
+            <div class="inquiry-success-actions">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="inquiry-submit-button">
+
+                    КЪМ НАЧАЛОТО
+
+                </a>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Inquiry"
+                       asp-action="MyInquiries"
+                       class="inquiry-outline-button">
+
+                        МОИТЕ ЗАПИТВАНИЯ →
+
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

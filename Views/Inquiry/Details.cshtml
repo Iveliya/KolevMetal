@@ -1,0 +1,183 @@
+﻿@model KolevMetal.ViewModels.Inquiry.InquiryDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли на запитването";
+}
+
+<section class="inquiry-section">
+
+    <div class="container">
+
+        <div class="products-simple-heading reveal-up">
+
+            <span class="products-heading-line"></span>
+
+            <h1>ДЕТАЙЛИ НА ЗАПИТВАНЕТО</h1>
+
+            <span class="products-heading-line"></span>
+
+        </div>
+
+        <div class="inquiry-list-card">
+
+            <div class="inquiry-list-header">
+
+                <div>
+
+                    <span class="inquiry-number">
+                        @Model.InquiryNumber
+                    </span>
+
+                    <span class="inquiry-date">
+                        @Model.CreatedOn.ToString("dd.MM.yyyy") г.
+                    </span>
+
+                </div>
+
+                <span class="inquiry-status @Model.StatusClass">
+
+                    @Model.StatusName
+
+                </span>
+
+            </div>
+
+            <h2>@Model.Subject</h2>
+
+            <span class="inquiry-service-name">
+                @Model.ServiceName
+            </span>
+
+        </div>
+
+        <div class="inquiry-grid inquiry-details-grid">
+
+            <div class="inquiry-panel reveal-left">
+
+                <h2>Контактна информация</h2>
+
+                <div class="inquiry-line"></div>
+
+                <div class="inquiry-detail-row">
+
+                    <span>Име и фамилия</span>
+
+                    <strong>@Model.Name</strong>
+
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.CompanyName))
+                {
+                    <div class="inquiry-detail-row">
+
+                        <span>Фирма</span>
+
+                        <strong>@Model.CompanyName</strong>
+
+                    </div>
+                }
+
+                <div class="inquiry-detail-row">
+
+                    <span>Имейл адрес</span>
+
+                    <strong>@Model.Email</strong>
+
+                </div>
+
+                <div class="inquiry-detail-row">
+
+                    <span>Телефон</span>
+
+                    <strong>@Model.Phone</strong>
+
+                </div>
+
+            </div>
+
+            <div class="inquiry-panel reveal-right">
+
+                <h2>Информация за проекта</h2>
+
+                <div class="inquiry-line"></div>
+
+                <div class="inquiry-detail-row">
+
+                    <span>Услуга</span>
+
+                    <strong>@Model.ServiceName</strong>
+
+                </div>
+
+                <div class="inquiry-detail-row">
+
+                    <span>Описание</span>
+
+                    <p class="inquiry-description">
+                        @Model.Description
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="inquiry-panel">
+
+            <h2>Прикачени файлове</h2>
+
+            <div class="inquiry-line"></div>
+
+            @if (!Model.Files.Any())
+            {
+                <p class="inquiry-muted">
+                    Няма прикачени файлове.
+                </p>
+            }
+            else
+            {
+                @foreach (var file in Model.Files)
+                {
+                    <div class="inquiry-download-row">
+
+                        <div>
+
+                            <strong>
+                                @file.OriginalFileName
+                            </strong>
+
+                            <span>
+                                @file.FormattedSize
+                            </span>
+
+                        </div>
+
+                        <a asp-action="DownloadFile"
+                           asp-route-id="@file.Id"
+                           class="inquiry-outline-button">
+
+                            ИЗТЕГЛИ ↓
+
+                        </a>
+
+                    </div>
+                }
+            }
+
+        </div>
+
+        <div class="inquiry-back">
+
+            <a asp-action="MyInquiries"
+               class="inquiry-outline-button">
+
+                ← ОБРАТНО КЪМ МОИТЕ ЗАПИТВАНИЯ
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

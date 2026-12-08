@@ -1,0 +1,131 @@
+﻿@model IEnumerable<KolevMetal.ViewModels.Inquiry.InquiryListViewModel>
+
+@{
+    ViewData["Title"] = "Моите запитвания";
+}
+
+<section class="inquiry-section">
+
+    <div class="container">
+
+        <div class="products-simple-heading reveal-up">
+
+            <span class="products-heading-line"></span>
+
+            <h1>МОИТЕ ЗАПИТВАНИЯ</h1>
+
+            <span class="products-heading-line"></span>
+
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="inquiry-empty reveal-up">
+
+                <div class="inquiry-empty-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5">
+
+                        <rect x="5" y="3"
+                              width="14" height="18"
+                              rx="2" />
+
+                        <path d="M8 8h8M8 12h8M8 16h5" />
+
+                    </svg>
+
+                </div>
+
+                <h2>Все още нямате запитвания</h2>
+
+                <p>
+                    Тук ще откриете информация за Вашите
+                    индивидуални проекти.
+                </p>
+
+                <a asp-action="Create"
+                   class="inquiry-submit-button">
+
+                    НОВО ЗАПИТВАНЕ →
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="inquiry-list-actions">
+
+                <a asp-action="Create"
+                   class="inquiry-outline-button">
+
+                    + НОВО ЗАПИТВАНЕ
+
+                </a>
+
+            </div>
+
+            <div class="inquiry-list">
+
+                @foreach (var inquiry in Model)
+                {
+                    <article class="inquiry-list-card reveal-up">
+
+                        <div class="inquiry-list-header">
+
+                            <div>
+
+                                <span class="inquiry-number">
+                                    @inquiry.InquiryNumber
+                                </span>
+
+                                <span class="inquiry-date">
+                                    @inquiry.CreatedOn.ToString("dd.MM.yyyy") г.
+                                </span>
+
+                            </div>
+
+                            <span class="inquiry-status @inquiry.StatusClass">
+
+                                @inquiry.StatusName
+
+                            </span>
+
+                        </div>
+
+                        <h2>@inquiry.Subject</h2>
+
+                        <span class="inquiry-service-name">
+
+                            @inquiry.ServiceName
+
+                        </span>
+
+                        <div class="inquiry-list-footer">
+
+                            <span>
+                                Прикачени файлове: @inquiry.FilesCount
+                            </span>
+
+                            <a asp-action="Details"
+                               asp-route-id="@inquiry.Id"
+                               class="inquiry-outline-button">
+
+                                ВИЖ ДЕТАЙЛИ →
+
+                            </a>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</section>
