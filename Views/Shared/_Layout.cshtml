@@ -79,11 +79,16 @@
                             </a>
                             </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link" href="#gallery">
-                                    ГАЛЕРИЯ
-                                </a>
-                            </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Gallery"
+                               asp-action="Index">
+
+                                ГАЛЕРИЯ
+
+                            </a>
+                        </li>
 
                             <li class="nav-item">
                                 <a class="nav-link" href="#contact">
@@ -184,7 +189,13 @@
                         <li><a href="#">За нас</a></li>
                         <li><a href="#">Услуги</a></li>
                         <li><a href="#">Продукти</a></li>
-                        <li><a href="#">Галерия</a></li>
+                        <a asp-area=""
+                           asp-controller="Gallery"
+                           asp-action="Index">
+
+                            Галерия
+
+                        </a>
                         <li><a href="#">Контакти</a></li>
                     </ul>
                 </div>

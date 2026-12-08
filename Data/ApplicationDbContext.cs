@@ -23,6 +23,7 @@ namespace KolevMetal.Data
         public DbSet<InquiryFile> InquiryFiles { get; set; }
         public DbSet<Review> Reviews { get; set; }
         public DbSet<ContactMessage> ContactMessages { get; set; }
+        public DbSet<GalleryImage> GalleryImages { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

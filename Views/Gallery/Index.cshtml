@@ -1,0 +1,267 @@
+﻿@model KolevMetal.ViewModels.Gallery.GalleryIndexViewModel
+
+@{
+    ViewData["Title"] = "Галерия";
+}
+
+<section class="gallery-section">
+
+    <div class="container">
+
+        <!-- GALLERY HEADING -->
+
+        <div class="gallery-heading reveal-up">
+
+    <div class="gallery-title-row">
+
+        <span class="gallery-title-line"></span>
+
+        <h1>НАШИТЕ <strong>ПРОЕКТИ</strong></h1>
+
+        <span class="gallery-title-line"></span>
+
+    </div>
+
+    <p>
+        Разгледайте част от нашите реализирани проекти.
+    </p>
+
+</div>
+
+        @if (!Model.Images.Any())
+        {
+            <div class="gallery-empty reveal-up">
+
+                <div class="gallery-empty-icon">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="36"
+                         height="36"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <rect x="3" y="3"
+                              width="18" height="18"
+                              rx="2" />
+
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+
+                        <path d="M21 15l-5-5L5 21" />
+
+                    </svg>
+
+                </div>
+
+                <h2>Галерията се подготвя</h2>
+
+                <p>
+                    Скоро тук ще можете да разгледате
+                    нашите реализирани проекти.
+                </p>
+
+                <a asp-controller="Home"
+                   asp-action="Services"
+                   class="km-btn km-btn-primary">
+
+                    РАЗГЛЕДАЙ УСЛУГИТЕ →
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <!-- GALLERY FILTERS -->
+
+            <div class="gallery-filters reveal-up">
+
+                <button type="button"
+                        class="gallery-filter active"
+                        data-filter="all"
+                        aria-pressed="true">
+
+                    ВСИЧКИ
+
+                </button>
+
+                @foreach (var category in Model.Categories)
+                {
+                    <button type="button"
+                            class="gallery-filter"
+                            data-filter="@category"
+                            aria-pressed="false">
+
+                        @category
+
+                    </button>
+                }
+
+            </div>
+
+            <!-- GALLERY GRID -->
+
+            <div class="gallery-grid">
+
+                @foreach (var image in Model.Images)
+                {
+                    <article class="gallery-card"
+                             data-category="@image.Category">
+
+                        <button type="button"
+                                class="gallery-image-button"
+                                data-image="@Url.Content(image.ImageUrl)"
+                                data-title="@image.Title"
+                                data-description="@image.Description"
+                                data-category="@image.Category"
+                                aria-label="Разгледай @image.Title">
+
+                            <img src="@Url.Content(image.ImageUrl)"
+                                 alt="@image.Title"
+                                 loading="lazy" />
+
+                            <span class="gallery-image-overlay"></span>
+
+                            <span class="gallery-expand-icon">
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="24"
+                                     height="24"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.5"
+                                     stroke-linecap="round">
+
+                                    <path d="M12 5v14M5 12h14" />
+
+                                </svg>
+
+                            </span>
+
+                        </button>
+
+                        <div class="gallery-card-content">
+
+                            <span class="gallery-category">
+
+                                @image.Category
+
+                            </span>
+
+                            <h3>@image.Title</h3>
+
+                            @if (!string.IsNullOrWhiteSpace(image.Description))
+                            {
+                                <p>@image.Description</p>
+                            }
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+
+<!-- IMAGE LIGHTBOX -->
+
+<dialog id="galleryLightbox"
+        class="gallery-lightbox"
+        aria-labelledby="galleryLightboxTitle">
+
+    <button type="button"
+            id="galleryClose"
+            class="gallery-lightbox-close"
+            aria-label="Затвори">
+
+        ×
+
+    </button>
+
+    <button type="button"
+            id="galleryPrevious"
+            class="gallery-lightbox-arrow gallery-previous"
+            aria-label="Предишна снимка">
+
+        ‹
+
+    </button>
+
+    <div class="gallery-lightbox-content">
+
+        <img id="galleryLightboxImage"
+             alt="" />
+
+        <div class="gallery-lightbox-info">
+
+            <span id="galleryLightboxCategory"></span>
+
+            <h2 id="galleryLightboxTitle"></h2>
+
+            <p id="galleryLightboxDescription"></p>
+
+            <span id="galleryLightboxCounter"></span>
+
+        </div>
+
+    </div>
+
+    <button type="button"
+            id="galleryNext"
+            class="gallery-lightbox-arrow gallery-next"
+            aria-label="Следваща снимка">
+
+        ›
+
+    </button>
+
+</dialog>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="gallery-cta">
+
+    <div class="container">
+
+        <div class="gallery-cta-inner reveal-up">
+
+            <span>ОТ ИДЕЯТА ДО РЕАЛИЗАЦИЯТА</span>
+
+            <h2>
+                Имате собствена <strong>идея?</strong>
+            </h2>
+
+            <p>
+                Изпратете ни Вашия проект, чертеж или описание.
+                Ние ще Ви помогнем да го превърнете в реалност.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               asp-fragment="contact"
+               class="km-btn km-btn-primary">
+
+                ИЗПРАТИ ЗАПИТВАНЕ →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <script src="~/js/gallery.js"
+            asp-append-version="true"></script>
+}
