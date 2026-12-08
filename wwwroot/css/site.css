@@ -4090,3 +4090,35 @@ a.km-contact-item:hover .km-contact-icon {
         color: #ff6a00;
         transform: translateY(-2px);
     }
+
+/* ==========================================
+   NAVBAR CART COUNTER
+   ========================================== */
+
+.navbar-cart {
+    position: relative;
+}
+
+.navbar-cart-count {
+    position: absolute;
+    top: 0;
+    right: -5px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ff6a00;
+    color: #ffffff;
+    border: 2px solid #0d0d0d;
+    border-radius: 20px;
+    font-size: .65rem;
+    font-weight: 800;
+    line-height: 1;
+    transition: transform .3s ease;
+}
+
+.navbar-cart:hover .navbar-cart-count {
+    transform: scale(1.1);
+}

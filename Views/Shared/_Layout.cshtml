@@ -1,4 +1,18 @@
-﻿<!DOCTYPE html>
+﻿@using System.Text.Json
+@using Microsoft.AspNetCore.Http
+@using KolevMetal.ViewModels.Cart
+
+@{
+    var cartJson = Context.Session.GetString("ShoppingCart");
+
+    var cart = string.IsNullOrEmpty(cartJson)
+        ? new CartViewModel()
+        : JsonSerializer.Deserialize<CartViewModel>(cartJson)
+            ?? new CartViewModel();
+
+    var cartCount = cart.TotalQuantity;
+}
+<!DOCTYPE html>
 <html lang="bg">
 <head>
     <meta charset="utf-8" />
@@ -82,7 +96,7 @@
                        asp-action="Index"
                        class="navbar-cart"
                        title="Количка"
-                       aria-label="Количка">
+                       aria-label="Количка: @cartCount изделия">
 
                         <svg xmlns="http://www.w3.org/2000/svg"
                              width="24"
@@ -104,6 +118,13 @@
                             </path>
 
                         </svg>
+
+                        @if (cartCount > 0)
+                        {
+                            <span class="navbar-cart-count">
+                                @cartCount
+                            </span>
+                        }
 
                     </a>
                         <div class="login-area">
