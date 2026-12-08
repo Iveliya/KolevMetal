@@ -1,0 +1,111 @@
+﻿@model KolevMetal.ViewModels.Order.OrderSuccessViewModel
+
+@{
+    ViewData["Title"] = "Успешна поръчка";
+}
+
+<section class="order-success-section">
+
+    <div class="container">
+
+        <div class="order-success-card reveal-up">
+
+            <div class="order-success-icon">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="42"
+                     height="42"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M5 12l4 4L19 6"></path>
+
+                </svg>
+
+            </div>
+
+            <h1>Благодарим за Вашата поръчка!</h1>
+
+            <p class="order-success-description">
+
+                Вашата поръчка е приета успешно.
+                Ще се свържем с Вас за уточняване
+                на доставката.
+
+            </p>
+
+            <div class="order-success-details">
+
+                <span class="order-number-label">
+
+                    НОМЕР НА ПОРЪЧКАТА
+
+                </span>
+
+                <div class="order-number">
+
+                    @Model.OrderNumber
+
+                </div>
+
+                <div class="order-success-row">
+
+                    <span>Клиент</span>
+
+                    <strong>@Model.CustomerName</strong>
+
+                </div>
+
+                <div class="order-success-row">
+
+                    <span>Брой изделия</span>
+
+                    <strong>@Model.TotalQuantity бр.</strong>
+
+                </div>
+
+                <div class="order-success-row">
+
+                    <span>Статус</span>
+
+                    <strong>Очаква потвърждение</strong>
+
+                </div>
+
+                <div class="order-success-total">
+
+                    <span>Стойност на продуктите</span>
+
+                    <strong>
+                        @Model.TotalAmount.ToString("F2") €
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="km-btn km-btn-primary">
+
+                ПРОДЪЛЖИ ПАЗАРУВАНЕТО →
+
+            </a>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="order-success-home">
+
+                Към началната страница
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,244 @@
+﻿@model KolevMetal.ViewModels.Order.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Завършване на поръчката";
+}
+
+<section class="checkout-section">
+
+    <div class="container">
+
+        <div class="checkout-heading reveal-up">
+
+            <span class="products-heading-line"></span>
+
+            <h1>ЗАВЪРШВАНЕ НА ПОРЪЧКАТА</h1>
+
+            <span class="products-heading-line"></span>
+
+        </div>
+
+        <form asp-controller="Order"
+              asp-action="Checkout"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="checkout-validation-summary">
+            </div>
+
+            <div class="checkout-layout">
+
+                <!-- CUSTOMER INFORMATION -->
+
+                <div class="checkout-panel reveal-left">
+
+                    <h2>Данни за доставка</h2>
+
+                    <div class="checkout-line"></div>
+
+                    <div class="checkout-field">
+
+                        <label asp-for="CustomerName"></label>
+
+                        <input asp-for="CustomerName"
+                               placeholder="Име и фамилия"
+                               autocomplete="name" />
+
+                        <span asp-validation-for="CustomerName"
+                              class="checkout-error"></span>
+
+                    </div>
+
+                    <div class="checkout-field">
+
+                        <label asp-for="Email"></label>
+
+                        <input asp-for="Email"
+                               type="email"
+                               placeholder="example@email.com"
+                               autocomplete="email" />
+
+                        <span asp-validation-for="Email"
+                              class="checkout-error"></span>
+
+                    </div>
+
+                    <div class="checkout-field">
+
+                        <label asp-for="Phone"></label>
+
+                        <input asp-for="Phone"
+                               type="tel"
+                               placeholder="+359..."
+                               autocomplete="tel" />
+
+                        <span asp-validation-for="Phone"
+                              class="checkout-error"></span>
+
+                    </div>
+
+                    <div class="checkout-field">
+
+                        <label asp-for="DeliveryAddress"></label>
+
+                        <textarea asp-for="DeliveryAddress"
+                                  rows="3"
+                                  placeholder="Град, улица, номер..."
+                                  autocomplete="street-address">
+                        </textarea>
+
+                        <span asp-validation-for="DeliveryAddress"
+                              class="checkout-error"></span>
+
+                    </div>
+
+                    <div class="checkout-field">
+
+                        <label asp-for="Notes">
+
+                            Допълнителна бележка
+                            <small>(по желание)</small>
+
+                        </label>
+
+                        <textarea asp-for="Notes"
+                                  rows="4"
+                                  placeholder="Допълнителна информация за поръчката...">
+                        </textarea>
+
+                        <span asp-validation-for="Notes"
+                              class="checkout-error"></span>
+
+                    </div>
+
+                </div>
+
+                <!-- ORDER SUMMARY -->
+
+                <aside class="checkout-panel checkout-summary reveal-right">
+
+                    <h2>Вашата поръчка</h2>
+
+                    <div class="checkout-line"></div>
+
+                    @foreach (var item in Model.Cart.Items)
+                    {
+                        <div class="checkout-item">
+
+                            <div class="checkout-item-image">
+
+                                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                {
+                                    <img src="@item.ImageUrl"
+                                         alt="@item.Name" />
+                                }
+                                else
+                                {
+                                    <span>KM</span>
+                                }
+
+                            </div>
+
+                            <div class="checkout-item-info">
+
+                                <h3>@item.Name</h3>
+
+                                <span>
+                                    @item.Quantity ×
+                                    @item.Price.ToString("F2") €
+                                </span>
+
+                            </div>
+
+                            <strong class="checkout-item-price">
+
+                                @item.TotalPrice.ToString("F2") €
+
+                            </strong>
+
+                        </div>
+                    }
+
+                    <div class="checkout-payment">
+
+                        <h3>Начин на плащане</h3>
+
+                        <div class="checkout-payment-option">
+
+                            <span class="checkout-payment-dot"></span>
+
+                            <div>
+
+                                <strong>Наложен платеж</strong>
+
+                                <p>
+                                    Плащане при получаване.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-summary-row">
+
+                        <span>Брой изделия</span>
+
+                        <strong>@Model.Cart.TotalQuantity</strong>
+
+                    </div>
+
+                    <div class="checkout-summary-row">
+
+                        <span>Доставка</span>
+
+                        <strong>По уточнение</strong>
+
+                    </div>
+
+                    <div class="checkout-total">
+
+                        <span>ОБЩО ЗА ПРОДУКТИТЕ</span>
+
+                        <strong>
+                            @Model.Cart.TotalPrice.ToString("F2") €
+                        </strong>
+
+                    </div>
+
+                    <p class="checkout-delivery-note">
+                        Цената на доставката ще бъде уточнена
+                        допълнително.
+                    </p>
+
+                    <button type="submit"
+                            class="cart-checkout-button">
+
+                        ПОТВЪРДИ ПОРЪЧКАТА
+
+                        <span>→</span>
+
+                    </button>
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="checkout-back-link">
+
+                        ← Назад към количката
+
+                    </a>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
