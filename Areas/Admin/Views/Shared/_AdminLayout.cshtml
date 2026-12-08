@@ -5,6 +5,9 @@
 
 @{
     var currentUser = await UserManager.GetUserAsync(User);
+
+    var currentController =
+        ViewContext.RouteData.Values["controller"]?.ToString();
 }
 
 <!DOCTYPE html>
@@ -43,15 +46,14 @@
         <aside class="admin-sidebar" id="adminSidebar">
 
             <a asp-area="Admin"
-               asp-controller="Dashboard"
-               asp-action="Index"
-               class="admin-brand">
+   asp-controller="Dashboard"
+   asp-action="Index"
+   class="admin-nav-link @(currentController == "Dashboard" ? "active" : "")">
 
-                КОЛЕВ <strong>МЕТАЛ</strong>
+    <i class="bi bi-grid"></i>
+    <span>Табло</span>
 
-                <span>ADMINISTRATION</span>
-
-            </a>
+</a>
 
             <div class="admin-menu-label">
                 УПРАВЛЕНИЕ
@@ -75,10 +77,15 @@
                     <span>Продукти</span>
                 </span>
 
-                <span class="admin-nav-link disabled">
-                    <i class="bi bi-collection"></i>
-                    <span>Категории</span>
-                </span>
+                <a asp-area="Admin"
+   asp-controller="Category"
+   asp-action="Index"
+   class="admin-nav-link @(currentController == "Category" ? "active" : "")">
+
+    <i class="bi bi-collection"></i>
+    <span>Категории</span>
+
+</a>
 
                 <span class="admin-nav-link disabled">
                     <i class="bi bi-cart3"></i>

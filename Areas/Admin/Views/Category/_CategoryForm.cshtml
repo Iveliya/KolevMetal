@@ -1,0 +1,81 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.Category.CategoryFormViewModel
+
+<input asp-for="Id" type="hidden" />
+
+<div asp-validation-summary="ModelOnly"
+     class="admin-validation">
+</div>
+
+<div class="admin-form-group">
+
+    <label asp-for="Name"></label>
+
+    <input asp-for="Name"
+           class="admin-input"
+           placeholder="Например: Декоративни пана" />
+
+    <span asp-validation-for="Name"
+          class="admin-validation">
+    </span>
+
+</div>
+
+<div class="admin-form-group">
+
+    <label asp-for="Description"></label>
+
+    <textarea asp-for="Description"
+              class="admin-input"
+              rows="6"
+              placeholder="Въведете кратко описание на категорията...">
+    </textarea>
+
+    <span asp-validation-for="Description"
+          class="admin-validation">
+    </span>
+
+</div>
+
+<div class="admin-switch-container">
+
+    <div>
+
+        <strong>Активна категория</strong>
+
+        <p>
+            Определя дали категорията и нейните продукти
+            могат да се показват в публичния каталог.
+        </p>
+
+    </div>
+
+    <label class="admin-switch">
+
+        <input asp-for="IsActive"
+               aria-label="Активна категория" />
+
+        <span class="admin-switch-slider"></span>
+
+    </label>
+
+</div>
+
+<div class="admin-form-actions">
+
+    <a asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Отказ
+
+    </a>
+
+    <button type="submit"
+            class="admin-btn admin-btn-primary">
+
+        <i class="bi bi-check-lg"></i>
+        Запази категорията
+
+    </button>
+
+</div>

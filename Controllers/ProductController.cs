@@ -17,7 +17,7 @@ namespace KolevMetal.Controllers
         public async Task<IActionResult> Index()
         {
             var products = await context.Products
-                .Where(p => p.IsActive)
+                .Where(p => p.IsActive && p.Category.IsActive)
                 .Select(p => new ProductIndexViewModel
                 {
                     Id = p.Id,

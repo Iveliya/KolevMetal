@@ -91,15 +91,17 @@ namespace KolevMetal.Controllers
                 .ToList();
 
             var products = await context.Products
-                .Where(p => productIds.Contains(p.Id))
-                .ToDictionaryAsync(p => p.Id);
+    .Include(p => p.Category)
+    .Where(p => productIds.Contains(p.Id))
+    .ToDictionaryAsync(p => p.Id);
 
             // Validate products
             foreach (var item in cart.Items)
             {
                 if (!products.TryGetValue(
-                    item.ProductId, out var product)
-                    || !product.IsActive)
+    item.ProductId, out var product)
+    || !product.IsActive
+    || !product.Category.IsActive)
                 {
                     ModelState.AddModelError(
                         string.Empty,

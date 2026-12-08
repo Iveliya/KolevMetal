@@ -1,0 +1,280 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.Category.CategoryIndexViewModel
+
+@{
+    ViewData["Title"] = "Категории";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+        <span class="admin-eyebrow">
+            КОЛЕВ МЕТАЛ / УПРАВЛЕНИЕ
+        </span>
+
+        <h1>Категории</h1>
+
+        <p>Управление на продуктовите категории.</p>
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="Category"
+       asp-action="Create"
+       class="admin-btn admin-btn-primary">
+
+        <i class="bi bi-plus-lg"></i>
+        Нова категория
+
+    </a>
+
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="admin-alert admin-alert-success">
+        <i class="bi bi-check-circle"></i>
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="admin-alert admin-alert-error">
+        <i class="bi bi-exclamation-circle"></i>
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="admin-stats-grid">
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-collection"></i>
+        </div>
+
+        <span>Общо категории</span>
+        <strong>@Model.TotalCategories</strong>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-check-circle"></i>
+        </div>
+
+        <span>Активни категории</span>
+        <strong>@Model.ActiveCategories</strong>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-pause-circle"></i>
+        </div>
+
+        <span>Неактивни категории</span>
+        <strong>@Model.InactiveCategories</strong>
+
+    </div>
+
+</div>
+
+<form asp-area="Admin"
+      asp-controller="Category"
+      asp-action="Index"
+      method="get"
+      class="admin-filter-form">
+
+    <div class="admin-search-field">
+
+        <i class="bi bi-search"></i>
+
+        <input type="text"
+               name="searchTerm"
+               value="@Model.SearchTerm"
+               placeholder="Търсене по име на категория..." />
+
+    </div>
+
+    <select name="status" class="admin-input">
+
+        <option value="all"
+                selected="@(Model.Status == "all")">
+            Всички категории
+        </option>
+
+        <option value="active"
+                selected="@(Model.Status == "active")">
+            Активни
+        </option>
+
+        <option value="inactive"
+                selected="@(Model.Status == "inactive")">
+            Неактивни
+        </option>
+
+    </select>
+
+    <button type="submit"
+            class="admin-btn admin-btn-primary">
+
+        <i class="bi bi-search"></i>
+        Търси
+
+    </button>
+
+    <a asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        Изчисти
+
+    </a>
+
+</form>
+
+<div class="admin-panel">
+
+    <div class="admin-panel-heading">
+
+        <div>
+            <h2>Всички категории</h2>
+
+            <p>
+                Намерени резултати:
+                @Model.Categories.Count
+            </p>
+        </div>
+
+        <i class="bi bi-collection"></i>
+
+    </div>
+
+    @if (!Model.Categories.Any())
+    {
+        <div class="admin-empty">
+
+            <i class="bi bi-collection"></i>
+
+            <p>Няма намерени категории.</p>
+
+        </div>
+    }
+    else
+    {
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table">
+
+                <thead>
+                    <tr>
+                        <th>Категория</th>
+                        <th>Продукти</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var category in Model.Categories)
+                    {
+                        <tr>
+
+                            <td>
+
+                                <strong>@category.Name</strong>
+
+                                @if (!string.IsNullOrWhiteSpace(category.Description))
+                                {
+                                    <small class="admin-category-description">
+                                        @category.Description
+                                    </small>
+                                }
+
+                            </td>
+
+                            <td>
+                                @category.ProductsCount бр.
+                            </td>
+
+                            <td>
+
+                                @if (category.IsActive)
+                                {
+                                    <span class="admin-status status-active">
+                                        Активна
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="admin-status status-inactive">
+                                        Неактивна
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+
+                                <div class="admin-table-actions">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@category.Id"
+                                       class="admin-action-btn action-edit"
+                                       title="Редактирай"
+                                       aria-label="Редактирай">
+
+                                        <i class="bi bi-pencil"></i>
+
+                                    </a>
+
+                                    <form asp-action="ToggleStatus"
+                                          asp-route-id="@category.Id"
+                                          method="post">
+
+                                        <button type="submit"
+                                                class="admin-action-btn action-toggle"
+                                                title="@(category.IsActive ? "Деактивирай" : "Активирай")"
+                                                aria-label="@(category.IsActive ? "Деактивирай" : "Активирай")">
+
+                                            <i class="bi bi-power"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@category.Id"
+                                          method="post"
+                                          onsubmit="return confirm('Сигурни ли сте, че искате да изтриете категорията?');">
+
+                                        <button type="submit"
+                                                class="admin-action-btn action-delete"
+                                                disabled="@(category.ProductsCount > 0)"
+                                                title="@(category.ProductsCount > 0 ? "Категорията съдържа продукти" : "Изтрий")"
+                                                aria-label="Изтрий">
+
+                                            <i class="bi bi-trash3"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

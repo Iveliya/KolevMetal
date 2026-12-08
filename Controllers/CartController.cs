@@ -36,7 +36,9 @@ namespace KolevMetal.Controllers
             }
 
             var product = await context.Products
-                .Where(p => p.Id == productId && p.IsActive)
+                .Where(p => p.Id == productId
+                 && p.IsActive
+                 && p.Category.IsActive)
                 .Select(p => new CartItemViewModel
                 {
                     ProductId = p.Id,

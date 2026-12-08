@@ -1,0 +1,61 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.Category.CategoryFormViewModel
+
+@{
+    ViewData["Title"] = "Редактиране на категория";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">
+            КОЛЕВ МЕТАЛ / КАТЕГОРИИ
+        </span>
+
+        <h1>Редактиране на категория</h1>
+
+        <p>Променете информацията за избраната категория.</p>
+
+    </div>
+
+    <a asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Към категориите
+
+    </a>
+
+</div>
+
+<div class="admin-panel admin-form-panel">
+
+    <div class="admin-panel-heading">
+
+        <div>
+
+            <h2>@Model.Name</h2>
+
+            <p>Редактиране на категория №@Model.Id</p>
+
+        </div>
+
+        <i class="bi bi-pencil"></i>
+
+    </div>
+
+    <form asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post"
+          class="admin-form">
+
+        <partial name="_CategoryForm" model="Model" />
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+}
