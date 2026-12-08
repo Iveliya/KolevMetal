@@ -90,11 +90,16 @@
                             </a>
                         </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link" href="#contact">
-                                    КОНТАКТИ
-                                </a>
-                            </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-area=""
+                               asp-controller="Contact"
+                               asp-action="Index">
+
+                                КОНТАКТИ
+
+                            </a>
+                        </li>
 
                         </ul>
                     <a asp-controller="Cart"
@@ -196,7 +201,13 @@
                             Галерия
 
                         </a>
-                        <li><a href="#">Контакти</a></li>
+                        <a asp-area=""
+                           asp-controller="Contact"
+                           asp-action="Index">
+
+                            Контакти
+
+                        </a>
                     </ul>
                 </div>
 

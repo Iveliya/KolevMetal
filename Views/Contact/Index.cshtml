@@ -1,0 +1,370 @@
+﻿@model KolevMetal.ViewModels.Contact.ContactIndexViewModel
+
+@{
+    ViewData["Title"] = "Контакти";
+}
+
+<section class="contact-section">
+
+    <div class="container">
+
+        <!-- HEADING -->
+
+        <div class="contact-heading reveal-up">
+
+            <div class="contact-title-row">
+
+                <span class="contact-title-line"></span>
+
+                <h1>КОНТАКТИ</h1>
+
+                <span class="contact-title-line"></span>
+
+            </div>
+
+            <p>
+                Нека обсъдим Вашия следващ проект.
+                На разположение сме за Вашите въпроси.
+            </p>
+
+        </div>
+
+
+        <!-- SUCCESS MESSAGE -->
+        @if (TempData["ContactSuccess"] != null)
+        {
+            <div class="contact-success" role="status">
+
+                <span class="contact-success-icon">✓</span>
+
+                <div>
+
+                    <strong>Благодарим Ви!</strong>
+
+                    <p>@TempData["ContactSuccess"]</p>
+
+                </div>
+
+            </div>
+        }
+
+
+        <div class="contact-layout">
+
+            <!-- COMPANY INFORMATION -->
+
+            <div class="contact-panel reveal-left">
+
+                <span class="contact-panel-label">
+                    КОЛЕВ МЕТАЛ
+                </span>
+
+                <h2>Информация за контакт</h2>
+
+                <div class="contact-panel-line"></div>
+
+
+                <!-- ADDRESS -->
+
+                <div class="contact-info-item">
+
+                    <div class="contact-info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
+
+                            <circle cx="12" cy="10" r="2.5" />
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <span>Адрес</span>
+
+                        <strong>
+                            @(Model.Company.Address ?? "Предстои уточняване")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="contact-info-item">
+
+                    <div class="contact-info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                            A19.8 19.8 0 0 1 3.1 5.2
+                            2 2 0 0 1 5.1 3h3
+                            a2 2 0 0 1 2 1.7
+                            l.5 3a2 2 0 0 1-.6 2
+                            l-1.3 1.3a16 16 0 0 0 5.3 5.3
+                            l1.3-1.3a2 2 0 0 1 2-.6
+                            l3 .5a2 2 0 0 1 1.7 2Z" />
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <span>Телефон</span>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.Company.Phone))
+                        {
+                            <a href="tel:@Model.Company.Phone">
+
+                                @Model.Company.Phone
+
+                            </a>
+                        }
+                        else
+                        {
+                            <strong>0898681085</strong>
+                        }
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="contact-info-item">
+
+                    <div class="contact-info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <rect x="3" y="5"
+                                  width="18" height="14"
+                                  rx="2" />
+
+                            <path d="m3 7 9 6 9-6" />
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <span>Имейл адрес</span>
+
+                        @if (!string.IsNullOrWhiteSpace(Model.Company.Email))
+                        {
+                            <a href="mailto:@Model.Company.Email">
+
+                                @Model.Company.Email
+
+                            </a>
+                        }
+                        else
+                        {
+                            <strong>nnn_kolev@abv.bg</strong>
+                        }
+
+                    </div>
+
+                </div>
+
+
+                <!-- WORKING HOURS -->
+
+                <div class="contact-info-item">
+
+                    <div class="contact-info-icon">
+
+                        <svg viewBox="0 0 24 24">
+
+                            <circle cx="12" cy="12" r="9" />
+
+                            <path d="M12 7v5l3 2" />
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <span>Работно време</span>
+
+                        <strong>
+                            @(Model.Company.WorkingHours ?? "Предстои уточняване")
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                @if (!string.IsNullOrWhiteSpace(Model.Company.Address))
+                {
+                    <a href="@("https://www.google.com/maps/search/?api=1&query=" + Uri.EscapeDataString(Model.Company.Address))"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="contact-map-link">
+
+                        ВИЖ МЕСТОПОЛОЖЕНИЕТО ↗
+
+                    </a>
+                }
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+            <div class="contact-panel reveal-right">
+
+                <span class="contact-panel-label">
+                    ПИШЕТЕ НИ
+                </span>
+
+                <h2>Изпратете съобщение</h2>
+
+                <div class="contact-panel-line"></div>
+
+                <form asp-controller="Contact"
+                      asp-action="Index"
+                      method="post"
+                      class="contact-form">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="contact-validation-summary">
+                    </div>
+
+
+                    <div class="contact-form-row">
+
+                        <div class="contact-form-group">
+
+                            <label asp-for="Form.Name"></label>
+
+                            <input asp-for="Form.Name"
+                                   placeholder="Вашето име"
+                                   autocomplete="name"
+                                   maxlength="100" />
+
+                            <span asp-validation-for="Form.Name"
+                                  class="contact-validation">
+                            </span>
+
+                        </div>
+
+
+                        <div class="contact-form-group">
+
+                            <label asp-for="Form.Email"></label>
+
+                            <input asp-for="Form.Email"
+                                   type="email"
+                                   placeholder="example@email.com"
+                                   autocomplete="email"
+                                   maxlength="150" />
+
+                            <span asp-validation-for="Form.Email"
+                                  class="contact-validation">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-form-row">
+
+                        <div class="contact-form-group">
+
+                            <label asp-for="Form.Phone"></label>
+
+                            <input asp-for="Form.Phone"
+                                   type="tel"
+                                   placeholder="Вашият телефон"
+                                   autocomplete="tel"
+                                   maxlength="30" />
+
+                            <span asp-validation-for="Form.Phone"
+                                  class="contact-validation">
+                            </span>
+
+                        </div>
+
+
+                        <div class="contact-form-group">
+
+                            <label asp-for="Form.Subject"></label>
+
+                            <input asp-for="Form.Subject"
+                                   placeholder="Тема на съобщението"
+                                   maxlength="200" />
+
+                            <span asp-validation-for="Form.Subject"
+                                  class="contact-validation">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-form-group">
+
+                        <label asp-for="Form.Message"></label>
+
+                        <textarea asp-for="Form.Message"
+                                  rows="6"
+                                  maxlength="3000"
+                                  placeholder="Разкажете ни как можем да Ви помогнем..."></textarea>
+
+                        <span asp-validation-for="Form.Message"
+                              class="contact-validation">
+                        </span>
+
+                    </div>
+
+
+                    <p class="contact-privacy-note">
+
+                        Предоставените данни ще бъдат използвани
+                        за обработка на Вашето съобщение.
+
+                        <a asp-controller="Home"
+                           asp-action="Privacy">
+
+                            Политика за поверителност
+
+                        </a>
+
+                    </p>
+
+
+                    <button type="submit"
+                            class="contact-submit-button">
+
+                        ИЗПРАТИ СЪОБЩЕНИЕ
+
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
