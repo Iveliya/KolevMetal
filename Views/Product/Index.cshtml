@@ -20,6 +20,21 @@
 
         </div>
 
+        @if (TempData["CartMessage"] != null)
+        {
+            <div class="cart-success-message">
+
+                <span class="cart-success-icon">✓</span>
+
+                <span>@TempData["CartMessage"]</span>
+
+                <a asp-controller="Cart"
+                   asp-action="Index">
+                    КЪМ КОЛИЧКАТА →
+                </a>
+
+            </div>
+        }
 
         <!-- NO PRODUCTS -->
         @if (!Model.Any())
@@ -103,10 +118,15 @@
 
 
                         <!-- PURCHASE -->
-                        <div class="product-purchase">
+                        <form asp-controller="Cart"
+                              asp-action="Add"
+                              method="post"
+                              class="product-purchase">
 
+                            <input type="hidden"
+                                   name="productId"
+                                   value="@product.Id" />
 
-                            <!-- QUANTITY -->
                             <div class="product-quantity">
 
                                 <button type="button"
@@ -115,14 +135,14 @@
                                     −
                                 </button>
 
-
                                 <input type="number"
                                        id="quantity-@product.Id"
+                                       name="quantity"
                                        class="quantity-input"
                                        value="1"
                                        min="1"
+                                       max="999"
                                        readonly />
-
 
                                 <button type="button"
                                         class="quantity-button"
@@ -132,19 +152,14 @@
 
                             </div>
 
-
-                            <!-- ADD TO CART -->
-                            <button type="button"
+                            <button type="submit"
                                     class="add-to-cart-button">
 
-                                <span>
-                                    ДОБАВИ В КОЛИЧКАТА
-                                </span>
+                                <span>ДОБАВИ В КОЛИЧКАТА</span>
 
-                                
                             </button>
 
-                        </div>
+                        </form>
 
                     </div>
 
@@ -202,15 +217,16 @@
 <!-- QUANTITY JAVASCRIPT -->
 <script>
 
-    function increaseQuantity(productId) {
+      function increaseQuantity(productId) {
 
         const input =
             document.getElementById("quantity-" + productId);
 
-        const currentValue =
-            parseInt(input.value);
+        const currentValue = parseInt(input.value);
 
-        input.value = currentValue + 1;
+        if (currentValue < 999) {
+            input.value = currentValue + 1;
+        }
     }
 
 

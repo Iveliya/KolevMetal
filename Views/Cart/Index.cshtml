@@ -1,0 +1,265 @@
+﻿@model KolevMetal.ViewModels.Cart.CartViewModel
+
+@{
+    ViewData["Title"] = "Количка";
+}
+
+<section class="cart-section">
+
+    <div class="container">
+
+        <div class="products-simple-heading reveal-up">
+
+            <span class="products-heading-line"></span>
+
+            <h1>КОЛИЧКА</h1>
+
+            <span class="products-heading-line"></span>
+
+        </div>
+
+        @if (!Model.Items.Any())
+        {
+            <div class="cart-empty reveal-up">
+
+                <div class="cart-empty-icon">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="40"
+                         height="40"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+
+                        <path d="M1 1h4l2.68 13.39
+                            a2 2 0 0 0 2 1.61h9.72
+                            a2 2 0 0 0 2-1.61L23 6H6">
+                        </path>
+
+                    </svg>
+
+                </div>
+
+                <h2>Вашата количка е празна</h2>
+
+                <p>
+                    Разгледайте нашите продукти и открийте
+                    подходящото изделие за Вас.
+                </p>
+
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="km-btn km-btn-primary">
+
+                    РАЗГЛЕДАЙ ПРОДУКТИТЕ →
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="cart-layout">
+
+                <div class="cart-products reveal-left">
+
+                    <div class="cart-products-header">
+
+                        <h2>ВАШИТЕ ПРОДУКТИ</h2>
+
+                        <span>
+                            @Model.TotalQuantity бр.
+                        </span>
+
+                    </div>
+
+                    @foreach (var item in Model.Items)
+                    {
+                        <article class="cart-item">
+
+                            <div class="cart-item-image">
+
+                                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                {
+                                    <img src="@item.ImageUrl"
+                                         alt="@item.Name" />
+                                }
+                                else
+                                {
+                                    <div class="product-no-image">
+                                        <span>KM</span>
+                                    </div>
+                                }
+
+                            </div>
+
+                            <div class="cart-item-info">
+
+                                <span class="cart-item-category">
+                                    @item.CategoryName
+                                </span>
+
+                                <h3>@item.Name</h3>
+
+                                <div class="cart-item-unit-price">
+                                    @item.Price.ToString("F2") € / бр.
+                                </div>
+
+                                <form asp-controller="Cart"
+                                      asp-action="Update"
+                                      method="post"
+                                      class="cart-quantity-form">
+
+                                    <input type="hidden"
+                                           name="productId"
+                                           value="@item.ProductId" />
+
+                                    <div class="cart-quantity">
+
+                                        <button type="submit"
+                                                name="quantity"
+                                                value="@(item.Quantity - 1)"
+                                                disabled="@(item.Quantity <= 1)">
+                                            −
+                                        </button>
+
+                                        <span>
+                                            @item.Quantity
+                                        </span>
+
+                                        <button type="submit"
+                                                name="quantity"
+                                                value="@(item.Quantity + 1)"
+                                                disabled="@(item.Quantity >= 999)">
+                                            +
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                            <div class="cart-item-right">
+
+                                <div class="cart-item-total">
+
+                                    @item.TotalPrice.ToString("F2") €
+
+                                </div>
+
+                                <form asp-controller="Cart"
+                                      asp-action="Remove"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="productId"
+                                           value="@item.ProductId" />
+
+                                    <button type="submit"
+                                            class="cart-remove-button">
+
+                                        ПРЕМАХНИ ×
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </article>
+                    }
+
+                    <div class="cart-bottom-actions">
+
+                        <a asp-controller="Product"
+                           asp-action="Index"
+                           class="cart-continue-link">
+
+                            ← ПРОДЪЛЖИ ПАЗАРУВАНЕТО
+
+                        </a>
+
+                        <form asp-controller="Cart"
+                              asp-action="Clear"
+                              method="post">
+
+                            <button type="submit"
+                                    class="cart-clear-button">
+
+                                ИЗЧИСТИ КОЛИЧКАТА
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <aside class="cart-summary reveal-right">
+
+                    <span class="cart-summary-label">
+                        КОЛЕВ МЕТАЛ
+                    </span>
+
+                    <h2>
+                        ОБОБЩЕНИЕ НА<br />
+                        ПОРЪЧКАТА
+                    </h2>
+
+                    <div class="cart-summary-line"></div>
+
+                    <div class="cart-summary-row">
+
+                        <span>Брой изделия</span>
+
+                        <strong>
+                            @Model.TotalQuantity
+                        </strong>
+
+                    </div>
+
+                    <div class="cart-summary-row">
+
+                        <span>Стойност на продуктите</span>
+
+                        <strong>
+                            @Model.TotalPrice.ToString("F2") €
+                        </strong>
+
+                    </div>
+
+                    <div class="cart-summary-total">
+
+                        <span>ОБЩО</span>
+
+                        <strong>
+                            @Model.TotalPrice.ToString("F2") €
+                        </strong>
+
+                    </div>
+
+                    <button type="button"
+                            class="cart-checkout-button">
+
+                        ПРОДЪЛЖИ КЪМ ПОРЪЧКА
+
+                        <span>→</span>
+
+                    </button>
+
+                </aside>
+
+            </div>
+        }
+
+    </div>
+
+</section>
