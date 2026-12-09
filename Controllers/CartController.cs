@@ -1,34 +1,39 @@
 ﻿using KolevMetal.Data;
+using KolevMetal.Services;
 using KolevMetal.ViewModels.Cart;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json;
 
 namespace KolevMetal.Controllers
 {
-    public class CartController:Controller
+    public class CartController : Controller
     {
         private readonly ApplicationDbContext context;
+        private readonly CartService cartService;
 
-        private const string CartKey = "ShoppingCart";
-
-        public CartController(ApplicationDbContext context)
+        public CartController(
+            ApplicationDbContext context,
+            CartService cartService)
         {
             this.context = context;
+            this.cartService = cartService;
         }
 
-       
-        public IActionResult Index()
+
+        [HttpGet]
+        public async Task<IActionResult> Index()
         {
-            var cart = GetCart();
+            var cart = await cartService.GetCartAsync();
 
             return View(cart);
         }
 
-      
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Add(int productId, int quantity)
+        public async Task<IActionResult> Add(
+            int productId,
+            int quantity)
         {
             if (quantity < 1 || quantity > 999)
             {
@@ -36,14 +41,19 @@ namespace KolevMetal.Controllers
             }
 
             var product = await context.Products
-                .Where(p => p.Id == productId
-                 && p.IsActive
-                 && p.Category.IsActive)
+                .AsNoTracking()
+                .Where(p =>
+                    p.Id == productId &&
+                    p.IsActive &&
+                    p.Category.IsActive)
                 .Select(p => new CartItemViewModel
                 {
                     ProductId = p.Id,
+
                     Name = p.Name,
+
                     Price = p.Price,
+
                     CategoryName = p.Category.Name,
 
                     ImageUrl = p.Images
@@ -59,29 +69,14 @@ namespace KolevMetal.Controllers
                 return NotFound();
             }
 
-            var cart = GetCart();
+            var added = await cartService.AddAsync(
+                product,
+                quantity);
 
-            var existingItem = cart.Items
-                .FirstOrDefault(i => i.ProductId == productId);
-
-            if (existingItem != null)
+            if (!added)
             {
-                if (existingItem.Quantity + quantity > 999)
-                {
-                    return BadRequest();
-                }
-
-                existingItem.Quantity += quantity;
-                existingItem.Price = product.Price;
+                return BadRequest();
             }
-            else
-            {
-                product.Quantity = quantity;
-
-                cart.Items.Add(product);
-            }
-
-            SaveCart(cart);
 
             TempData["CartMessage"] =
                 "Продуктът е добавен в количката.";
@@ -89,47 +84,21 @@ namespace KolevMetal.Controllers
             return RedirectToAction("Index", "Product");
         }
 
-      
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Update(int productId, int quantity)
+        public async Task<IActionResult> Update(
+            int productId,
+            int quantity)
         {
             if (quantity < 1 || quantity > 999)
             {
                 return BadRequest();
             }
 
-            var cart = GetCart();
-
-            var item = cart.Items
-                .FirstOrDefault(i => i.ProductId == productId);
-
-            if (item != null)
-            {
-                item.Quantity = quantity;
-
-                SaveCart(cart);
-            }
-
-            return RedirectToAction(nameof(Index));
-        }
-
-     
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Remove(int productId)
-        {
-            var cart = GetCart();
-
-            var item = cart.Items
-                .FirstOrDefault(i => i.ProductId == productId);
-
-            if (item != null)
-            {
-                cart.Items.Remove(item);
-
-                SaveCart(cart);
-            }
+            await cartService.UpdateAsync(
+                productId,
+                quantity);
 
             return RedirectToAction(nameof(Index));
         }
@@ -137,34 +106,21 @@ namespace KolevMetal.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Clear()
+        public async Task<IActionResult> Remove(int productId)
         {
-            HttpContext.Session.Remove(CartKey);
+            await cartService.RemoveAsync(productId);
 
             return RedirectToAction(nameof(Index));
         }
 
-     
-        private CartViewModel GetCart()
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Clear()
         {
-            var cartJson = HttpContext.Session.GetString(CartKey);
+            await cartService.ClearAsync();
 
-            if (string.IsNullOrEmpty(cartJson))
-            {
-                return new CartViewModel();
-            }
-
-            return JsonSerializer
-                .Deserialize<CartViewModel>(cartJson)
-                ?? new CartViewModel();
-        }
-
-       
-        private void SaveCart(CartViewModel cart)
-        {
-            var cartJson = JsonSerializer.Serialize(cart);
-
-            HttpContext.Session.SetString(CartKey, cartJson);
+            return RedirectToAction(nameof(Index));
         }
     }
 }

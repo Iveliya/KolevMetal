@@ -6,6 +6,7 @@ using KolevMetal.Entities;
 using KolevMetal.Entities.Enums;
 using KolevMetal.ViewModels.Cart;
 using KolevMetal.ViewModels.Order;
+using KolevMetal.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
@@ -16,23 +17,35 @@ namespace KolevMetal.Controllers
     public class OrderController : Controller
     {
         private readonly ApplicationDbContext context;
+
         private readonly UserManager<ApplicationUser> userManager;
-        private const string CartKey = "ShoppingCart";
-        private const string SuccessKey = "LastSuccessfulOrder";
+
+        private readonly CartService cartService;
+
+        private string SuccessKey =>
+            "LastSuccessfulOrder:" +
+            (User.FindFirstValue(ClaimTypes.NameIdentifier)
+                ?? "Guest");
+
 
         public OrderController(
-    ApplicationDbContext context,
-    UserManager<ApplicationUser> userManager)
+            ApplicationDbContext context,
+            UserManager<ApplicationUser> userManager,
+            CartService cartService)
         {
             this.context = context;
+
             this.userManager = userManager;
+
+            this.cartService = cartService;
         }
+
 
         // GET: Checkout
         [HttpGet]
         public async Task<IActionResult> Checkout()
         {
-            var cart = GetCart();
+            var cart = await cartService.GetCartAsync();
 
             if (!cart.Items.Any())
             {
@@ -62,16 +75,23 @@ namespace KolevMetal.Controllers
             return View(model);
         }
 
+
         // POST: Checkout
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Checkout(
             CheckoutViewModel model)
         {
-            var cart = GetCart();
+            await using var transaction =
+                await context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
+            var cart = await cartService.GetCartAsync();
 
             if (!cart.Items.Any())
             {
+                await transaction.RollbackAsync();
+
                 return RedirectToAction("Index", "Cart");
             }
 
@@ -79,29 +99,28 @@ namespace KolevMetal.Controllers
 
             if (!ModelState.IsValid)
             {
+                await transaction.RollbackAsync();
+
                 return View(model);
             }
-
-            await using var transaction =
-                await context.Database.BeginTransactionAsync(
-                    IsolationLevel.Serializable);
 
             var productIds = cart.Items
                 .Select(i => i.ProductId)
                 .ToList();
 
             var products = await context.Products
-    .Include(p => p.Category)
-    .Where(p => productIds.Contains(p.Id))
-    .ToDictionaryAsync(p => p.Id);
+                .Include(p => p.Category)
+                .Where(p => productIds.Contains(p.Id))
+                .ToDictionaryAsync(p => p.Id);
+
 
             // Validate products
             foreach (var item in cart.Items)
             {
                 if (!products.TryGetValue(
-    item.ProductId, out var product)
-    || !product.IsActive
-    || !product.Category.IsActive)
+                    item.ProductId, out var product)
+                    || !product.IsActive
+                    || !product.Category.IsActive)
                 {
                     ModelState.AddModelError(
                         string.Empty,
@@ -132,12 +151,13 @@ namespace KolevMetal.Controllers
 
             if (!ModelState.IsValid)
             {
-                SaveCart(cart);
+                cartService.RefreshGuestCart(cart);
 
                 await transaction.RollbackAsync();
 
                 return View(model);
             }
+
 
             // Create order
             var order = new Order
@@ -164,6 +184,7 @@ namespace KolevMetal.Controllers
                 TotalAmount = 0
             };
 
+
             // Create order items
             foreach (var item in cart.Items)
             {
@@ -185,17 +206,37 @@ namespace KolevMetal.Controllers
                 order.TotalAmount +=
                     product.Price * item.Quantity;
 
+
                 // Update stock
                 product.StockQuantity -= item.Quantity;
 
                 product.UpdatedOn = DateTime.UtcNow;
             }
 
+
+            // Save order
             context.Orders.Add(order);
 
             await context.SaveChangesAsync();
 
+
+            // Clear authenticated user's shopping cart
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                await cartService.ClearAsync();
+            }
+
+
+            // Commit database transaction
             await transaction.CommitAsync();
+
+
+            // Clear guest shopping cart
+            if (User.Identity?.IsAuthenticated != true)
+            {
+                await cartService.ClearAsync();
+            }
+
 
             // Save success information
             var successModel = new OrderSuccessViewModel
@@ -216,11 +257,9 @@ namespace KolevMetal.Controllers
                 SuccessKey,
                 JsonSerializer.Serialize(successModel));
 
-            // Clear shopping cart
-            HttpContext.Session.Remove(CartKey);
-
             return RedirectToAction(nameof(Success));
         }
+
 
         // GET: Success
         [HttpGet]
@@ -244,6 +283,8 @@ namespace KolevMetal.Controllers
 
             return View(model);
         }
+
+
         // GET: MyOrders
         [HttpGet]
         [Authorize]
@@ -263,16 +304,22 @@ namespace KolevMetal.Controllers
                 .Select(o => new OrderHistoryViewModel
                 {
                     Id = o.Id,
+
                     OrderNumber = o.OrderNumber,
+
                     CreatedOn = o.CreatedOn,
+
                     TotalAmount = o.TotalAmount,
+
                     Status = o.Status,
 
                     Items = o.OrderItems
                         .Select(i => new OrderItemViewModel
                         {
                             ProductName = i.ProductName,
+
                             Quantity = i.Quantity,
+
                             UnitPrice = i.UnitPrice
                         })
                         .ToList()
@@ -297,25 +344,38 @@ namespace KolevMetal.Controllers
 
             var order = await context.Orders
                 .AsNoTracking()
-                .Where(o => o.Id == id && o.UserId == userId)
+                .Where(o =>
+                    o.Id == id &&
+                    o.UserId == userId)
                 .Select(o => new OrderDetailsViewModel
                 {
                     Id = o.Id,
+
                     OrderNumber = o.OrderNumber,
+
                     CreatedOn = o.CreatedOn,
+
                     TotalAmount = o.TotalAmount,
+
                     Status = o.Status,
+
                     CustomerName = o.CustomerName,
+
                     Email = o.Email,
+
                     Phone = o.Phone,
+
                     DeliveryAddress = o.DeliveryAddress,
+
                     Notes = o.Notes,
 
                     Items = o.OrderItems
                         .Select(i => new OrderItemViewModel
                         {
                             ProductName = i.ProductName,
+
                             Quantity = i.Quantity,
+
                             UnitPrice = i.UnitPrice
                         })
                         .ToList()
@@ -330,35 +390,14 @@ namespace KolevMetal.Controllers
             return View(order);
         }
 
-        // Get cart from session
-        private CartViewModel GetCart()
-        {
-            var cartJson =
-                HttpContext.Session.GetString(CartKey);
-
-            if (string.IsNullOrEmpty(cartJson))
-            {
-                return new CartViewModel();
-            }
-
-            return JsonSerializer
-                .Deserialize<CartViewModel>(cartJson)
-                ?? new CartViewModel();
-        }
-
-        // Save cart in session
-        private void SaveCart(CartViewModel cart)
-        {
-            HttpContext.Session.SetString(
-                CartKey,
-                JsonSerializer.Serialize(cart));
-        }
 
         // Generate unique order number
         private string GenerateOrderNumber()
         {
             return $"KM-{DateTime.UtcNow:yyyyMMdd}-" +
-                   Guid.NewGuid().ToString("N").ToUpperInvariant();
+                   Guid.NewGuid()
+                       .ToString("N")
+                       .ToUpperInvariant();
         }
     }
 }

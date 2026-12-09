@@ -24,6 +24,7 @@ namespace KolevMetal.Data
         public DbSet<Review> Reviews { get; set; }
         public DbSet<ContactMessage> ContactMessages { get; set; }
         public DbSet<GalleryImage> GalleryImages { get; set; } = null!;
+        public DbSet<ShoppingCartItem> ShoppingCartItems { get; set; } = null!;
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -86,6 +87,27 @@ namespace KolevMetal.Data
             builder.Entity<Order>()
                 .HasIndex(o => o.OrderNumber)
                 .IsUnique();
+
+            builder.Entity<ShoppingCartItem>()
+    .HasOne(c => c.User)
+    .WithMany()
+    .HasForeignKey(c => c.UserId)
+    .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<ShoppingCartItem>()
+                .HasOne(c => c.Product)
+                .WithMany()
+                .HasForeignKey(c => c.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<ShoppingCartItem>()
+                .HasIndex(c => new { c.UserId, c.ProductId })
+                .IsUnique();
+
+            builder.Entity<ShoppingCartItem>()
+                .ToTable(t => t.HasCheckConstraint(
+                    "CK_ShoppingCartItem_Quantity",
+                    "[Quantity] >= 1 AND [Quantity] <= 999"));
         }
 
     }

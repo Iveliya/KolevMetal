@@ -1,14 +1,9 @@
-﻿@using System.Text.Json
-@using Microsoft.AspNetCore.Http
-@using KolevMetal.ViewModels.Cart
+﻿@using KolevMetal.Services
+
+@inject CartService CartService
 
 @{
-    var cartJson = Context.Session.GetString("ShoppingCart");
-
-    var cart = string.IsNullOrEmpty(cartJson)
-        ? new CartViewModel()
-        : JsonSerializer.Deserialize<CartViewModel>(cartJson)
-            ?? new CartViewModel();
+    var cart = await CartService.GetCartAsync();
 
     var cartCount = cart.TotalQuantity;
 }
@@ -276,8 +271,18 @@
                     ТЕХНОЛОГИЯ. МЕТАЛ. <span>КАЧЕСТВО.</span>
                 </div>
 
-                <div>
-                    Всички права запазени.
+                <div class="km-footer-legal">
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Privacy">
+
+                        Политика за поверителност
+
+                    </a>
+
+                    <span>Всички права запазени.</span>
+
                 </div>
 
             </div>
