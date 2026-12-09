@@ -1,0 +1,196 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.Product.ProductFormViewModel
+
+@{
+    ViewData["Title"] = "Редактиране на продукт";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">
+            КОЛЕВ МЕТАЛ / ПРОДУКТИ
+        </span>
+
+        <h1>Редактиране на продукт</h1>
+
+        <p>@Model.Name</p>
+
+    </div>
+
+    <a asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Към продуктите
+
+    </a>
+
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="admin-alert admin-alert-success">
+
+        <i class="bi bi-check-circle"></i>
+
+        @TempData["SuccessMessage"]
+
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="admin-alert admin-alert-error">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+        @TempData["ErrorMessage"]
+
+    </div>
+}
+
+<form asp-action="Edit"
+      asp-route-id="@Model.Id"
+      method="post"
+      enctype="multipart/form-data"
+      id="productForm">
+
+    <partial name="_ProductForm" model="Model" />
+
+</form>
+
+<div class="admin-panel admin-existing-images-panel">
+
+    <div class="admin-panel-heading">
+
+        <div>
+
+            <h2>Качени снимки</h2>
+
+            <p>
+                Управление на изображенията и основната снимка.
+            </p>
+
+        </div>
+
+        <i class="bi bi-images"></i>
+
+    </div>
+
+    @if (!Model.ExistingImages.Any())
+    {
+        <div class="admin-empty">
+
+            <i class="bi bi-image admin-empty-icon"></i>
+
+            <p>Все още няма качени снимки.</p>
+
+        </div>
+    }
+    else
+    {
+        <div class="admin-existing-images-grid">
+
+            @foreach (var image in Model.ExistingImages
+                .OrderByDescending(i => i.IsMain)
+                .ThenBy(i => i.SortOrder))
+            {
+                <div class="admin-image-card @(image.IsMain ? "is-main" : "")">
+
+                    <div class="admin-image-card-photo">
+
+                        <img src="@Url.Content(image.ImageUrl)"
+                             alt="Снимка на @Model.Name"
+                             loading="lazy" />
+
+                        @if (image.IsMain)
+                        {
+                            <span class="admin-main-image-label">
+
+                                <i class="bi bi-star-fill"></i>
+                                Основна снимка
+
+                            </span>
+                        }
+
+                    </div>
+
+                    <div class="admin-image-card-actions">
+
+                        @if (!image.IsMain)
+                        {
+                            <form asp-action="SetMainImage"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="productId"
+                                       value="@Model.Id" />
+
+                                <input type="hidden"
+                                       name="imageId"
+                                       value="@image.Id" />
+
+                                <button type="submit"
+                                        class="admin-btn admin-btn-secondary"
+                                        title="Направи основна">
+
+                                    <i class="bi bi-star"></i>
+                                    Основна
+
+                                </button>
+
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="admin-current-main">
+
+                                <i class="bi bi-check-circle"></i>
+                                Основна
+
+                            </span>
+                        }
+
+                        <form asp-action="DeleteImage"
+                              method="post"
+                              onsubmit="return confirm('Сигурни ли сте, че искате да изтриете тази снимка? Незапазените промени във формата ще бъдат загубени.');">
+
+                            <input type="hidden"
+                                   name="productId"
+                                   value="@Model.Id" />
+
+                            <input type="hidden"
+                                   name="imageId"
+                                   value="@image.Id" />
+
+                            <button type="submit"
+                                    class="admin-action-btn action-delete"
+                                    title="Изтрий снимката"
+                                    aria-label="Изтрий снимката">
+
+                                <i class="bi bi-trash3"></i>
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+
+    <script src="~/js/admin-product.js"
+            asp-append-version="true"></script>
+
+}

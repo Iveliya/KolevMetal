@@ -1,0 +1,48 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.Product.ProductFormViewModel
+
+@{
+    ViewData["Title"] = "Нов продукт";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">
+            КОЛЕВ МЕТАЛ / ПРОДУКТИ
+        </span>
+
+        <h1>Нов продукт</h1>
+
+        <p>Добавете ново изделие към продуктовия каталог.</p>
+
+    </div>
+
+    <a asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Към продуктите
+
+    </a>
+
+</div>
+
+<form asp-action="Create"
+      method="post"
+      enctype="multipart/form-data"
+      id="productForm">
+
+    <partial name="_ProductForm" model="Model" />
+
+</form>
+
+@section Scripts {
+
+    <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />
+
+    <script src="~/js/admin-product.js"
+            asp-append-version="true"></script>
+
+}

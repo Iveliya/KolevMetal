@@ -4,12 +4,10 @@
     ViewData["Title"] = "Продукти";
 }
 
-
 <section class="products-section">
 
     <div class="container">
 
-        <!-- TITLE -->
         <div class="products-simple-heading reveal-up">
 
             <span class="products-heading-line"></span>
@@ -30,13 +28,14 @@
 
                 <a asp-controller="Cart"
                    asp-action="Index">
+
                     КЪМ КОЛИЧКАТА →
+
                 </a>
 
             </div>
         }
 
-        <!-- NO PRODUCTS -->
         @if (!Model.Any())
         {
             <div class="products-empty reveal-up">
@@ -55,118 +54,170 @@
 
             </div>
         }
-
-        <!-- PRODUCTS -->
         else
         {
-        <div class="products-grid">
+            <div class="products-grid">
 
-            @foreach (var product in Model)
-            {
-                <article class="product-card reveal-up">
+                @foreach (var product in Model)
+                {
+                    <article class="product-card reveal-up">
 
+                        <!-- PRODUCT GALLERY -->
 
-                    <!-- PRODUCT IMAGE -->
-                    <div class="product-card-image">
+                        <div class="product-card-image km-product-gallery">
 
-                        @if (!string.IsNullOrEmpty(product.ImageUrl))
-                        {
-                            <img src="@product.ImageUrl"
-                                 alt="@product.Name" />
-                        }
-                        else
-                        {
-                            <div class="product-no-image">
-                                <span>KM</span>
-                            </div>
-                        }
+                            @if (product.ImageUrls.Any())
+                            {
+                                @for (int i = 0; i < product.ImageUrls.Count; i++)
+                                {
+                                    <img src="@Url.Content(product.ImageUrls[i])"
+                                         alt="@product.Name - снимка @(i + 1)"
+                                         class="km-product-slide @(i == 0 ? "active" : "")"
+                                         draggable="false" />
+                                }
 
-                        <div class="product-image-overlay"></div>
+                                <div class="product-image-overlay"></div>
 
-                    </div>
+                                <button type="button"
+                                        class="km-gallery-expand"
+                                        aria-label="Увеличи снимката"
+                                        title="Увеличи снимката">
 
+                                    ⤢
 
-                    <!-- PRODUCT CONTENT -->
-                    <div class="product-card-content">
+                                </button>
 
+                                @if (product.ImageUrls.Count > 1)
+                                {
+                                    <button type="button"
+                                            class="km-gallery-arrow km-gallery-prev"
+                                            aria-label="Предишна снимка">
 
-                        <!-- CATEGORY -->
-                        <span class="product-category">
-                            @product.CategoryName
-                        </span>
+                                        &#10094;
 
+                                    </button>
 
-                        <!-- NAME -->
-                        <h3>
-                            @product.Name
-                        </h3>
+                                    <button type="button"
+                                            class="km-gallery-arrow km-gallery-next"
+                                            aria-label="Следваща снимка">
 
+                                        &#10095;
 
-                        <!-- DESCRIPTION -->
-                        @if (!string.IsNullOrEmpty(product.Description))
-                        {
-                            <p class="product-description">
-                                @product.Description
-                            </p>
-                        }
+                                    </button>
 
+                                    <div class="km-gallery-counter">
 
-                        <!-- PRICE -->
-                        <div class="product-price">
-                            @product.Price.ToString("F2") €
+                                        <span class="km-gallery-current">1</span>
+                                        /
+                                        @product.ImageUrls.Count
+
+                                    </div>
+
+                                    <div class="km-gallery-dots">
+
+                                        @for (int i = 0; i < product.ImageUrls.Count; i++)
+                                        {
+                                            <button type="button"
+                                                    class="km-gallery-dot @(i == 0 ? "active" : "")"
+                                                    data-index="@i"
+                                                    aria-label="Снимка @(i + 1)">
+                                            </button>
+                                        }
+
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="product-no-image">
+
+                                    <span>KM</span>
+
+                                </div>
+                            }
+
                         </div>
 
+                        <!-- PRODUCT CONTENT -->
 
-                        <!-- PURCHASE -->
-                        <form asp-controller="Cart"
-                              asp-action="Add"
-                              method="post"
-                              class="product-purchase">
+                        <div class="product-card-content">
 
-                            <input type="hidden"
-                                   name="productId"
-                                   value="@product.Id" />
+                            <span class="product-category">
 
-                            <div class="product-quantity">
+                                @product.CategoryName
 
-                                <button type="button"
-                                        class="quantity-button"
-                                        onclick="decreaseQuantity(@product.Id)">
-                                    −
-                                </button>
+                            </span>
 
-                                <input type="number"
-                                       id="quantity-@product.Id"
-                                       name="quantity"
-                                       class="quantity-input"
-                                       value="1"
-                                       min="1"
-                                       max="999"
-                                       readonly />
+                            <h3>@product.Name</h3>
 
-                                <button type="button"
-                                        class="quantity-button"
-                                        onclick="increaseQuantity(@product.Id)">
-                                    +
-                                </button>
+                            @if (!string.IsNullOrEmpty(product.Description))
+                            {
+                                <p class="product-description">
+
+                                    @product.Description
+
+                                </p>
+                            }
+
+                            <div class="product-price">
+
+                                @product.Price.ToString("F2") €
 
                             </div>
 
-                            <button type="submit"
-                                    class="add-to-cart-button">
+                            <form asp-controller="Cart"
+                                  asp-action="Add"
+                                  method="post"
+                                  class="product-purchase">
 
-                                <span>ДОБАВИ В КОЛИЧКАТА</span>
+                                <input type="hidden"
+                                       name="productId"
+                                       value="@product.Id" />
 
-                            </button>
+                                <div class="product-quantity">
 
-                        </form>
+                                    <button type="button"
+                                            class="quantity-button"
+                                            onclick="decreaseQuantity(@product.Id)">
 
-                    </div>
+                                        −
 
-                </article>
-            }
+                                    </button>
 
-        </div>
+                                    <input type="number"
+                                           id="quantity-@product.Id"
+                                           name="quantity"
+                                           class="quantity-input"
+                                           value="1"
+                                           min="1"
+                                           max="999"
+                                           readonly />
+
+                                    <button type="button"
+                                            class="quantity-button"
+                                            onclick="increaseQuantity(@product.Id)">
+
+                                        +
+
+                                    </button>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="add-to-cart-button">
+
+                                    <span>ДОБАВИ В КОЛИЧКАТА</span>
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
         }
 
     </div>
@@ -174,8 +225,8 @@
 </section>
 
 
-
 <!-- CUSTOM PRODUCT CTA -->
+
 <section class="products-cta">
 
     <div class="container">
@@ -186,20 +237,19 @@
                 НЕ НАМИРАТЕ ТОВА, КОЕТО ТЪРСИТЕ?
             </span>
 
-
             <h2>
                 ИМАТЕ СОБСТВЕНА<br />
                 <strong>ИДЕЯ ОТ МЕТАЛ?</strong>
             </h2>
-
 
             <p>
                 Изпратете ни чертеж, размери или описание
                 на Вашия проект.
             </p>
 
-
-            <a href="/#contact"
+            <a asp-area=""
+               asp-controller="Inquiry"
+               asp-action="Index"
                class="km-btn km-btn-primary">
 
                 ИЗПРАТИ ЗАПИТВАНЕ
@@ -213,36 +263,79 @@
 </section>
 
 
+<!-- FULLSCREEN IMAGE GALLERY -->
 
-<!-- QUANTITY JAVASCRIPT -->
-<script>
+<div id="kmProductLightbox"
+     class="km-product-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Галерия на продукта"
+     hidden>
 
-      function increaseQuantity(productId) {
+    <button type="button"
+            class="km-lightbox-close"
+            aria-label="Затвори">
 
-        const input =
-            document.getElementById("quantity-" + productId);
+        &times;
 
-        const currentValue = parseInt(input.value);
+    </button>
 
-        if (currentValue < 999) {
-            input.value = currentValue + 1;
+    <button type="button"
+            class="km-lightbox-prev"
+            aria-label="Предишна снимка">
+
+        &#10094;
+
+    </button>
+
+    <img id="kmLightboxImage" alt="" />
+
+    <button type="button"
+            class="km-lightbox-next"
+            aria-label="Следваща снимка">
+
+        &#10095;
+
+    </button>
+
+    <div id="kmLightboxCounter"
+         class="km-lightbox-counter">
+    </div>
+
+</div>
+
+
+@section Scripts
+{
+    <script src="~/js/product-gallery.js"
+            asp-append-version="true">
+    </script>
+
+    <script>
+
+        function increaseQuantity(productId) {
+
+            const input =
+                document.getElementById("quantity-" + productId);
+
+            const currentValue = parseInt(input.value);
+
+            if (currentValue < 999) {
+                input.value = currentValue + 1;
+            }
         }
-    }
 
+        function decreaseQuantity(productId) {
 
-    function decreaseQuantity(productId) {
+            const input =
+                document.getElementById("quantity-" + productId);
 
-        const input =
-            document.getElementById("quantity-" + productId);
+            const currentValue = parseInt(input.value);
 
-        const currentValue =
-            parseInt(input.value);
-
-        if (currentValue > 1) {
-
-            input.value = currentValue - 1;
-
+            if (currentValue > 1) {
+                input.value = currentValue - 1;
+            }
         }
-    }
 
-</script>
+    </script>
+}

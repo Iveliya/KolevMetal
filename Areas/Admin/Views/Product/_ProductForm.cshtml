@@ -1,0 +1,274 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.Product.ProductFormViewModel
+
+<input asp-for="Id" type="hidden" />
+
+<div asp-validation-summary="ModelOnly"
+     class="admin-validation">
+</div>
+
+<div class="admin-product-form-grid">
+
+    <!-- PRODUCT INFORMATION -->
+
+    <div class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <div>
+                <h2>Информация за продукта</h2>
+                <p>Основни характеристики и наличност.</p>
+            </div>
+
+            <i class="bi bi-box-seam"></i>
+
+        </div>
+
+        <div class="admin-form">
+
+            <div class="admin-form-group">
+
+                <label asp-for="Name"></label>
+
+                <input asp-for="Name"
+                       class="admin-input"
+                       placeholder="Въведете име на продукта..." />
+
+                <span asp-validation-for="Name"
+                      class="admin-validation"></span>
+
+            </div>
+
+            <div class="admin-form-group">
+
+                <label asp-for="CategoryId"></label>
+
+                <select asp-for="CategoryId"
+                        asp-items="Model.Categories"
+                        class="admin-input">
+
+                    <option value="">Изберете категория</option>
+
+                </select>
+
+                <span asp-validation-for="CategoryId"
+                      class="admin-validation"></span>
+
+            </div>
+
+            <div class="admin-form-group">
+
+                <label asp-for="Description"></label>
+
+                <textarea asp-for="Description"
+                          class="admin-input"
+                          rows="7"
+                          placeholder="Описание, размери, материал и характеристики..."></textarea>
+
+                <span asp-validation-for="Description"
+                      class="admin-validation"></span>
+
+            </div>
+
+            <div class="admin-form-row">
+
+                <div class="admin-form-group">
+
+                    <label asp-for="Price"></label>
+
+                    <div class="admin-input-with-icon">
+
+                        <input asp-for="Price"
+                               type="number"
+                               min="0.01"
+                               step="0.01"
+                               class="admin-input" />
+
+                        <span>€</span>
+
+                    </div>
+
+                    <span asp-validation-for="Price"
+                          class="admin-validation"></span>
+
+                </div>
+
+                <div class="admin-form-group">
+
+                    <label asp-for="StockQuantity"></label>
+
+                    <input asp-for="StockQuantity"
+                           type="number"
+                           min="0"
+                           step="1"
+                           class="admin-input" />
+
+                    <span asp-validation-for="StockQuantity"
+                          class="admin-validation"></span>
+
+                </div>
+
+            </div>
+
+            <div class="admin-switch-container">
+
+                <div>
+
+                    <strong>Активен продукт</strong>
+
+                    <p>
+                        Продуктът може да се показва в каталога,
+                        когато и неговата категория е активна.
+                    </p>
+
+                </div>
+
+                <label class="admin-switch">
+
+                    <input asp-for="IsActive"
+                           aria-label="Активен продукт" />
+
+                    <span class="admin-switch-slider"></span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PRODUCT IMAGES -->
+
+    <div class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <div>
+
+                <h2>Снимки на продукта</h2>
+
+                <p>Добавете изображения на изделието.</p>
+
+            </div>
+
+            <i class="bi bi-images"></i>
+
+        </div>
+
+        <div class="admin-form">
+
+            <div class="admin-upload-area">
+
+                <i class="bi bi-cloud-arrow-up"></i>
+
+                <h3>Добавете снимки</h3>
+
+                <p>
+                    Изберете една или няколко снимки
+                    от вашия компютър.
+                </p>
+
+                <label for="NewImages"
+                       class="admin-btn admin-btn-secondary">
+
+                    <i class="bi bi-folder2-open"></i>
+                    Избери файлове
+
+                </label>
+
+                <input asp-for="NewImages"
+                       type="file"
+                       multiple
+                       accept=".jpg,.jpeg,.png,.webp"
+                       class="admin-file-input"
+                       data-existing-count="@Model.ExistingImages.Count" />
+
+                <small>
+                    JPG, JPEG, PNG, WEBP · До 5 MB на снимка
+                </small>
+
+                <small>
+                    Максимум 10 снимки на продукт
+                </small>
+
+            </div>
+
+            <span asp-validation-for="NewImages"
+                  class="admin-validation"></span>
+
+            <div id="imageUploadError"
+                 class="admin-validation"
+                 hidden>
+            </div>
+
+            <div id="imagePreviewSection"
+                 class="admin-preview-section"
+                 hidden>
+
+                <div class="admin-preview-heading">
+
+                    <h3>Избрани снимки</h3>
+
+                    <span id="imagePreviewCount"></span>
+
+                </div>
+
+                <div id="imagePreview"
+                     class="admin-image-preview-grid">
+                </div>
+
+            </div>
+
+            @if (Model.ExistingImages.Any())
+            {
+                <div class="admin-upload-note">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    <span>
+                        Вече качени снимки:
+                        @Model.ExistingImages.Count от 10.
+                        Можете да ги управлявате под формата.
+                    </span>
+
+                </div>
+            }
+            else
+            {
+                <div class="admin-upload-note">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    <span>
+                        Първата качена снимка автоматично
+                        ще бъде основна.
+                    </span>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="admin-form-actions">
+
+    <a asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Отказ
+
+    </a>
+
+    <button type="submit"
+            class="admin-btn admin-btn-primary">
+
+        <i class="bi bi-check-lg"></i>
+        Запази продукта
+
+    </button>
+
+</div>

@@ -1021,3 +1021,415 @@ textarea.admin-input {
         min-width: 580px;
     }
 }
+
+/* =========================================
+   ADMIN - PRODUCT MANAGEMENT
+   ========================================= */
+
+.admin-product-table {
+    min-width: 850px;
+}
+
+.admin-product-cell {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 220px;
+}
+
+    .admin-product-cell > div:last-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+.admin-product-thumbnail,
+.admin-product-placeholder {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    background: #1b1b1b;
+    border: 1px solid var(--admin-border);
+}
+
+.admin-product-thumbnail {
+    object-fit: cover;
+}
+
+.admin-product-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 1.5rem;
+}
+
+.admin-table td .admin-category-warning {
+    color: #ffb35b;
+}
+
+.admin-product-filters {
+    align-items: stretch;
+}
+
+    .admin-product-filters select {
+        min-width: 145px;
+    }
+
+.admin-image-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #aaa;
+}
+
+    .admin-image-count i {
+        color: var(--admin-orange);
+    }
+
+.admin-empty-icon {
+    display: block;
+    margin-bottom: 15px;
+    color: #555;
+    font-size: 2rem;
+}
+
+
+/* =========================================
+   PRODUCT STOCK
+   ========================================= */
+
+.admin-stock {
+    display: inline-block;
+    padding: 6px 10px;
+    border: 1px solid currentColor;
+    font-size: .75rem;
+    white-space: nowrap;
+}
+
+.stock-available {
+    color: #65c58b;
+    background: rgba(101, 197, 139, .05);
+}
+
+.stock-low {
+    color: #ffb35b;
+    background: rgba(255, 179, 91, .05);
+}
+
+.stock-empty {
+    color: #ff7777;
+    background: rgba(255, 119, 119, .05);
+}
+
+
+/* =========================================
+   PRODUCT FORM
+   ========================================= */
+
+.admin-product-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.admin-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-input-with-icon {
+    position: relative;
+}
+
+    .admin-input-with-icon input {
+        padding-right: 45px;
+    }
+
+    .admin-input-with-icon > span {
+        position: absolute;
+        top: 50%;
+        right: 15px;
+        transform: translateY(-50%);
+        color: var(--admin-orange);
+        font-size: 1rem;
+        pointer-events: none;
+    }
+
+
+/* =========================================
+   PRODUCT IMAGE UPLOAD
+   ========================================= */
+
+.admin-upload-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 270px;
+    padding: 30px 20px;
+    background: #0c0c0c;
+    border: 1px dashed #484848;
+    text-align: center;
+    transition: border-color .2s ease;
+}
+
+    .admin-upload-area:hover,
+    .admin-upload-area:focus-within {
+        border-color: var(--admin-orange);
+    }
+
+    .admin-upload-area > i {
+        color: var(--admin-orange);
+        font-size: 2.8rem;
+    }
+
+    .admin-upload-area h3 {
+        margin: 0;
+        color: #eee;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .admin-upload-area p {
+        max-width: 280px;
+        margin: 0;
+        color: #999;
+        font-size: .8rem;
+        line-height: 1.7;
+    }
+
+    .admin-upload-area small {
+        color: #777;
+        font-size: .7rem;
+    }
+
+.admin-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.admin-upload-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(255, 106, 0, .04);
+    border: 1px solid rgba(255, 106, 0, .15);
+    color: #999;
+    font-size: .75rem;
+    line-height: 1.6;
+}
+
+    .admin-upload-note i {
+        flex-shrink: 0;
+        color: var(--admin-orange);
+        font-size: 1rem;
+    }
+
+
+/* =========================================
+   IMAGE PREVIEW
+   ========================================= */
+
+.admin-preview-section {
+    margin-top: 25px;
+}
+
+.admin-preview-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+    .admin-preview-heading h3 {
+        margin: 0;
+        color: #ddd;
+        font-size: .85rem;
+        font-weight: 600;
+    }
+
+    .admin-preview-heading span {
+        color: #888;
+        font-size: .75rem;
+    }
+
+.admin-image-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.admin-preview-card {
+    position: relative;
+    min-width: 0;
+    background: #171717;
+    border: 1px solid #333;
+}
+
+    .admin-preview-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+    }
+
+    .admin-preview-card small {
+        display: block;
+        padding: 8px;
+        overflow: hidden;
+        color: #999;
+        font-size: .65rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+.admin-preview-remove {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    background: rgba(0, 0, 0, .85);
+    border: 1px solid #555;
+    color: #fff;
+    font-size: .75rem;
+    cursor: pointer;
+}
+
+    .admin-preview-remove:hover {
+        background: #a52c2c;
+        border-color: #ff7777;
+    }
+
+
+/* =========================================
+   EXISTING PRODUCT IMAGES
+   ========================================= */
+
+.admin-existing-images-panel {
+    margin-top: 30px;
+}
+
+.admin-existing-images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px;
+    padding: 25px;
+}
+
+.admin-image-card {
+    min-width: 0;
+    background: #0e0e0e;
+    border: 1px solid var(--admin-border);
+    transition: border-color .2s ease;
+}
+
+    .admin-image-card:hover {
+        border-color: #555;
+    }
+
+    .admin-image-card.is-main {
+        border-color: var(--admin-orange);
+    }
+
+.admin-image-card-photo {
+    position: relative;
+    overflow: hidden;
+    background: #191919;
+}
+
+    .admin-image-card-photo img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: contain;
+    }
+
+.admin-main-image-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    background: var(--admin-orange);
+    color: #fff;
+    font-size: .65rem;
+    font-weight: 600;
+}
+
+.admin-image-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    border-top: 1px solid var(--admin-border);
+}
+
+    .admin-image-card-actions form {
+        margin: 0;
+    }
+
+    .admin-image-card-actions .admin-btn {
+        min-height: 37px;
+        padding: 8px 12px;
+        font-size: .7rem;
+    }
+
+.admin-current-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--admin-orange);
+    font-size: .75rem;
+}
+
+
+/* =========================================
+   PRODUCT RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1250px) {
+
+    .admin-product-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .admin-image-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-existing-images-grid {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .admin-upload-area {
+        min-height: 230px;
+        padding: 20px 15px;
+    }
+}

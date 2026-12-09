@@ -72,10 +72,15 @@
 
                 </a>
 
-                <span class="admin-nav-link disabled">
-                    <i class="bi bi-box-seam"></i>
-                    <span>Продукти</span>
-                </span>
+                <a asp-area="Admin"
+   asp-controller="Product"
+   asp-action="Index"
+   class="admin-nav-link @(currentController == "Product" ? "active" : "")">
+
+    <i class="bi bi-box-seam"></i>
+    <span>Продукти</span>
+
+</a>
 
                 <a asp-area="Admin"
    asp-controller="Category"

@@ -402,3 +402,6 @@ FodyWeavers.xsd
 
 # Private customer inquiry files
 **/App_Data/InquiryFiles/
+
+# Uploaded product images
+**/wwwroot/uploads/products/
