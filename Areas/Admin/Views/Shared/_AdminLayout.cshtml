@@ -46,14 +46,15 @@
         <aside class="admin-sidebar" id="adminSidebar">
 
             <a asp-area="Admin"
-   asp-controller="Dashboard"
-   asp-action="Index"
-   class="admin-nav-link @(currentController == "Dashboard" ? "active" : "")">
+               asp-controller="Dashboard"
+               asp-action="Index"
+               class="admin-brand">
 
-    <i class="bi bi-grid"></i>
-    <span>Табло</span>
+                КОЛЕВ <strong>МЕТАЛ</strong>
 
-</a>
+                <span>ADMINISTRATION</span>
+
+            </a>
 
             <div class="admin-menu-label">
                 УПРАВЛЕНИЕ
@@ -64,38 +65,42 @@
                 <a asp-area="Admin"
                    asp-controller="Dashboard"
                    asp-action="Index"
-                   class="admin-nav-link active">
+                   class="admin-nav-link @(currentController == "Dashboard" ? "active" : "")">
 
                     <i class="bi bi-grid"></i>
-
                     <span>Табло</span>
 
                 </a>
 
                 <a asp-area="Admin"
-   asp-controller="Product"
-   asp-action="Index"
-   class="admin-nav-link @(currentController == "Product" ? "active" : "")">
+                   asp-controller="Product"
+                   asp-action="Index"
+                   class="admin-nav-link @(currentController == "Product" ? "active" : "")">
 
-    <i class="bi bi-box-seam"></i>
-    <span>Продукти</span>
+                    <i class="bi bi-box-seam"></i>
+                    <span>Продукти</span>
 
-</a>
+                </a>
 
                 <a asp-area="Admin"
-   asp-controller="Category"
-   asp-action="Index"
-   class="admin-nav-link @(currentController == "Category" ? "active" : "")">
+                   asp-controller="Category"
+                   asp-action="Index"
+                   class="admin-nav-link @(currentController == "Category" ? "active" : "")">
 
-    <i class="bi bi-collection"></i>
-    <span>Категории</span>
+                    <i class="bi bi-collection"></i>
+                    <span>Категории</span>
 
-</a>
+                </a>
 
-                <span class="admin-nav-link disabled">
+                <a asp-area="Admin"
+                   asp-controller="Order"
+                   asp-action="Index"
+                   class="admin-nav-link @(currentController == "Order" ? "active" : "")">
+
                     <i class="bi bi-cart3"></i>
                     <span>Поръчки</span>
-                </span>
+
+                </a>
 
                 <span class="admin-nav-link disabled">
                     <i class="bi bi-file-earmark-text"></i>
@@ -142,7 +147,6 @@
                    class="admin-nav-link">
 
                     <i class="bi bi-box-arrow-up-right"></i>
-
                     <span>Към сайта</span>
 
                 </a>
@@ -156,7 +160,6 @@
                             class="admin-logout">
 
                         <i class="bi bi-box-arrow-right"></i>
-
                         Изход
 
                     </button>
@@ -166,7 +169,6 @@
             </div>
 
         </aside>
-
 
         <!-- MAIN CONTENT -->
 
@@ -237,7 +239,8 @@
     </script>
 
     <script src="~/js/admin.js"
-            asp-append-version="true"></script>
+            asp-append-version="true">
+    </script>
 
     @await RenderSectionAsync("Scripts", required: false)
 

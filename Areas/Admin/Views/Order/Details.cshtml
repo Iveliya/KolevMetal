@@ -1,0 +1,489 @@
+﻿@using KolevMetal.Entities.Enums
+@using KolevMetal.Areas.Admin.Controllers
+@model KolevMetal.Areas.Admin.ViewModels.Order.OrderDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли на поръчка";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">
+            УПРАВЛЕНИЕ НА ПОРЪЧКИТЕ
+        </span>
+
+        <h1>Детайли на поръчка</h1>
+
+        <p class="admin-order-number">
+            @Model.OrderNumber
+        </p>
+
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="Order"
+       asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+
+        Към поръчките
+
+    </a>
+
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="admin-alert admin-alert-success">
+
+        <i class="bi bi-check-circle"></i>
+
+        @TempData["SuccessMessage"]
+
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="admin-alert admin-alert-error">
+
+        <i class="bi bi-exclamation-circle"></i>
+
+        @TempData["ErrorMessage"]
+
+    </div>
+}
+
+<!-- ORDER SUMMARY -->
+
+<div class="admin-stats-grid">
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-info-circle"></i>
+        </div>
+
+        <span>Текущ статус</span>
+
+        <div class="admin-order-current-status">
+
+            <span class="admin-status status-@Model.Status.ToString().ToLowerInvariant()">
+
+                @OrderController.GetStatusName(Model.Status)
+
+            </span>
+
+        </div>
+
+        <small>Статус на поръчката</small>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-box-seam"></i>
+        </div>
+
+        <span>Общо количество</span>
+
+        <strong>@Model.TotalQuantity бр.</strong>
+
+        <small>Поръчани артикули</small>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-currency-euro"></i>
+        </div>
+
+        <span>Обща стойност</span>
+
+        <strong>
+            @Model.TotalAmount.ToString("F2") €
+        </strong>
+
+        <small>Стойност на поръчката</small>
+
+    </div>
+
+</div>
+
+<div class="admin-order-info-grid">
+
+    <!-- CUSTOMER INFORMATION -->
+
+    <div class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <div>
+                <h2>Информация за клиента</h2>
+                <p>Данни за контакт</p>
+            </div>
+
+            <i class="bi bi-person"></i>
+
+        </div>
+
+        <div class="admin-order-info-body">
+
+            <div class="admin-order-info-row">
+
+                <span>Име на клиента</span>
+
+                <strong>@Model.CustomerName</strong>
+
+            </div>
+
+            <div class="admin-order-info-row">
+
+                <span>Имейл</span>
+
+                <a href="mailto:@Model.Email">
+                    @Model.Email
+                </a>
+
+            </div>
+
+            <div class="admin-order-info-row">
+
+                <span>Телефон</span>
+
+                <a href="tel:@Model.Phone">
+                    @Model.Phone
+                </a>
+
+            </div>
+
+            <div class="admin-order-info-row">
+
+                <span>Вид клиент</span>
+
+                <strong>
+
+                    @(Model.IsRegisteredCustomer
+                        ? "Регистриран клиент"
+                        : "Без свързан профил")
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DELIVERY INFORMATION -->
+
+    <div class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <div>
+                <h2>Информация за доставката</h2>
+                <p>Адрес и допълнителни данни</p>
+            </div>
+
+            <i class="bi bi-truck"></i>
+
+        </div>
+
+        <div class="admin-order-info-body">
+
+            <div class="admin-order-info-row">
+
+                <span>Адрес за доставка</span>
+
+                <strong>@Model.DeliveryAddress</strong>
+
+            </div>
+
+            <div class="admin-order-info-row">
+
+                <span>Начин на плащане</span>
+
+                <strong>Наложен платеж</strong>
+
+            </div>
+
+            <div class="admin-order-info-row">
+
+                <span>Дата на поръчката</span>
+
+                <strong>
+                    @Model.CreatedOn.ToString("dd.MM.yyyy HH:mm") UTC
+                </strong>
+
+            </div>
+
+            <div class="admin-order-info-row">
+
+                <span>Допълнителни бележки</span>
+
+                <strong class="admin-order-notes">
+
+                    @(string.IsNullOrWhiteSpace(Model.Notes)
+                        ? "Няма допълнителни бележки."
+                        : Model.Notes)
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ORDER PRODUCTS -->
+
+<div class="admin-panel admin-order-products-panel">
+
+    <div class="admin-panel-heading">
+
+        <div>
+
+            <h2>Поръчани продукти</h2>
+
+            <p>Артикули и количества</p>
+
+        </div>
+
+        <i class="bi bi-box-seam"></i>
+
+    </div>
+
+    <div class="admin-table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Продукт</th>
+                    <th>Количество</th>
+                    <th>Единична цена</th>
+                    <th>Общо</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+
+                        <td>
+
+                            <div class="admin-order-product">
+
+                                @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                                {
+                                    <img src="@Url.Content(item.ImageUrl)"
+                                         alt="@item.ProductName"
+                                         class="admin-order-product-image" />
+                                }
+                                else
+                                {
+                                    <div class="admin-order-product-image admin-order-image-placeholder">
+
+                                        <i class="bi bi-image"></i>
+
+                                    </div>
+                                }
+
+                                <div>
+
+                                    <strong>
+                                        @item.ProductName
+                                    </strong>
+
+                                    <small>
+                                        ID: @item.ProductId
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                        <td>@item.Quantity бр.</td>
+
+                        <td>
+                            @item.UnitPrice.ToString("F2") €
+                        </td>
+
+                        <td class="admin-price">
+                            @item.TotalPrice.ToString("F2") €
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="admin-order-total">
+
+        <span>ОБЩА СТОЙНОСТ</span>
+
+        <strong>
+            @Model.TotalAmount.ToString("F2") €
+        </strong>
+
+    </div>
+
+</div>
+
+<!-- CHANGE STATUS -->
+
+<div class="admin-panel">
+
+    <div class="admin-panel-heading">
+
+        <div>
+
+            <h2>Управление на статуса</h2>
+
+            <p>Промяна на състоянието на поръчката</p>
+
+        </div>
+
+        <i class="bi bi-arrow-repeat"></i>
+
+    </div>
+
+    <div class="admin-order-info-body">
+
+        @if (Model.CanChangeStatus &&
+             Model.AvailableStatuses.Any())
+        {
+            <form asp-area="Admin"
+                  asp-controller="Order"
+                  asp-action="ChangeStatus"
+                  method="post"
+                  id="orderStatusForm">
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.Id" />
+
+                <input type="hidden"
+                       name="expectedStatus"
+                       value="@Model.Status" />
+
+                <div class="admin-order-status-form">
+
+                    <div class="admin-form-group">
+
+                        <label for="newStatus">
+                            Нов статус
+                        </label>
+
+                        <select id="newStatus"
+                                name="newStatus"
+                                class="admin-input"
+                                required>
+
+                            <option value="">
+                                Изберете статус
+                            </option>
+
+                            @foreach (var status in Model.AvailableStatuses)
+                            {
+                                <option value="@status.Value">
+                                    @status.Text
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+                    <button type="submit"
+                            class="admin-btn admin-btn-primary">
+
+                        <i class="bi bi-check2"></i>
+
+                        Запази статуса
+
+                    </button>
+
+                </div>
+
+                <div id="cancelOrderWarning"
+                     class="admin-order-warning"
+                     hidden>
+
+                    <i class="bi bi-exclamation-triangle"></i>
+
+                    <div>
+
+                        <strong>Внимание!</strong>
+
+                        <p>
+                            При анулиране на поръчката
+                            количествата ще бъдат възстановени
+                            в склада. Действието е необратимо.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </form>
+        }
+        else
+        {
+            <div class="admin-order-final-status">
+
+                <i class="bi bi-lock"></i>
+
+                @if (Model.Status == OrderStatus.Completed)
+                {
+                    <span>
+                        Поръчката е завършена.
+                        Статусът не може да бъде променян.
+                    </span>
+                }
+                else if (Model.Status == OrderStatus.Cancelled)
+                {
+                    <span>
+                        Поръчката е анулирана.
+                        Не са позволени последващи промени.
+                    </span>
+                }
+                else
+                {
+                    <span>
+                        Няма позволени промени на статуса.
+                    </span>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/admin-order.js"
+            asp-append-version="true">
+    </script>
+
+}
