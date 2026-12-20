@@ -405,3 +405,9 @@ FodyWeavers.xsd
 
 # Uploaded product images
 **/wwwroot/uploads/products/
+
+# Uploaded gallery images
+**/wwwroot/uploads/gallery/
+
+# Private customer inquiry files
+**/App_Data/InquiryFiles/

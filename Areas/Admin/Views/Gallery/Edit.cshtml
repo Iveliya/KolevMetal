@@ -1,0 +1,82 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.Gallery.GalleryFormViewModel
+
+@{
+    ViewData["Title"] = "Редактиране на снимка";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">ГАЛЕРИЯ</span>
+
+        <h1>Редактиране на снимка</h1>
+
+        <p>Променете информацията или заменете изображението.</p>
+
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="Gallery"
+       asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Назад
+
+    </a>
+
+</div>
+
+<div class="admin-panel">
+
+    <div class="admin-panel-heading">
+        <h2>Информация за снимката</h2>
+    </div>
+
+    <form asp-area="Admin"
+          asp-controller="Gallery"
+          asp-action="Edit"
+          asp-route-id="@Model.Id"
+          method="post"
+          enctype="multipart/form-data"
+          class="admin-form">
+
+        <input asp-for="Id" type="hidden" />
+
+        <partial name="_GalleryForm" model="Model" />
+
+        <div class="admin-form-actions">
+
+            <button type="submit"
+                    class="admin-btn admin-btn-primary">
+
+                <i class="bi bi-check-lg"></i>
+                Запази промените
+
+            </button>
+
+            <a asp-area="Admin"
+               asp-controller="Gallery"
+               asp-action="Index"
+               class="admin-btn admin-btn-secondary">
+
+                Отказ
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/admin-gallery.js"
+            asp-append-version="true">
+    </script>
+
+}

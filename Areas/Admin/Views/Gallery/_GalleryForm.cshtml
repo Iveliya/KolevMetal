@@ -1,0 +1,183 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.Gallery.GalleryFormViewModel
+
+<div asp-validation-summary="ModelOnly"
+     class="text-danger">
+</div>
+
+<div class="admin-gallery-form-grid">
+
+    <div class="admin-form-group">
+
+        <label asp-for="Title">Заглавие *</label>
+
+        <input asp-for="Title"
+               class="admin-input"
+               placeholder="Например: Метална конструкция" />
+
+        <span asp-validation-for="Title"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="admin-form-group">
+
+        <label asp-for="Category">Категория *</label>
+
+        <input asp-for="Category"
+               class="admin-input"
+               list="galleryCategories"
+               placeholder="Изберете или въведете категория" />
+
+        <datalist id="galleryCategories">
+
+            @foreach (var category in Model.ExistingCategories)
+            {
+                <option value="@category"></option>
+            }
+
+        </datalist>
+
+        <span asp-validation-for="Category"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="admin-form-group admin-gallery-full-width">
+
+        <label asp-for="Description">Описание</label>
+
+        <textarea asp-for="Description"
+                  class="admin-input"
+                  rows="5"
+                  placeholder="Кратко описание на реализирания проект...">
+        </textarea>
+
+        <span asp-validation-for="Description"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="admin-form-group">
+
+        <label asp-for="SortOrder">Позиция</label>
+
+        <input asp-for="SortOrder"
+               type="number"
+               min="0"
+               max="100000"
+               class="admin-input" />
+
+        <small class="admin-gallery-help">
+            По-малките числа се показват първи в галерията.
+        </small>
+
+        <span asp-validation-for="SortOrder"
+              class="text-danger">
+        </span>
+
+    </div>
+
+    <div class="admin-form-group">
+
+        <label>Видимост</label>
+
+        <div class="admin-gallery-visibility">
+
+            <input asp-for="IsActive"
+                   class="form-check-input" />
+
+            <label asp-for="IsActive">
+                Показвай в публичната галерия
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+@if (Model.Id != 0 &&
+     !string.IsNullOrWhiteSpace(Model.ExistingImagePath))
+{
+    <div class="admin-form-group">
+
+        <label>Текуща снимка</label>
+
+        <div class="admin-gallery-existing">
+
+            <img src="@Url.Content(Model.ExistingImagePath)"
+                 alt="@Model.Title" />
+
+        </div>
+
+        <small class="admin-gallery-help">
+
+            Ако не изберете нова снимка,
+            текущата ще бъде запазена.
+
+        </small>
+
+    </div>
+}
+
+<div class="admin-form-group">
+
+    <label for="galleryFiles">
+
+        @(Model.Id == 0
+            ? "Изберете снимки *"
+            : "Замени снимката")
+
+    </label>
+
+    <div class="admin-gallery-upload-zone">
+
+        <i class="bi bi-cloud-arrow-up"></i>
+
+        <h3>Качване на изображения</h3>
+
+        <p>JPG, JPEG, PNG или WEBP · до 5 MB на снимка</p>
+
+        @if (Model.Id == 0)
+        {
+            <input type="file"
+                   id="galleryFiles"
+                   name="Files"
+                   accept=".jpg,.jpeg,.png,.webp"
+                   multiple
+                   data-max-files="10"
+                   class="admin-input" />
+
+            <small>
+                Можете да качите до 10 снимки едновременно.
+            </small>
+        }
+        else
+        {
+            <input type="file"
+                   id="galleryFiles"
+                   name="Files"
+                   accept=".jpg,.jpeg,.png,.webp"
+                   data-max-files="1"
+                   class="admin-input" />
+        }
+
+    </div>
+
+    <span asp-validation-for="Files"
+          class="text-danger">
+    </span>
+
+    <div id="galleryFileError"
+         class="text-danger"
+         role="alert">
+    </div>
+
+    <div id="galleryPreview"
+         class="admin-gallery-preview-grid">
+    </div>
+
+</div>
