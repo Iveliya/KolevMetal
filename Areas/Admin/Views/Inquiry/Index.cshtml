@@ -1,0 +1,352 @@
+﻿@using KolevMetal.Areas.Admin.Controllers
+@model KolevMetal.Areas.Admin.ViewModels.Inquiry.InquiryIndexViewModel
+
+@{
+    ViewData["Title"] = "Запитвания";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+        <span class="admin-eyebrow">УПРАВЛЕНИЕ</span>
+
+        <h1>Запитвания</h1>
+
+        <p>Преглед и обработка на клиентски запитвания.</p>
+    </div>
+
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="admin-alert admin-alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="admin-alert admin-alert-error">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="admin-stats-grid">
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon">
+            <i class="bi bi-file-earmark-text"></i>
+        </div>
+
+        <div>
+            <span>Всички запитвания</span>
+            <h3>@Model.TotalInquiries</h3>
+        </div>
+    </div>
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon">
+            <i class="bi bi-bell"></i>
+        </div>
+
+        <div>
+            <span>Нови</span>
+            <h3>@Model.NewInquiries</h3>
+        </div>
+    </div>
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon">
+            <i class="bi bi-hourglass-split"></i>
+        </div>
+
+        <div>
+            <span>В обработка</span>
+            <h3>@Model.InProgressInquiries</h3>
+        </div>
+    </div>
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon">
+            <i class="bi bi-check-circle"></i>
+        </div>
+
+        <div>
+            <span>Отговорени</span>
+            <h3>@Model.AnsweredInquiries</h3>
+        </div>
+    </div>
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon">
+            <i class="bi bi-archive"></i>
+        </div>
+
+        <div>
+            <span>Приключени</span>
+            <h3>@Model.ClosedInquiries</h3>
+        </div>
+    </div>
+
+    <div class="admin-stat-card">
+        <div class="admin-stat-icon">
+            <i class="bi bi-paperclip"></i>
+        </div>
+
+        <div>
+            <span>Прикачени файлове</span>
+            <h3>@Model.TotalFiles</h3>
+        </div>
+    </div>
+
+</div>
+
+<div class="admin-panel admin-inquiry-filter-panel">
+
+    <div class="admin-panel-heading">
+        <h2>Търсене и филтриране</h2>
+    </div>
+
+    <form asp-area="Admin"
+          asp-controller="Inquiry"
+          asp-action="Index"
+          method="get"
+          class="admin-inquiry-filters">
+
+        <div class="admin-form-group">
+
+            <label asp-for="SearchTerm">Търсене</label>
+
+            <input asp-for="SearchTerm"
+                   class="admin-input"
+                   placeholder="Клиент, имейл, тема..." />
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="ServiceId">Услуга</label>
+
+            <select asp-for="ServiceId"
+                    asp-items="Model.Services"
+                    class="admin-input">
+
+                <option value="">Всички услуги</option>
+
+            </select>
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="Status">Статус</label>
+
+            <select asp-for="Status"
+                    asp-items="Model.Statuses"
+                    class="admin-input">
+            </select>
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="Sort">Сортиране</label>
+
+            <select asp-for="Sort" class="admin-input">
+
+                <option value="newest">Най-нови</option>
+
+                <option value="oldest">Най-стари</option>
+
+                <option value="customer_asc">Клиент А–Я</option>
+
+                <option value="service_asc">Услуга А–Я</option>
+
+                <option value="files_desc">Най-много файлове</option>
+
+            </select>
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="DateFrom">От дата (UTC)</label>
+
+            <input asp-for="DateFrom"
+                   asp-format="{0:yyyy-MM-dd}"
+                   type="date"
+                   class="admin-input" />
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="DateTo">До дата (UTC)</label>
+
+            <input asp-for="DateTo"
+                   asp-format="{0:yyyy-MM-dd}"
+                   type="date"
+                   class="admin-input" />
+
+        </div>
+
+        <div class="admin-inquiry-filter-actions">
+
+            <button type="submit"
+                    class="admin-btn admin-btn-primary">
+
+                <i class="bi bi-search"></i>
+                Търси
+
+            </button>
+
+            <a asp-area="Admin"
+               asp-controller="Inquiry"
+               asp-action="Index"
+               class="admin-btn admin-btn-secondary">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Изчисти
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="admin-panel">
+
+    <div class="admin-panel-heading">
+
+        <h2>Всички запитвания</h2>
+
+        <span>@Model.Inquiries.Count резултата</span>
+
+    </div>
+
+    @if (!Model.Inquiries.Any())
+    {
+        <div class="admin-empty">
+
+            <i class="bi bi-inbox"></i>
+
+            <h3>Няма намерени запитвания</h3>
+
+            <p>Няма резултати за избраните критерии.</p>
+
+        </div>
+    }
+    else
+    {
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table admin-inquiries-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Запитване</th>
+                        <th>Клиент</th>
+                        <th>Услуга</th>
+                        <th>Тема</th>
+                        <th>Файлове</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var inquiry in Model.Inquiries)
+                    {
+                        <tr>
+
+                            <td>
+
+                                <strong class="admin-inquiry-number">
+                                    @inquiry.InquiryNumber
+                                </strong>
+
+                                <small class="admin-inquiry-secondary">
+                                    @inquiry.CreatedOn.ToString("dd.MM.yyyy HH:mm") UTC
+                                </small>
+
+                            </td>
+
+                            <td>
+
+                                <strong>@inquiry.Name</strong>
+
+                                <small class="admin-inquiry-secondary">
+                                    @inquiry.Email
+                                </small>
+
+                                <small class="admin-inquiry-secondary">
+                                    @inquiry.Phone
+                                </small>
+
+                                <small class="admin-inquiry-secondary">
+                                    @(inquiry.IsRegisteredCustomer
+                                        ? "Регистриран клиент"
+                                        : "Без свързан профил")
+                                </small>
+
+                            </td>
+
+                            <td>@inquiry.ServiceName</td>
+
+                            <td class="admin-inquiry-subject">
+                                @inquiry.Subject
+                            </td>
+
+                            <td>
+
+                                <span class="admin-inquiry-file-count">
+
+                                    <i class="bi bi-paperclip"></i>
+
+                                    @inquiry.FilesCount
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="admin-status status-@inquiry.Status.ToString().ToLowerInvariant()">
+
+                                    @InquiryController.GetStatusName(inquiry.Status)
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <a asp-area="Admin"
+                                   asp-controller="Inquiry"
+                                   asp-action="Details"
+                                   asp-route-id="@inquiry.Id"
+                                   class="admin-order-details-link">
+
+                                    <i class="bi bi-eye"></i>
+                                    Детайли
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>

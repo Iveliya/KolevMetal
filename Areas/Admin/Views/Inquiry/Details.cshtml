@@ -1,0 +1,403 @@
+﻿@using KolevMetal.Areas.Admin.Controllers
+@model KolevMetal.Areas.Admin.ViewModels.Inquiry.InquiryDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли на запитване";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">ЗАПИТВАНИЯ</span>
+
+        <h1>@Model.InquiryNumber</h1>
+
+        <p>@Model.Subject</p>
+
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="Inquiry"
+       asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Назад
+
+    </a>
+
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="admin-alert admin-alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="admin-alert admin-alert-error">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="admin-stats-grid">
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-info-circle"></i>
+        </div>
+
+        <div>
+
+            <span>Текущ статус</span>
+
+            <div class="admin-inquiry-current-status">
+
+                <span class="admin-status status-@Model.Status.ToString().ToLowerInvariant()">
+
+                    @InquiryController.GetStatusName(Model.Status)
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-paperclip"></i>
+        </div>
+
+        <div>
+            <span>Прикачени файлове</span>
+            <h3>@Model.FilesCount</h3>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-tools"></i>
+        </div>
+
+        <div>
+
+            <span>Избрана услуга</span>
+
+            <strong>@Model.ServiceName</strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="admin-inquiry-info-grid">
+
+    <div class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <h2>
+                <i class="bi bi-person"></i>
+                Информация за клиента
+            </h2>
+
+        </div>
+
+        <div class="admin-inquiry-info-body">
+
+            <div class="admin-inquiry-info-row">
+                <span>Име</span>
+                <strong>@Model.Name</strong>
+            </div>
+
+            <div class="admin-inquiry-info-row">
+
+                <span>Фирма</span>
+
+                <strong>
+                    @(string.IsNullOrWhiteSpace(Model.CompanyName)
+                        ? "Не е посочена"
+                        : Model.CompanyName)
+                </strong>
+
+            </div>
+
+            <div class="admin-inquiry-info-row">
+
+                <span>Имейл</span>
+
+                <a href="mailto:@Model.Email">
+                    @Model.Email
+                </a>
+
+            </div>
+
+            <div class="admin-inquiry-info-row">
+
+                <span>Телефон</span>
+
+                <a href="tel:@Model.Phone">
+                    @Model.Phone
+                </a>
+
+            </div>
+
+            <div class="admin-inquiry-info-row">
+
+                <span>Тип клиент</span>
+
+                <strong>
+                    @(Model.IsRegisteredCustomer
+                        ? "Регистриран клиент"
+                        : "Без свързан профил")
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <h2>
+                <i class="bi bi-file-earmark-text"></i>
+                Информация за запитването
+            </h2>
+
+        </div>
+
+        <div class="admin-inquiry-info-body">
+
+            <div class="admin-inquiry-info-row">
+                <span>Номер</span>
+                <strong>@Model.InquiryNumber</strong>
+            </div>
+
+            <div class="admin-inquiry-info-row">
+                <span>Услуга</span>
+                <strong>@Model.ServiceName</strong>
+            </div>
+
+            <div class="admin-inquiry-info-row">
+                <span>Тема</span>
+                <strong>@Model.Subject</strong>
+            </div>
+
+            <div class="admin-inquiry-info-row">
+
+                <span>Дата на изпращане (UTC)</span>
+
+                <strong>
+                    @Model.CreatedOn.ToString("dd.MM.yyyy HH:mm")
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="admin-panel admin-inquiry-section">
+
+    <div class="admin-panel-heading">
+
+        <h2>
+            <i class="bi bi-card-text"></i>
+            Описание
+        </h2>
+
+    </div>
+
+    <div class="admin-inquiry-description">
+
+        @Model.Description
+
+    </div>
+
+</div>
+
+<div class="admin-panel admin-inquiry-section">
+
+    <div class="admin-panel-heading">
+
+        <h2>
+            <i class="bi bi-paperclip"></i>
+            Прикачени файлове
+        </h2>
+
+        <span>@Model.FilesCount файла</span>
+
+    </div>
+
+    @if (!Model.Files.Any())
+    {
+        <div class="admin-empty">
+
+            <i class="bi bi-folder2-open"></i>
+
+            <h3>Няма прикачени файлове</h3>
+
+        </div>
+    }
+    else
+    {
+        <div class="admin-inquiry-files">
+
+            @foreach (var file in Model.Files)
+            {
+                <div class="admin-inquiry-file">
+
+                    <div class="admin-inquiry-file-icon">
+
+                        <i class="bi bi-file-earmark-arrow-down"></i>
+
+                    </div>
+
+                    <div class="admin-inquiry-file-info">
+
+                        <strong>@file.OriginalFileName</strong>
+
+                        <span>
+                            @file.FileType?.ToUpperInvariant()
+                            · @file.FormattedSize
+                        </span>
+
+                        <small>
+                            @file.UploadedOn.ToString("dd.MM.yyyy HH:mm") UTC
+                        </small>
+
+                    </div>
+
+                    <a asp-area="Admin"
+                       asp-controller="Inquiry"
+                       asp-action="DownloadFile"
+                       asp-route-id="@file.Id"
+                       class="admin-btn admin-btn-secondary">
+
+                        <i class="bi bi-download"></i>
+                        Изтегли
+
+                    </a>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
+
+<div class="admin-panel admin-inquiry-section">
+
+    <div class="admin-panel-heading">
+
+        <h2>
+            <i class="bi bi-arrow-repeat"></i>
+            Промяна на статус
+        </h2>
+
+    </div>
+
+    <div class="admin-inquiry-info-body">
+
+        @if (Model.CanChangeStatus)
+        {
+            <form asp-area="Admin"
+                  asp-controller="Inquiry"
+                  asp-action="ChangeStatus"
+                  method="post"
+                  id="inquiryStatusForm"
+                  class="admin-inquiry-status-form">
+
+                <input type="hidden"
+                       name="id"
+                       value="@Model.Id" />
+
+                <input type="hidden"
+                       name="expectedStatus"
+                       value="@Model.Status" />
+
+                <div class="admin-form-group">
+
+                    <label for="newStatus">
+                        Нов статус
+                    </label>
+
+                    <select id="newStatus"
+                            name="newStatus"
+                            class="admin-input"
+                            required>
+
+                        <option value="">
+                            Изберете статус
+                        </option>
+
+                        @foreach (var status in Model.AvailableStatuses)
+                        {
+                            <option value="@status.Value">
+                                @status.Text
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <button type="submit"
+                        class="admin-btn admin-btn-primary">
+
+                    <i class="bi bi-check-lg"></i>
+                    Запази статуса
+
+                </button>
+
+            </form>
+
+            <div id="closeInquiryWarning"
+                 class="admin-inquiry-warning"
+                 hidden>
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+                След приключване статусът на запитването
+                няма да може да бъде променян.
+
+            </div>
+        }
+        else
+        {
+            <div class="admin-inquiry-final-status">
+
+                <i class="bi bi-lock"></i>
+
+                Запитването е приключено.
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/admin-inquiry.js"
+            asp-append-version="true">
+    </script>
+
+}
