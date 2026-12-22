@@ -2426,3 +2426,227 @@ textarea.admin-input {
         padding: 16px;
     }
 }
+
+/* =========================================
+   ADMIN CONTACT MESSAGES
+========================================= */
+
+.admin-contact-filter-panel {
+    margin-bottom: 25px;
+}
+
+.admin-contact-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    padding: 24px;
+}
+
+.admin-contact-filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Messages table */
+
+.admin-contact-table {
+    min-width: 1000px;
+}
+
+.admin-contact-sender {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .admin-contact-sender strong {
+        color: #eee;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-contact-sender small {
+        color: #888;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+.admin-contact-subject {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 280px;
+    overflow-wrap: anywhere;
+}
+
+.admin-contact-unread-row {
+    background: rgba(255, 106, 0, 0.035);
+}
+
+    .admin-contact-unread-row .admin-contact-subject {
+        color: #fff;
+        font-weight: 600;
+    }
+
+.admin-contact-unread-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    border-radius: 50%;
+    background: #ff6a00;
+}
+
+.admin-status.status-unread {
+    color: #ff8b38;
+    background: rgba(255, 106, 0, 0.12);
+    border: 1px solid rgba(255, 106, 0, 0.25);
+}
+
+.admin-status.status-read {
+    color: #4ade80;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+/* Message details */
+
+.admin-contact-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.admin-contact-info {
+    padding: 10px 24px;
+}
+
+.admin-contact-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #292929;
+}
+
+    .admin-contact-info-row:last-child {
+        border-bottom: none;
+    }
+
+    .admin-contact-info-row > span:first-child {
+        color: #999;
+        font-size: 13px;
+    }
+
+    .admin-contact-info-row strong {
+        color: #eee;
+        font-size: 14px;
+        text-align: right;
+        overflow-wrap: anywhere;
+        min-width: 0;
+    }
+
+.admin-contact-message-panel {
+    margin-bottom: 24px;
+}
+
+.admin-contact-message-body {
+    padding: 28px;
+}
+
+    .admin-contact-message-body h3 {
+        color: #fff;
+        font-size: 20px;
+        margin-bottom: 20px;
+        overflow-wrap: anywhere;
+    }
+
+.admin-contact-message-text {
+    padding: 24px;
+    background: #101010;
+    border: 1px solid #303030;
+    border-left: 3px solid #ff6a00;
+    border-radius: 5px;
+    color: #ccc;
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.admin-contact-details-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 24px;
+}
+
+    .admin-contact-details-actions form,
+    .admin-contact-table form {
+        margin: 0;
+    }
+
+.admin-contact-delete-btn {
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+    .admin-contact-delete-btn:hover {
+        color: #fff;
+        background: #b91c1c;
+        border-color: #b91c1c;
+    }
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+
+    .admin-contact-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-contact-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .admin-contact-filters {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .admin-contact-info {
+        padding: 10px 16px;
+    }
+
+    .admin-contact-message-body {
+        padding: 16px;
+    }
+
+    .admin-contact-message-text {
+        padding: 16px;
+    }
+
+    .admin-contact-info-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .admin-contact-details-actions {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+        .admin-contact-details-actions .admin-btn {
+            width: 100%;
+            justify-content: center;
+        }
+}

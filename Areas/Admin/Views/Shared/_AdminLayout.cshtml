@@ -124,15 +124,16 @@
 
                 </a>
 
-                <span class="admin-nav-link disabled">
-                    <i class="bi bi-tools"></i>
-                    <span>Услуги</span>
-                </span>
+                <a asp-area="Admin"
+                   asp-controller="Contact"
+                   asp-action="Index"
+                   class="admin-nav-link @(currentController == "Contact" ? "active" : "")">
 
-                <span class="admin-nav-link disabled">
                     <i class="bi bi-envelope"></i>
+
                     <span>Съобщения</span>
-                </span>
+
+                </a>
 
                 <span class="admin-nav-link disabled">
                     <i class="bi bi-people"></i>

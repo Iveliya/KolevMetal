@@ -1,0 +1,235 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.Contact.ContactDetailsViewModel
+
+
+@{
+    ViewData["Title"] = "Преглед на съобщение";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">СЪОБЩЕНИЕ #@Model.Id</span>
+
+        <h1>@Model.Subject</h1>
+
+        <p>Преглед на полученото съобщение.</p>
+
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="Contact"
+       asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Назад
+
+    </a>
+
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="admin-alert admin-alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<div class="admin-contact-details-grid">
+
+    <div class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <h2>
+
+                <i class="bi bi-person"></i>
+                Информация за подателя
+
+            </h2>
+
+        </div>
+
+        <div class="admin-contact-info">
+
+            <div class="admin-contact-info-row">
+
+                <span>Име</span>
+
+                <strong>@Model.Name</strong>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Имейл</span>
+
+                <strong>@Model.Email</strong>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Телефон</span>
+
+                <strong>
+
+                    @(string.IsNullOrWhiteSpace(Model.Phone)
+                        ? "Не е посочен"
+                        : Model.Phone)
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <h2>
+
+                <i class="bi bi-info-circle"></i>
+                Информация за съобщението
+
+            </h2>
+
+        </div>
+
+        <div class="admin-contact-info">
+
+            <div class="admin-contact-info-row">
+
+                <span>Номер</span>
+
+                <strong>#@Model.Id</strong>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Получено на (UTC)</span>
+
+                <strong>
+                    @Model.CreatedOn.ToString("dd.MM.yyyy HH:mm")
+                </strong>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Статус</span>
+
+                <span class="admin-status @(Model.IsRead ? "status-read" : "status-unread")">
+
+                    @(Model.IsRead
+                        ? "Прочетено"
+                        : "Непрочетено")
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="admin-panel admin-contact-message-panel">
+
+    <div class="admin-panel-heading">
+
+        <h2>
+
+            <i class="bi bi-envelope-paper"></i>
+            Съдържание на съобщението
+
+        </h2>
+
+    </div>
+
+    <div class="admin-contact-message-body">
+
+        <h3>@Model.Subject</h3>
+
+        <div class="admin-contact-message-text">@Model.Message</div>
+
+    </div>
+
+</div>
+
+<div class="admin-panel">
+
+    <div class="admin-panel-heading">
+
+        <h2>Действия</h2>
+
+    </div>
+
+    <div class="admin-contact-details-actions">
+
+        
+
+        <form asp-area="Admin"
+              asp-controller="Contact"
+              asp-action="ChangeReadStatus"
+              method="post">
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.Id" />
+
+            <input type="hidden"
+                   name="isRead"
+                   value="@((!Model.IsRead).ToString().ToLowerInvariant())" />
+
+            <input type="hidden"
+                   name="returnToDetails"
+                   value="true" />
+
+            <button type="submit"
+                    class="admin-btn admin-btn-secondary">
+
+                <i class="bi @(Model.IsRead ? "bi-envelope" : "bi-envelope-open")"></i>
+
+                @(Model.IsRead
+                    ? "Отбележи като непрочетено"
+                    : "Отбележи като прочетено")
+
+            </button>
+
+        </form>
+
+        <form asp-area="Admin"
+              asp-controller="Contact"
+              asp-action="Delete"
+              asp-route-id="@Model.Id"
+              method="post"
+              class="admin-contact-delete-form">
+
+            <button type="submit"
+                    class="admin-btn admin-contact-delete-btn">
+
+                <i class="bi bi-trash"></i>
+                Изтрий съобщението
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/admin-contact.js"
+            asp-append-version="true">
+    </script>
+
+}
