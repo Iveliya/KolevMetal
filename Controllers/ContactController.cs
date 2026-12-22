@@ -1,5 +1,6 @@
 ﻿using KolevMetal.Data;
 using KolevMetal.Entities;
+using KolevMetal.Services;
 using KolevMetal.ViewModels.Contact;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -11,15 +12,17 @@ namespace KolevMetal.Controllers
     {
         private readonly ApplicationDbContext context;
         private readonly UserManager<ApplicationUser> userManager;
+        private readonly IEmailService emailService;
 
         public ContactController(
             ApplicationDbContext context,
-            UserManager<ApplicationUser> userManager)
+            UserManager<ApplicationUser> userManager,
+            IEmailService emailService)
         {
             this.context = context;
             this.userManager = userManager;
+            this.emailService = emailService;
         }
-
 
         // GET: Contact
         [HttpGet]
@@ -50,7 +53,6 @@ namespace KolevMetal.Controllers
             return View(model);
         }
 
-
         // POST: Contact
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -75,17 +77,11 @@ namespace KolevMetal.Controllers
             var contactMessage = new ContactMessage
             {
                 Name = model.Form.Name.Trim(),
-
                 Email = model.Form.Email.Trim(),
-
                 Phone = model.Form.Phone?.Trim(),
-
                 Subject = model.Form.Subject.Trim(),
-
                 Message = model.Form.Message.Trim(),
-
                 CreatedOn = DateTime.UtcNow,
-
                 IsRead = false
             };
 
@@ -93,13 +89,28 @@ namespace KolevMetal.Controllers
 
             await context.SaveChangesAsync();
 
+            // Notify the company after the message has been saved.
+            var emailContent = $"""
+                <p>Получено е ново съобщение от контактната форма.</p>
+                <p><strong>Име:</strong> {EmailTemplates.Encode(contactMessage.Name)}</p>
+                <p><strong>Имейл:</strong> {EmailTemplates.Encode(contactMessage.Email)}</p>
+                <p><strong>Телефон:</strong> {EmailTemplates.Encode(contactMessage.Phone)}</p>
+                <p><strong>Относно:</strong> {EmailTemplates.Encode(contactMessage.Subject)}</p>
+                <p><strong>Съобщение:</strong></p>
+                <div style="white-space:pre-wrap;overflow-wrap:anywhere;">{EmailTemplates.Encode(contactMessage.Message)}</div>
+                <p>Прегледайте съобщението в административния панел.</p>
+                """;
+
+            await emailService.NotifyAdminAsync(
+                $"Колев Метал - ново съобщение #{contactMessage.Id}",
+                EmailTemplates.Create("Ново съобщение", emailContent));
+
             TempData["ContactSuccess"] =
                 "Вашето съобщение е изпратено успешно. " +
                 "Ще се свържем с Вас възможно най-скоро.";
 
             return RedirectToAction(nameof(Index));
         }
-
 
         // Get company information
         private async Task<CompanyContactViewModel>
@@ -111,13 +122,9 @@ namespace KolevMetal.Controllers
                 .Select(c => new CompanyContactViewModel
                 {
                     CompanyName = c.CompanyName,
-
                     Phone = c.Phone,
-
                     Email = c.Email,
-
                     Address = c.Address,
-
                     WorkingHours = c.WorkingHours
                 })
                 .FirstOrDefaultAsync();

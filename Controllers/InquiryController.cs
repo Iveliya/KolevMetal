@@ -1,5 +1,6 @@
 ﻿using System.Security.Claims;
 using KolevMetal.Data;
+using KolevMetal.Services;
 using KolevMetal.Entities;
 using KolevMetal.Entities.Enums;
 using KolevMetal.ViewModels.Inquiry;
@@ -17,6 +18,7 @@ namespace KolevMetal.Controllers
         private readonly UserManager<ApplicationUser> userManager;
         private readonly IWebHostEnvironment environment;
         private readonly ILogger<InquiryController> logger;
+        private readonly IEmailService emailService;
 
         private const int MaxFiles = 5;
 
@@ -41,12 +43,14 @@ namespace KolevMetal.Controllers
             ApplicationDbContext context,
             UserManager<ApplicationUser> userManager,
             IWebHostEnvironment environment,
-            ILogger<InquiryController> logger)
+            ILogger<InquiryController> logger,
+            IEmailService emailService)
         {
             this.context = context;
             this.userManager = userManager;
             this.environment = environment;
             this.logger = logger;
+            this.emailService = emailService;
         }
 
 
@@ -239,6 +243,25 @@ namespace KolevMetal.Controllers
 
                 return View(model);
             }
+
+            // Notify the company after the inquiry has been saved.
+            var emailContent = $"""
+                <p>Получено е ново запитване от сайта.</p>
+                <p><strong>Номер:</strong> KM-INQ-{inquiry.Id:D6}</p>
+                <p><strong>Клиент:</strong> {EmailTemplates.Encode(inquiry.Name)}</p>
+                <p><strong>Фирма:</strong> {EmailTemplates.Encode(inquiry.CompanyName)}</p>
+                <p><strong>Имейл:</strong> {EmailTemplates.Encode(inquiry.Email)}</p>
+                <p><strong>Телефон:</strong> {EmailTemplates.Encode(inquiry.Phone)}</p>
+                <p><strong>Относно:</strong> {EmailTemplates.Encode(inquiry.Subject)}</p>
+                <p><strong>Описание:</strong></p>
+                <div style="white-space:pre-wrap;overflow-wrap:anywhere;">{EmailTemplates.Encode(inquiry.Description)}</div>
+                <p><strong>Прикачени файлове:</strong> {inquiry.Files.Count}</p>
+                <p>Прегледайте запитването, избраната услуга и файловете в административния панел.</p>
+                """;
+
+            await emailService.NotifyAdminAsync(
+                $"Колев Метал - ново запитване KM-INQ-{inquiry.Id:D6}",
+                EmailTemplates.Create("Ново запитване", emailContent));
 
             TempData["InquiryNumber"] =
                 $"KM-INQ-{inquiry.Id:D6}";

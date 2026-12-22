@@ -22,6 +22,8 @@ namespace KolevMetal.Controllers
 
         private readonly CartService cartService;
 
+        private readonly IEmailService emailService;
+
         private string SuccessKey =>
             "LastSuccessfulOrder:" +
             (User.FindFirstValue(ClaimTypes.NameIdentifier)
@@ -31,13 +33,15 @@ namespace KolevMetal.Controllers
         public OrderController(
             ApplicationDbContext context,
             UserManager<ApplicationUser> userManager,
-            CartService cartService)
+            CartService cartService,
+            IEmailService emailService)
         {
             this.context = context;
 
             this.userManager = userManager;
 
             this.cartService = cartService;
+            this.emailService = emailService;
         }
 
 
@@ -257,6 +261,9 @@ namespace KolevMetal.Controllers
                 SuccessKey,
                 JsonSerializer.Serialize(successModel));
 
+            // Send notifications only after the order is committed.
+            await SendOrderEmailsAsync(order);
+
             return RedirectToAction(nameof(Success));
         }
 
@@ -388,6 +395,45 @@ namespace KolevMetal.Controllers
             }
 
             return View(order);
+        }
+
+
+        private async Task SendOrderEmailsAsync(Order order)
+        {
+            var items = string.Join("", order.OrderItems.Select(item =>
+                $"<tr><td style='padding:8px;border-bottom:1px solid #444;'>{EmailTemplates.Encode(item.ProductName)}</td>" +
+                $"<td style='padding:8px;text-align:center;'>{item.Quantity}</td>" +
+                $"<td style='padding:8px;text-align:right;'>{item.UnitPrice * item.Quantity:F2} €</td></tr>"));
+
+            var summary = $"""
+                <p><strong>Номер на поръчката:</strong> {EmailTemplates.Encode(order.OrderNumber)}</p>
+                <p><strong>Статус:</strong> Очаква потвърждение</p>
+                <table style="width:100%;border-collapse:collapse;color:#ffffff;">
+                    <thead><tr><th align="left">Продукт</th><th>Брой</th><th align="right">Сума</th></tr></thead>
+                    <tbody>{items}</tbody>
+                </table>
+                <p style="color:#ff6a00;font-size:20px;"><strong>Общо: {order.TotalAmount:F2} €</strong></p>
+                <p><strong>Адрес за доставка:</strong> {EmailTemplates.Encode(order.DeliveryAddress)}</p>
+                """;
+
+            var customerMessage = EmailTemplates.Create(
+                "Благодарим Ви за поръчката!",
+                $"<p>Здравейте, {EmailTemplates.Encode(order.CustomerName)}!</p>" +
+                "<p>Вашата поръчка е получена успешно.</p>" + summary);
+
+            var adminMessage = EmailTemplates.Create(
+                "Нова поръчка",
+                $"<p><strong>Клиент:</strong> {EmailTemplates.Encode(order.CustomerName)}</p>" +
+                $"<p><strong>Имейл:</strong> {EmailTemplates.Encode(order.Email)}</p>" +
+                $"<p><strong>Телефон:</strong> {EmailTemplates.Encode(order.Phone)}</p>" +
+                summary +
+                $"<p><strong>Бележки:</strong> {EmailTemplates.Encode(order.Notes)}</p>");
+
+            await Task.WhenAll(
+                emailService.TrySendEmailAsync(order.Email,
+                    $"Колев Метал - поръчка {order.OrderNumber}", customerMessage),
+                emailService.NotifyAdminAsync(
+                    $"Колев Метал - нова поръчка {order.OrderNumber}", adminMessage));
         }
 
 
