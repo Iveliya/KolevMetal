@@ -1,0 +1,403 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.User.UserDetailsViewModel
+
+@{
+    ViewData["Title"] = "Потребителски профил";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">ПОТРЕБИТЕЛСКИ ПРОФИЛ</span>
+
+        <h1>@Model.FullName</h1>
+
+        <p>Информация и управление на профила.</p>
+
+    </div>
+
+    <a asp-area="Admin"
+       asp-controller="User"
+       asp-action="Index"
+       class="admin-btn admin-btn-secondary">
+
+        <i class="bi bi-arrow-left"></i>
+        Назад
+
+    </a>
+
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="admin-alert admin-alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="admin-alert admin-alert-error">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="admin-stats-grid">
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-bag-check"></i>
+        </div>
+
+        <div>
+            <span>Поръчки</span>
+            <h3>@Model.OrdersCount</h3>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-file-earmark-text"></i>
+        </div>
+
+        <div>
+            <span>Запитвания</span>
+            <h3>@Model.InquiriesCount</h3>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-star"></i>
+        </div>
+
+        <div>
+            <span>Отзиви</span>
+            <h3>@Model.ReviewsCount</h3>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="admin-user-details-grid">
+
+    <div class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <h2>
+
+                <i class="bi bi-person"></i>
+                Лична информация
+
+            </h2>
+
+        </div>
+
+        <div class="admin-user-profile">
+
+            <div class="admin-user-avatar admin-user-avatar-large">
+
+                @Model.FirstName.FirstOrDefault()@Model.LastName.FirstOrDefault()
+
+            </div>
+
+            <div>
+
+                <h3>@Model.FullName</h3>
+
+                <span>@Model.Email</span>
+
+            </div>
+
+        </div>
+
+        <div class="admin-contact-info">
+
+            <div class="admin-contact-info-row">
+
+                <span>Име</span>
+
+                <strong>@Model.FirstName</strong>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Фамилия</span>
+
+                <strong>@Model.LastName</strong>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Имейл</span>
+
+                <strong>@Model.Email</strong>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Телефон</span>
+
+                <strong>
+
+                    @(string.IsNullOrWhiteSpace(Model.PhoneNumber)
+                        ? "Не е посочен"
+                        : Model.PhoneNumber)
+
+                </strong>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Фирма</span>
+
+                <strong>
+
+                    @(string.IsNullOrWhiteSpace(Model.CompanyName)
+                        ? "Не е посочена"
+                        : Model.CompanyName)
+
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="admin-panel">
+
+        <div class="admin-panel-heading">
+
+            <h2>
+
+                <i class="bi bi-shield-lock"></i>
+                Информация за акаунта
+
+            </h2>
+
+        </div>
+
+        <div class="admin-contact-info">
+
+            <div class="admin-contact-info-row">
+
+                <span>Роля</span>
+
+                <span class="admin-user-role @(Model.IsAdmin ? "role-admin" : "role-customer")">
+
+                    @(Model.IsAdmin
+                        ? "Администратор"
+                        : Model.Roles.Contains("Customer")
+                            ? "Клиент"
+                            : "Без роля")
+
+                </span>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Статус</span>
+
+                <span class="admin-status @(Model.IsLocked ? "status-locked" : "status-active")">
+
+                    @(Model.IsLocked
+                        ? "Блокиран"
+                        : "Активен")
+
+                </span>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Потвърден имейл</span>
+
+                <strong>
+
+                    @(Model.EmailConfirmed ? "Да" : "Не")
+
+                </strong>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Регистрация (UTC)</span>
+
+                <strong>
+
+                    @Model.CreatedOn.ToString("dd.MM.yyyy HH:mm")
+
+                </strong>
+
+            </div>
+
+            <div class="admin-contact-info-row">
+
+                <span>Потребителски ID</span>
+
+                <strong class="admin-user-id">@Model.Id</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="admin-panel">
+
+    <div class="admin-panel-heading">
+
+        <h2>Управление на профила</h2>
+
+    </div>
+
+    @if (!Model.CanManage)
+    {
+        <div class="admin-user-protected">
+
+            <i class="bi bi-shield-check"></i>
+
+            <div>
+
+                <strong>Защитен администраторски профил</strong>
+
+                <p>
+
+                    Ролята и статусът на този профил
+                    не могат да бъдат променяни от панела.
+
+                </p>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="admin-user-management">
+
+            <div class="admin-user-management-item">
+
+                <div>
+
+                    <h3>
+
+                        @(Model.IsLocked
+                            ? "Отблокиране на профила"
+                            : "Блокиране на профила")
+
+                    </h3>
+
+                    <p>
+
+                        Блокираният потребител няма да може
+                        да влиза в своя профил.
+                        Неговите данни ще бъдат запазени.
+
+                    </p>
+
+                </div>
+
+                <form asp-area="Admin"
+                      asp-controller="User"
+                      asp-action="ChangeLockStatus"
+                      method="post"
+                      class="admin-user-confirm-form"
+                      data-confirm="@(Model.IsLocked
+                                                ? "Искате ли да отблокирате този потребител?"
+                                                : "Сигурни ли сте, че искате да блокирате този потребител?")">
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.Id" />
+
+                    <input type="hidden"
+                           name="locked"
+                           value="@((!Model.IsLocked).ToString().ToLowerInvariant())" />
+
+                    <button type="submit"
+                            class="admin-btn @(Model.IsLocked ? "admin-btn-primary" : "admin-user-danger-btn")">
+
+                        <i class="bi @(Model.IsLocked ? "bi-unlock" : "bi-lock")"></i>
+
+                        @(Model.IsLocked
+                            ? "Отблокирай"
+                            : "Блокирай")
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            @if (!Model.IsLocked)
+            {
+                <div class="admin-user-management-item">
+
+                    <div>
+
+                        <h3>Администраторски права</h3>
+
+                        <p>
+
+                            Потребителят ще получи пълен достъп
+                            до административния панел.
+                            Това действие не може да бъде отменено
+                            през този панел.
+
+                        </p>
+
+                    </div>
+
+                    <form asp-area="Admin"
+                          asp-controller="User"
+                          asp-action="PromoteToAdmin"
+                          method="post"
+                          class="admin-user-confirm-form"
+                          data-confirm="ВНИМАНИЕ: Потребителят ще получи пълен административен достъп. Сигурни ли сте?">
+
+                        <input type="hidden"
+                               name="id"
+                               value="@Model.Id" />
+
+                        <button type="submit"
+                                class="admin-btn admin-btn-secondary">
+
+                            <i class="bi bi-shield-plus"></i>
+                            Направи администратор
+
+                        </button>
+
+                    </form>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/admin-user.js"
+            asp-append-version="true">
+    </script>
+
+}

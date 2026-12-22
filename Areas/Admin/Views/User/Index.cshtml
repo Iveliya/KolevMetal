@@ -1,0 +1,335 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.User.UserIndexViewModel
+
+@{
+    ViewData["Title"] = "Потребители";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">ПОТРЕБИТЕЛСКИ ПРОФИЛИ</span>
+
+        <h1>Потребители</h1>
+
+        <p>Управление на регистрираните потребители и техните права.</p>
+
+    </div>
+
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="admin-alert admin-alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="admin-alert admin-alert-error">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="admin-stats-grid">
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-people"></i>
+        </div>
+
+        <div>
+            <span>Всички потребители</span>
+            <h3>@Model.TotalUsers</h3>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-shield-check"></i>
+        </div>
+
+        <div>
+            <span>Администратори</span>
+            <h3>@Model.TotalAdmins</h3>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-person"></i>
+        </div>
+
+        <div>
+            <span>Клиенти</span>
+            <h3>@Model.TotalCustomers</h3>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-person-lock"></i>
+        </div>
+
+        <div>
+            <span>Блокирани</span>
+            <h3>@Model.LockedUsers</h3>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="admin-panel admin-user-filter-panel">
+
+    <div class="admin-panel-heading">
+
+        <h2>Търсене и филтриране</h2>
+
+    </div>
+
+    <form asp-area="Admin"
+          asp-controller="User"
+          asp-action="Index"
+          method="get"
+          class="admin-user-filters">
+
+        <div class="admin-form-group">
+
+            <label asp-for="SearchTerm">Търсене</label>
+
+            <input asp-for="SearchTerm"
+                   class="admin-input"
+                   placeholder="Име, имейл, фирма..." />
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="Role">Роля</label>
+
+            <select asp-for="Role" class="admin-input">
+
+                <option value="all">Всички</option>
+                <option value="Admin">Администратор</option>
+                <option value="Customer">Клиент</option>
+
+            </select>
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="Status">Статус</label>
+
+            <select asp-for="Status" class="admin-input">
+
+                <option value="all">Всички</option>
+                <option value="active">Активни</option>
+                <option value="locked">Блокирани</option>
+
+            </select>
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="Sort">Сортиране</label>
+
+            <select asp-for="Sort" class="admin-input">
+
+                <option value="newest">Най-нови</option>
+                <option value="oldest">Най-стари</option>
+                <option value="name_asc">Име А–Я</option>
+                <option value="orders_desc">Най-много поръчки</option>
+
+            </select>
+
+        </div>
+
+        <div class="admin-user-filter-actions">
+
+            <button type="submit"
+                    class="admin-btn admin-btn-primary">
+
+                <i class="bi bi-search"></i>
+                Търси
+
+            </button>
+
+            <a asp-area="Admin"
+               asp-controller="User"
+               asp-action="Index"
+               class="admin-btn admin-btn-secondary">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Изчисти
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="admin-panel">
+
+    <div class="admin-panel-heading">
+
+        <h2>Регистрирани потребители</h2>
+
+        <span>@Model.Users.Count резултата</span>
+
+    </div>
+
+    @if (!Model.Users.Any())
+    {
+        <div class="admin-empty">
+
+            <i class="bi bi-people"></i>
+
+            <h3>Няма намерени потребители</h3>
+
+            <p>Променете избраните филтри.</p>
+
+        </div>
+    }
+    else
+    {
+        <div class="admin-table-wrapper">
+
+            <table class="admin-table admin-users-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Потребител</th>
+                        <th>Фирма</th>
+                        <th>Роля</th>
+                        <th>Поръчки</th>
+                        <th>Запитвания</th>
+                        <th>Регистрация (UTC)</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var user in Model.Users)
+                    {
+                        <tr>
+
+                            <td>
+
+                                <div class="admin-user-identity">
+
+                                    <div class="admin-user-avatar">
+
+                                        @user.FirstName.FirstOrDefault()@user.LastName.FirstOrDefault()
+
+                                    </div>
+
+                                    <div class="admin-user-name">
+
+                                        <strong>@user.FullName</strong>
+
+                                        <small>@user.Email</small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                @(string.IsNullOrWhiteSpace(user.CompanyName)
+                                    ? "—"
+                                    : user.CompanyName)
+
+                            </td>
+
+                            <td>
+
+                                <span class="admin-user-role @(user.IsAdmin ? "role-admin" : "role-customer")">
+
+                                    @if (user.IsAdmin)
+                                    {
+                                        <i class="bi bi-shield-check"></i>
+                                        <span>Администратор</span>
+                                    }
+                                    else if (user.Roles.Contains("Customer"))
+                                    {
+                                        <i class="bi bi-person"></i>
+                                        <span>Клиент</span>
+                                    }
+                                    else
+                                    {
+                                        <span>Без роля</span>
+                                    }
+
+                                </span>
+
+                            </td>
+
+                            <td>@user.OrdersCount</td>
+
+                            <td>@user.InquiriesCount</td>
+
+                            <td>
+
+                                @user.CreatedOn.ToString("dd.MM.yyyy")
+
+                            </td>
+
+                            <td>
+
+                                <span class="admin-status @(user.IsLocked ? "status-locked" : "status-active")">
+
+                                    @(user.IsLocked
+                                        ? "Блокиран"
+                                        : "Активен")
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <a asp-area="Admin"
+                                   asp-controller="User"
+                                   asp-action="Details"
+                                   asp-route-id="@user.Id"
+                                   class="admin-order-details-link">
+
+                                    <i class="bi bi-eye"></i>
+                                    Преглед
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+    }
+
+</div>
