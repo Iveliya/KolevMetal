@@ -1,0 +1,210 @@
+﻿@model KolevMetal.ViewModels.Review.ReviewIndexViewModel
+
+@{
+    ViewData["Title"] = "Отзиви";
+}
+
+<section class="km-reviews-section">
+
+    <div class="container">
+
+        <div class="km-reviews-heading reveal-up">
+
+            <span></span>
+
+            <h1>ОТЗИВИ</h1>
+
+            <span></span>
+
+        </div>
+
+        <p class="km-reviews-intro">
+            Вашето мнение е важно за нас.
+        </p>
+
+        @if (TempData["ReviewSuccess"] != null)
+        {
+            <div class="km-review-success">
+                <i class="bi bi-check-circle"></i>
+                @TempData["ReviewSuccess"]
+            </div>
+        }
+
+        @if (Model.TotalReviews > 0)
+        {
+            <div class="km-review-summary">
+
+                <strong>@Model.AverageRating.ToString("F1") / 5</strong>
+
+                <div class="km-review-stars">
+
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <i class="bi @(i <= Math.Round(Model.AverageRating) ? "bi-star-fill" : "bi-star")"></i>
+                    }
+
+                </div>
+
+                <span>Въз основа на @Model.TotalReviews отзива</span>
+
+            </div>
+        }
+
+        @if (Model.Reviews.Any())
+        {
+            <div class="km-reviews-grid">
+
+                @foreach (var review in Model.Reviews)
+                {
+                    <article class="km-review-card reveal-up">
+
+                        <div class="km-review-stars">
+
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <i class="bi @(i <= review.Rating ? "bi-star-fill" : "bi-star")"></i>
+                            }
+
+                        </div>
+
+                        <div class="km-review-comment">@review.Comment</div>
+
+                        <div class="km-review-author">
+
+                            <div class="km-review-avatar">
+                                @review.CustomerName.FirstOrDefault()
+                            </div>
+
+                            <div>
+
+                                <strong>@review.CustomerName</strong>
+
+                                <small>
+                                    @review.CreatedOn.ToString("dd.MM.yyyy")
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="km-review-empty">
+
+                <i class="bi bi-chat-square-heart"></i>
+
+                <h3>Все още няма публикувани отзиви.</h3>
+
+                <p>Бъдете първите, които ще споделят своето мнение.</p>
+
+            </div>
+        }
+
+        <div class="km-review-form-panel">
+
+            <h2>ОСТАВЕТЕ <span>ОТЗИВ</span></h2>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <p>
+                    Споделете впечатленията си от нашите продукти и услуги.
+                    Името от Вашия профил ще бъде видимо при публикуване.
+                </p>
+
+                <form asp-area=""
+                      asp-controller="Review"
+                      asp-action="Create"
+                      method="post">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger">
+                    </div>
+
+                    <div class="km-review-form-group">
+
+                        <label>Вашата оценка</label>
+
+                        <div class="km-star-picker">
+
+                            @for (int i = 5; i >= 1; i--)
+                            {
+                                <input type="radio"
+                                       asp-for="Form.Rating"
+                                       id="rating-@i"
+                                       value="@i"
+                                       aria-label="@i звезди" />
+
+                                <label for="rating-@i"
+                                       title="@i звезди">
+
+                                    <i class="bi bi-star-fill"></i>
+
+                                </label>
+                            }
+
+                        </div>
+
+                        <span asp-validation-for="Form.Rating"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <div class="km-review-form-group">
+
+                        <label asp-for="Form.Comment">
+                            Вашият коментар
+                        </label>
+
+                        <textarea asp-for="Form.Comment"
+                                  rows="5"
+                                  maxlength="2000"
+                                  placeholder="Разкажете ни за Вашия опит..."></textarea>
+
+                        <span asp-validation-for="Form.Comment"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                    <button type="submit"
+                            class="km-btn km-btn-primary">
+
+                        ИЗПРАТИ ОТЗИВ →
+
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <p>
+                    Влезте в своя профил, за да оставите отзив.
+                </p>
+
+                <a asp-area="Identity"
+                   asp-page="/Account/Login"
+                   asp-route-returnUrl="@Url.Action("Index", "Review", new { area = "" })"
+                   class="km-btn km-btn-primary">
+
+                    ВХОД В ПРОФИЛА →
+
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

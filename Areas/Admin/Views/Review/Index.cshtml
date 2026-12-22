@@ -1,0 +1,332 @@
+﻿@model KolevMetal.Areas.Admin.ViewModels.Review.ReviewIndexViewModel
+
+@{
+    ViewData["Title"] = "Отзиви";
+}
+
+<div class="admin-page-heading">
+
+    <div>
+
+        <span class="admin-eyebrow">ОБРАТНА ВРЪЗКА</span>
+
+        <h1>Отзиви</h1>
+
+        <p>Управление на клиентските оценки и коментари.</p>
+
+    </div>
+
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="admin-alert admin-alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="admin-alert admin-alert-error">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+<div class="admin-stats-grid">
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-chat-square-text"></i>
+        </div>
+
+        <div>
+            <span>Всички отзиви</span>
+            <h3>@Model.TotalReviews</h3>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-check-circle"></i>
+        </div>
+
+        <div>
+            <span>Одобрени</span>
+            <h3>@Model.ApprovedReviews</h3>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-clock-history"></i>
+        </div>
+
+        <div>
+            <span>Неодобрени</span>
+            <h3>@Model.PendingReviews</h3>
+        </div>
+
+    </div>
+
+    <div class="admin-stat-card">
+
+        <div class="admin-stat-icon">
+            <i class="bi bi-star-fill"></i>
+        </div>
+
+        <div>
+            <span>Средна публична оценка</span>
+
+            <h3>
+                @(Model.ApprovedReviews > 0
+                    ? Model.AverageRating.ToString("F1") + " / 5"
+                    : "—")
+            </h3>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="admin-panel admin-review-filter-panel">
+
+    <div class="admin-panel-heading">
+        <h2>Търсене и филтриране</h2>
+    </div>
+
+    <form asp-area="Admin"
+          asp-controller="Review"
+          asp-action="Index"
+          method="get"
+          class="admin-user-filters">
+
+        <div class="admin-form-group">
+
+            <label asp-for="SearchTerm">Търсене</label>
+
+            <input asp-for="SearchTerm"
+                   class="admin-input"
+                   placeholder="Име, имейл, коментар..." />
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="Status">Статус</label>
+
+            <select asp-for="Status" class="admin-input">
+
+                <option value="all">Всички</option>
+                <option value="approved">Одобрени</option>
+                <option value="pending">Неодобрени</option>
+
+            </select>
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="Rating">Оценка</label>
+
+            <select asp-for="Rating" class="admin-input">
+
+                <option value="">Всички оценки</option>
+                <option value="5">5 звезди</option>
+                <option value="4">4 звезди</option>
+                <option value="3">3 звезди</option>
+                <option value="2">2 звезди</option>
+                <option value="1">1 звезда</option>
+
+            </select>
+
+        </div>
+
+        <div class="admin-form-group">
+
+            <label asp-for="Sort">Сортиране</label>
+
+            <select asp-for="Sort" class="admin-input">
+
+                <option value="newest">Най-нови</option>
+                <option value="oldest">Най-стари</option>
+                <option value="rating_desc">Най-висока оценка</option>
+                <option value="rating_asc">Най-ниска оценка</option>
+                <option value="pending_first">Неодобрени първо</option>
+
+            </select>
+
+        </div>
+
+        <div class="admin-user-filter-actions">
+
+            <button type="submit"
+                    class="admin-btn admin-btn-primary">
+
+                <i class="bi bi-search"></i>
+                Търси
+
+            </button>
+
+            <a asp-area="Admin"
+               asp-controller="Review"
+               asp-action="Index"
+               class="admin-btn admin-btn-secondary">
+
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Изчисти
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="admin-panel">
+
+    <div class="admin-panel-heading">
+
+        <h2>Клиентски отзиви</h2>
+
+        <span>@Model.Reviews.Count резултата</span>
+
+    </div>
+
+    @if (!Model.Reviews.Any())
+    {
+        <div class="admin-empty">
+
+            <i class="bi bi-star"></i>
+
+            <h3>Няма намерени отзиви</h3>
+
+            <p>Тук ще се показват клиентските оценки и коментари.</p>
+
+        </div>
+    }
+    else
+    {
+        <div class="admin-review-grid">
+
+            @foreach (var review in Model.Reviews)
+            {
+                <article class="admin-review-card">
+
+                    <div class="admin-review-header">
+
+                        <div class="admin-user-identity">
+
+                            <div class="admin-user-avatar">
+                                @review.CustomerName.FirstOrDefault()
+                            </div>
+
+                            <div class="admin-user-name">
+
+                                <strong>@review.CustomerName</strong>
+
+                                <small>@review.Email</small>
+
+                            </div>
+
+                        </div>
+
+                        <span class="admin-status @(review.IsApproved ? "status-active" : "status-pending")">
+
+                            @(review.IsApproved
+                                ? "Одобрен"
+                                : "Неодобрен")
+
+                        </span>
+
+                    </div>
+
+                    <div class="admin-review-rating">
+
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="bi @(i <= review.Rating ? "bi-star-fill" : "bi-star")"></i>
+                        }
+
+                        <span>@review.Rating / 5</span>
+
+                    </div>
+
+                    <div class="admin-review-comment">@review.Comment</div>
+
+                    <div class="admin-review-date">
+
+                        <i class="bi bi-calendar3"></i>
+
+                        @review.CreatedOn.ToString("dd.MM.yyyy HH:mm") UTC
+
+                    </div>
+
+                    <div class="admin-review-actions">
+
+                        <form asp-area="Admin"
+                              asp-controller="Review"
+                              asp-action="ChangeApproval"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@review.Id" />
+
+                            <input type="hidden"
+                                   name="isApproved"
+                                   value="@((!review.IsApproved).ToString().ToLowerInvariant())" />
+
+                            <button type="submit"
+                                    class="admin-btn @(review.IsApproved ? "admin-btn-secondary" : "admin-btn-primary")">
+
+                                <i class="bi @(review.IsApproved ? "bi-eye-slash" : "bi-check-circle")"></i>
+
+                                @(review.IsApproved
+                                    ? "Скрий"
+                                    : "Одобри")
+
+                            </button>
+
+                        </form>
+
+                        <form asp-area="Admin"
+                              asp-controller="Review"
+                              asp-action="Delete"
+                              asp-route-id="@review.Id"
+                              method="post"
+                              class="admin-review-delete-form">
+
+                            <button type="submit"
+                                    class="admin-action-btn action-delete"
+                                    title="Изтрий"
+                                    aria-label="Изтрий">
+
+                                <i class="bi bi-trash"></i>
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/admin-review.js"
+            asp-append-version="true">
+    </script>
+
+}
