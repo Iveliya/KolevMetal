@@ -1,3 +1,4 @@
+
 using KolevMetal.Models;
 using KolevMetal.Data;
 using Microsoft.AspNetCore.Identity;
@@ -89,6 +90,68 @@ app.UseRouting();
 app.UseSession();
 
 app.UseAuthentication();
+
+// Restrict administrators to the admin area
+app.Use(async (context, next) =>
+{
+    if (context.User.Identity?.IsAuthenticated == true &&
+        context.User.IsInRole("Admin"))
+    {
+        var area = context.Request.RouteValues["area"]?.ToString();
+        var page = context.Request.RouteValues["page"]?.ToString();
+
+        var isAdminArea = string.Equals(
+            area,
+            "Admin",
+            StringComparison.OrdinalIgnoreCase);
+
+        var isLogout =
+            string.Equals(area, "Identity",
+                StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(page, "/Account/Logout",
+                StringComparison.OrdinalIgnoreCase) &&
+            HttpMethods.IsPost(context.Request.Method);
+
+        var isErrorPage =
+            string.Equals(
+                context.Request.RouteValues["controller"]?.ToString(),
+                "Home",
+                StringComparison.OrdinalIgnoreCase) &&
+            string.Equals(
+                context.Request.RouteValues["action"]?.ToString(),
+                "Error",
+                StringComparison.OrdinalIgnoreCase);
+
+        var endpoint = context.GetEndpoint();
+
+        var isApplicationPage =
+            context.Request.RouteValues.ContainsKey("controller") ||
+            context.Request.RouteValues.ContainsKey("page");
+
+        if (endpoint != null &&
+            isApplicationPage &&
+            !isAdminArea &&
+            !isLogout &&
+            !isErrorPage)
+        {
+            if (HttpMethods.IsGet(context.Request.Method) ||
+                HttpMethods.IsHead(context.Request.Method))
+            {
+                context.Response.Redirect(
+                    $"{context.Request.PathBase}/Admin/Dashboard");
+            }
+            else
+            {
+                context.Response.StatusCode =
+                    StatusCodes.Status403Forbidden;
+            }
+
+            return;
+        }
+    }
+
+    await next();
+});
 
 app.UseAuthorization();
 
