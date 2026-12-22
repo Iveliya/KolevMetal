@@ -7816,3 +7816,109 @@ body:has(.inquiry-section) .main-navbar {
             width: 30px;
         }
 }
+
+
+/* Password recovery */
+
+.km-password-section {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px;
+    background: #080808;
+}
+
+.km-password-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    background: #121212;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    text-align: center;
+    color: #fff;
+}
+
+.km-password-icon {
+    font-size: 45px;
+    color: #ff6a00;
+    margin-bottom: 20px;
+}
+
+.km-password-card h1 {
+    font-size: clamp(1.5rem, 4vw, 1.9rem);
+    font-weight: 800;
+    color: #fff;
+}
+
+.km-password-line {
+    width: 65px;
+    height: 3px;
+    background: #ff6a00;
+    margin: 20px auto;
+}
+
+.km-password-description {
+    color: #b5b5b5;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.km-password-field {
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+    .km-password-field label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .km-password-field input {
+        width: 100%;
+        padding: 14px;
+        background: #1b1b1b;
+        border: 1px solid #383838;
+        border-radius: 5px;
+        color: #fff;
+        outline: none;
+    }
+
+        .km-password-field input:focus {
+            border-color: #ff6a00;
+        }
+
+.km-password-button {
+    width: 100%;
+    padding: 15px;
+    background: #ff6a00;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+    .km-password-button:hover {
+        background: #df5900;
+    }
+
+.km-password-back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #b5b5b5;
+    text-decoration: none;
+}
+
+    .km-password-back:hover {
+        color: #ff6a00;
+    }
+
+@media (max-width: 576px) {
+    .km-password-card {
+        padding: 28px 20px;
+    }
+}
