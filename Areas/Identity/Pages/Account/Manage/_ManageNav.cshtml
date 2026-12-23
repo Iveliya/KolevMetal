@@ -1,4 +1,4 @@
-@inject SignInManager<ApplicationUser> SignInManager
+@* @inject SignInManager<ApplicationUser> SignInManager
 @{
     var hasExternalLogins = (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
 }
@@ -13,3 +13,167 @@
     <li class="nav-item"><a class="nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)" id="two-factor" asp-page="./TwoFactorAuthentication">Two-factor authentication</a></li>
     <li class="nav-item"><a class="nav-link @ManageNavPages.PersonalDataNavClass(ViewContext)" id="personal-data" asp-page="./PersonalData">Personal data</a></li>
 </ul>
+ *@
+
+
+
+        
+@inject SignInManager<ApplicationUser> SignInManager
+
+@{
+    var hasExternalLogins =
+        (await SignInManager.GetExternalAuthenticationSchemesAsync()).Any();
+}
+
+<nav class="kprofile-navigation"
+     aria-label="Навигация на профила">
+
+    <div class="kprofile-nav-label">
+        Моят акаунт
+    </div>
+
+    <ul class="kprofile-nav">
+
+        <li>
+
+            <a class="kprofile-nav-link @ManageNavPages.IndexNavClass(ViewContext)"
+               id="profile"
+               asp-page="./Index">
+
+                <i class="bi bi-person"></i>
+
+                <span>Лична информация</span>
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a class="kprofile-nav-link"
+               asp-area=""
+               asp-controller="Order"
+               asp-action="MyOrders">
+
+                <i class="bi bi-bag"></i>
+
+                <span>Моите поръчки</span>
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a class="kprofile-nav-link"
+               asp-area=""
+               asp-controller="Inquiry"
+               asp-action="MyInquiries">
+
+                <i class="bi bi-file-earmark-text"></i>
+
+                <span>Моите запитвания</span>
+
+            </a>
+
+        </li>
+
+    </ul>
+
+    <div class="kprofile-nav-label">
+        Настройки и сигурност
+    </div>
+
+    <ul class="kprofile-nav">
+
+        <li>
+
+            <a class="kprofile-nav-link @ManageNavPages.EmailNavClass(ViewContext)"
+               id="email"
+               asp-page="./Email">
+
+                <i class="bi bi-envelope"></i>
+
+                <span>Имейл адрес</span>
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a class="kprofile-nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext)"
+               id="change-password"
+               asp-page="./ChangePassword">
+
+                <i class="bi bi-lock"></i>
+
+                <span>Промяна на парола</span>
+
+            </a>
+
+        </li>
+
+        @if (hasExternalLogins)
+        {
+            <li id="external-logins">
+
+                <a id="external-login"
+                   class="kprofile-nav-link @ManageNavPages.ExternalLoginsNavClass(ViewContext)"
+                   asp-page="./ExternalLogins">
+
+                    <i class="bi bi-box-arrow-in-right"></i>
+
+                    <span>Външни акаунти</span>
+
+                </a>
+
+            </li>
+        }
+
+        <li>
+
+            <a class="kprofile-nav-link @ManageNavPages.TwoFactorAuthenticationNavClass(ViewContext)"
+               id="two-factor"
+               asp-page="./TwoFactorAuthentication">
+
+                <i class="bi bi-shield-check"></i>
+
+                <span>Двуфакторна защита</span>
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a class="kprofile-nav-link @ManageNavPages.PersonalDataNavClass(ViewContext)"
+               id="personal-data"
+               asp-page="./PersonalData">
+
+                <i class="bi bi-shield-lock"></i>
+
+                <span>Лични данни и поверителност</span>
+
+            </a>
+
+        </li>
+
+    </ul>
+
+    <div class="kprofile-nav-bottom">
+
+        <a asp-area=""
+           asp-controller="Home"
+           asp-action="Index"
+           class="kprofile-nav-link">
+
+            <i class="bi bi-arrow-left"></i>
+
+            <span>Към началната страница</span>
+
+        </a>
+
+    </div>
+
+</nav>

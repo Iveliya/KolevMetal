@@ -1,4 +1,4 @@
-﻿@{
+﻿@* @{
     ViewData["Title"] = "Начало";
 }
 
@@ -377,4 +377,283 @@
 
     </div>
 
-</section>
+</section> *@
+
+
+
+@model KolevMetal.ViewModels.Home.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Начало";
+}
+
+<link rel="stylesheet"
+      href="~/css/home.css"
+      asp-append-version="true" />
+
+<div class="km-home">
+
+    <!-- Hero -->
+
+    <section class="kh-hero">
+
+        <div class="container kh-hero-inner">
+
+            <div class="kh-hero-copy">
+
+                <span class="kh-brand-label">
+                    КОЛЕВ МЕТАЛ
+                </span>
+
+                <h1>
+                    Метални изделия<br />
+                    и металообработка
+                </h1>
+
+                <p>
+                    Лазерно рязане, металообработка и
+                    прахово боядисване.
+                    Готови изделия и изработка по поръчка.
+                </p>
+
+                <div class="kh-actions">
+
+                    <a class="kh-button"
+                       asp-controller="Home"
+                       asp-action="Services">
+                        Нашите услуги
+                    </a>
+
+                    <a class="kh-button kh-outline"
+                       asp-controller="Product"
+                       asp-action="Index">
+                        Продукти
+                    </a>
+
+                    <a class="kh-hero-inquiry"
+                       asp-controller="Inquiry"
+                       asp-action="Create">
+                        Изпратете запитване →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Services -->
+
+    <section class="kh-services">
+
+        <div class="container kh-section">
+
+            <div class="kh-heading">
+
+                <h2>Нашите услуги</h2>
+
+                <a asp-controller="Home"
+                   asp-action="Services">
+                    Всички услуги →
+                </a>
+
+            </div>
+
+            <div class="kh-service-grid">
+
+                <article class="kh-card">
+
+                    <a asp-controller="Home"
+                       asp-action="Services">
+
+                        <img src="~/images/KM10.png"
+                             alt="Лазерно рязане"
+                             loading="lazy" />
+
+                    </a>
+
+                    <div class="kh-card-body">
+
+                        <h3>Лазерно рязане</h3>
+
+                        <p>
+                            Рязане на метални листове
+                            по размер и чертеж.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="kh-card">
+
+                    <a asp-controller="Home"
+                       asp-action="Services">
+
+                        <img src="~/images/KM17.png"
+                             alt="Металообработка"
+                             loading="lazy" />
+
+                    </a>
+
+                    <div class="kh-card-body">
+
+                        <h3>Металообработка</h3>
+
+                        <p>
+                            Обработка и изработка
+                            на метални детайли по проект.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="kh-card">
+
+                    <a asp-controller="Home"
+                       asp-action="Services">
+
+                        <img src="~/images/KM9.png"
+                             alt="Прахово боядисване"
+                             loading="lazy" />
+
+                    </a>
+
+                    <div class="kh-card-body">
+
+                        <h3>Прахово боядисване</h3>
+
+                        <p>
+                            Защитно и декоративно покритие
+                            на метални изделия.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Products -->
+
+    <section class="container kh-section">
+
+        <div class="kh-heading">
+
+            <h2>Нашите продукти</h2>
+
+            <a asp-controller="Product"
+               asp-action="Index">
+                Всички продукти →
+            </a>
+
+        </div>
+
+        @if (Model.Products.Count == 0)
+        {
+            <div class="kh-empty">
+
+                Каталогът се подготвя.
+                За конкретно изделие можете да
+
+                <a asp-controller="Inquiry"
+                   asp-action="Create">
+                    изпратите запитване
+                </a>.
+
+            </div>
+        }
+        else
+        {
+            <div class="kh-products">
+
+                @foreach (var product in Model.Products)
+                {
+                    <article class="kh-card">
+
+                        <a asp-controller="Product"
+                           asp-action="Index"
+                           aria-label="Разгледайте каталога: @product.Name">
+
+                            @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                            {
+                                <img src="@Url.Content(product.ImageUrl)"
+                                     alt="@product.Name"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="kh-no-image">
+                                    Няма снимка
+                                </div>
+                            }
+
+                        </a>
+
+                        <div class="kh-card-body">
+
+                            <small>@product.CategoryName</small>
+
+                            <h3>@product.Name</h3>
+
+                            <strong>
+                                @product.Price.ToString("F2") €
+                            </strong>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </section>
+
+
+    <!-- Contact -->
+
+    <section class="container kh-section kh-contact">
+
+        <div>
+
+            <h2>Имате индивидуален проект?</h2>
+
+            <p>
+                Изпратете чертеж, размери или описание
+                на необходимото изделие.
+            </p>
+
+        </div>
+
+        <div class="kh-actions">
+
+            <a class="kh-button"
+               asp-controller="Inquiry"
+               asp-action="Create">
+                Изпратете запитване
+            </a>
+
+            <a class="kh-button kh-outline"
+               asp-controller="Contact"
+               asp-action="Index">
+                Свържете се с нас
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
+

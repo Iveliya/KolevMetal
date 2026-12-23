@@ -1,4 +1,4 @@
-﻿@model IEnumerable<KolevMetal.ViewModels.Order.OrderHistoryViewModel>
+﻿@* @model IEnumerable<KolevMetal.ViewModels.Order.OrderHistoryViewModel>
 
 @{
     ViewData["Title"] = "Моите поръчки";
@@ -149,6 +149,205 @@
                                class="order-details-link">
 
                                 ВИЖ ПОРЪЧКАТА →
+
+                            </a>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</section> *@
+
+
+
+@model IEnumerable<KolevMetal.ViewModels.Order.OrderHistoryViewModel>
+
+@{
+    ViewData["Title"] = "Моите поръчки";
+
+    var orders = Model.ToList();
+}
+
+<link rel="stylesheet"
+      href="~/css/orders.css"
+      asp-append-version="true" />
+
+<section class="khistory-page">
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <div class="khistory-heading">
+
+            <div>
+
+                <h1>Моите поръчки</h1>
+
+                <p>
+                    Проследявайте направените от Вас поръчки.
+                </p>
+
+            </div>
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="khistory-button khistory-outline">
+
+                <i class="bi bi-bag"></i>
+
+                Към продуктите
+
+            </a>
+
+        </div>
+
+
+        <!-- Empty order history -->
+        @if (!orders.Any())
+        {
+            <div class="khistory-empty">
+
+                <div class="khistory-empty-icon">
+
+                    <i class="bi bi-receipt"></i>
+
+                </div>
+
+                <h2>Все още нямате поръчки</h2>
+
+                <p>
+                    Тук ще откриете информация за всички
+                    поръчки, направени през Вашия профил.
+                </p>
+
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="khistory-button">
+
+                    Разгледайте продуктите
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="khistory-count">
+
+                Брой поръчки: @orders.Count
+
+            </div>
+
+            <div class="khistory-list">
+
+                @foreach (var order in orders)
+                {
+                    <article class="khistory-card">
+
+                        <!-- Order header -->
+
+                        <div class="khistory-card-header">
+
+                            <div>
+
+                                <span class="khistory-label">
+
+                                    Номер на поръчката
+
+                                </span>
+
+                                <h2>@order.OrderNumber</h2>
+
+                                <span class="khistory-date">
+
+                                    <i class="bi bi-calendar3"></i>
+
+                                    @order.CreatedOn.ToString("dd.MM.yyyy") г.
+
+                                </span>
+
+                            </div>
+
+                            <span class="khistory-status order-status @order.StatusCssClass">
+
+                                @order.StatusName
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- Order items -->
+
+                        <div class="khistory-items">
+
+                            @foreach (var item in order.Items)
+                            {
+                                <div class="khistory-item">
+
+                                    <div class="khistory-item-info">
+
+                                        <h3>@item.ProductName</h3>
+
+                                        <span>
+
+                                            @item.Quantity бр. ×
+                                            @item.UnitPrice.ToString("F2") €
+
+                                        </span>
+
+                                    </div>
+
+                                    <strong>
+
+                                        @item.TotalPrice.ToString("F2") €
+
+                                    </strong>
+
+                                </div>
+                            }
+
+                        </div>
+
+
+                        <!-- Order footer -->
+
+                        <div class="khistory-card-footer">
+
+                            <div>
+
+                                <span class="khistory-label">
+
+                                    Стойност на продуктите ·
+                                    @order.TotalQuantity бр.
+
+                                </span>
+
+                                <div class="khistory-total">
+
+                                    @order.TotalAmount.ToString("F2") €
+
+                                </div>
+
+                            </div>
+
+                            <a asp-controller="Order"
+                               asp-action="Details"
+                               asp-route-id="@order.Id"
+                               class="khistory-button">
+
+                                Вижте поръчката
+
+                                <i class="bi bi-arrow-right"></i>
 
                             </a>
 

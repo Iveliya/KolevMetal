@@ -1,4 +1,4 @@
-﻿@model KolevMetal.ViewModels.Inquiry.InquiryCreateViewModel
+﻿@* @model KolevMetal.ViewModels.Inquiry.InquiryCreateViewModel
 
 @{
     ViewData["Title"] = "Индивидуално запитване";
@@ -255,4 +255,274 @@
 
     <script src="~/js/inquiry.js"
             asp-append-version="true"></script>
+} *@
+
+
+
+@model KolevMetal.ViewModels.Inquiry.InquiryCreateViewModel
+
+@{
+    ViewData["Title"] = "Индивидуално запитване";
+}
+
+<link rel="stylesheet"
+      href="~/css/inquiry.css"
+      asp-append-version="true" />
+
+<section class="ki-page inquiry-section">
+
+    <div class="container">
+
+        <div class="inquiry-heading">
+
+            <h1>Индивидуално запитване</h1>
+
+            <p>
+                Изпратете ни информация за изделието,
+                което желаете да бъде изработено.
+                Ще се свържем с Вас за уточняване на детайлите.
+            </p>
+
+        </div>
+
+        <form asp-controller="Inquiry"
+              asp-action="Create"
+              method="post"
+              enctype="multipart/form-data"
+              class="inquiry-form">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="inquiry-validation-summary">
+            </div>
+
+            <div class="inquiry-grid">
+
+                <!-- Customer information -->
+
+                <div class="inquiry-panel">
+
+                    <h2>
+                        <i class="bi bi-person"></i>
+                        Контактни данни
+                    </h2>
+
+                    <div class="inquiry-field">
+
+                        <label asp-for="Name"></label>
+
+                        <input asp-for="Name"
+                               autocomplete="name"
+                               placeholder="Име и фамилия" />
+
+                        <span asp-validation-for="Name"></span>
+
+                    </div>
+
+                    <div class="inquiry-field">
+
+                        <label asp-for="CompanyName">
+                            Фирма (по желание)
+                        </label>
+
+                        <input asp-for="CompanyName"
+                               autocomplete="organization"
+                               placeholder="Наименование на фирмата" />
+
+                        <span asp-validation-for="CompanyName"></span>
+
+                    </div>
+
+                    <div class="inquiry-field">
+
+                        <label asp-for="Email"></label>
+
+                        <input asp-for="Email"
+                               type="email"
+                               autocomplete="email"
+                               placeholder="example@email.com" />
+
+                        <span asp-validation-for="Email"></span>
+
+                    </div>
+
+                    <div class="inquiry-field">
+
+                        <label asp-for="Phone"></label>
+
+                        <input asp-for="Phone"
+                               type="tel"
+                               autocomplete="tel"
+                               placeholder="Вашият телефон" />
+
+                        <span asp-validation-for="Phone"></span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Project information -->
+
+                <div class="inquiry-panel">
+
+                    <h2>
+                        <i class="bi bi-clipboard"></i>
+                        Информация за проекта
+                    </h2>
+
+                    <div class="inquiry-field">
+
+                        <label asp-for="ServiceId"></label>
+
+                        <select asp-for="ServiceId"
+                                asp-items="Model.Services">
+
+                            <option value="">
+                                Изберете услуга
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="ServiceId"></span>
+
+                    </div>
+
+                    <div class="inquiry-field">
+
+                        <label asp-for="Subject"></label>
+
+                        <input asp-for="Subject"
+                               placeholder="Например: Метално пано" />
+
+                        <span asp-validation-for="Subject"></span>
+
+                    </div>
+
+                    <div class="inquiry-field">
+
+                        <label asp-for="Description"></label>
+
+                        <textarea asp-for="Description"
+                                  rows="5"
+                                  maxlength="5000"
+                                  placeholder="Опишете изделието, материала, размерите, количеството и Вашите изисквания..."></textarea>
+
+                        <span asp-validation-for="Description"></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- File upload -->
+
+            <div class="inquiry-panel inquiry-attachments">
+
+                <h2>
+                    <i class="bi bi-paperclip"></i>
+                    Прикачени файлове
+                </h2>
+
+                <p class="ki-file-description">
+                    Ако разполагате с чертеж или снимка,
+                    можете да ги прикачите към запитването.
+                </p>
+
+                <label for="inquiryFiles"
+                       class="inquiry-upload-area">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5">
+
+                        <path d="M12 16V4M7 9l5-5 5 5" />
+
+                        <path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+
+                    </svg>
+
+                    <div class="ki-upload-text">
+
+                        <strong>
+                            Прикачете чертежи или снимки
+                        </strong>
+
+                        <span>
+                            PDF, DXF, DWG, JPG, JPEG, PNG
+                        </span>
+
+                        <small>
+                            До 5 файла, максимум 20 MB на файл
+                        </small>
+
+                    </div>
+
+                    <span class="inquiry-upload-button">
+                        Изберете файлове
+                    </span>
+
+                </label>
+
+                <input asp-for="Files"
+                       id="inquiryFiles"
+                       type="file"
+                       multiple
+                       accept=".pdf,.dxf,.dwg,.jpg,.jpeg,.png"
+                       class="inquiry-file-input" />
+
+                <div id="selectedFiles"
+                     class="inquiry-selected-files"
+                     aria-live="polite">
+                </div>
+
+                <span asp-validation-for="Files"
+                      class="inquiry-file-validation">
+                </span>
+
+            </div>
+
+
+            <!-- Submit -->
+
+            <div class="inquiry-submit-area">
+
+                <p>
+                    Предоставените данни ще бъдат използвани
+                    за обработка на Вашето запитване.
+
+                    <a asp-controller="Home"
+                       asp-action="Privacy">
+
+                        Политика за поверителност
+
+                    </a>
+                </p>
+
+                <button type="submit"
+                        class="inquiry-submit-button">
+
+                    <i class="bi bi-send"></i>
+
+                    Изпратете запитване
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/inquiry.js"
+            asp-append-version="true"></script>
+
 }

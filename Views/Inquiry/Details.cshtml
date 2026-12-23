@@ -1,4 +1,4 @@
-﻿@model KolevMetal.ViewModels.Inquiry.InquiryDetailsViewModel
+﻿@* @model KolevMetal.ViewModels.Inquiry.InquiryDetailsViewModel
 
 @{
     ViewData["Title"] = "Детайли на запитването";
@@ -173,6 +173,278 @@
                class="inquiry-outline-button">
 
                 ← ОБРАТНО КЪМ МОИТЕ ЗАПИТВАНИЯ
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section> *@
+
+
+                           
+@model KolevMetal.ViewModels.Inquiry.InquiryDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли на запитването";
+}
+
+<link rel="stylesheet"
+      href="~/css/inquiry-history.css"
+      asp-append-version="true" />
+
+<section class="kih-page">
+
+    <div class="container">
+
+        <div class="kih-heading">
+
+            <div>
+
+                <a asp-controller="Inquiry"
+                   asp-action="MyInquiries"
+                   class="kih-back">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Назад към моите запитвания
+
+                </a>
+
+                <h1>Детайли на запитването</h1>
+
+                <p>
+                    Информация за Вашия индивидуален проект.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Inquiry information -->
+
+        <article class="kih-card kih-details-header">
+
+            <div class="kih-card-header">
+
+                <div>
+
+                    <span class="kih-label">
+                        Номер на запитването
+                    </span>
+
+                    <strong class="kih-number">
+                        @Model.InquiryNumber
+                    </strong>
+
+                    <span class="kih-date">
+
+                        <i class="bi bi-calendar3"></i>
+
+                        @Model.CreatedOn.ToString("dd.MM.yyyy") г.
+
+                    </span>
+
+                </div>
+
+                <span class="kih-status inquiry-status @Model.StatusClass">
+
+                    @Model.StatusName
+
+                </span>
+
+            </div>
+
+            <div class="kih-card-body">
+
+                <h2>@Model.Subject</h2>
+
+                <span class="kih-service">
+
+                    <i class="bi bi-tools"></i>
+
+                    @Model.ServiceName
+
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <div class="kih-details-grid">
+
+            <!-- Contact information -->
+
+            <div class="kih-panel">
+
+                <h2>
+
+                    <i class="bi bi-person"></i>
+
+                    Контактна информация
+
+                </h2>
+
+                <div class="kih-detail-row">
+
+                    <span>Име и фамилия</span>
+
+                    <strong>@Model.Name</strong>
+
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.CompanyName))
+                {
+                    <div class="kih-detail-row">
+
+                        <span>Фирма</span>
+
+                        <strong>@Model.CompanyName</strong>
+
+                    </div>
+                }
+
+                <div class="kih-detail-row">
+
+                    <span>Имейл адрес</span>
+
+                    <strong>@Model.Email</strong>
+
+                </div>
+
+                <div class="kih-detail-row">
+
+                    <span>Телефон</span>
+
+                    <strong>@Model.Phone</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Project information -->
+
+            <div class="kih-panel">
+
+                <h2>
+
+                    <i class="bi bi-file-earmark-text"></i>
+
+                    Информация за проекта
+
+                </h2>
+
+                <div class="kih-detail-row">
+
+                    <span>Услуга</span>
+
+                    <strong>@Model.ServiceName</strong>
+
+                </div>
+
+                <div class="kih-detail-row">
+
+                    <span>Описание</span>
+
+                    <p class="kih-description">@Model.Description</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Attached files -->
+
+        <div class="kih-panel kih-attachments">
+
+            <h2>
+
+                <i class="bi bi-paperclip"></i>
+
+                Прикачени файлове
+
+            </h2>
+
+            @if (!Model.Files.Any())
+            {
+                <div class="kih-no-files">
+
+                    <i class="bi bi-folder2-open"></i>
+
+                    <span>Няма прикачени файлове.</span>
+
+                </div>
+            }
+            else
+            {
+                @foreach (var file in Model.Files)
+                {
+                    <div class="kih-file-row">
+
+                        <div class="kih-file-icon">
+
+                            <i class="bi bi-file-earmark"></i>
+
+                        </div>
+
+                        <div class="kih-file-info">
+
+                            <strong>
+                                @file.OriginalFileName
+                            </strong>
+
+                            <span>
+                                @file.FormattedSize
+                            </span>
+
+                        </div>
+
+                        <a asp-controller="Inquiry"
+                           asp-action="DownloadFile"
+                           asp-route-id="@file.Id"
+                           class="kih-button kih-outline">
+
+                            <i class="bi bi-download"></i>
+
+                            Изтегли
+
+                        </a>
+
+                    </div>
+                }
+            }
+
+        </div>
+
+
+        <!-- Contact -->
+
+        <div class="kih-contact">
+
+            <div>
+
+                <h2>Имате въпрос относно проекта?</h2>
+
+                <p>
+                    При контакт с нас посочете номера
+                    на Вашето запитване.
+                </p>
+
+            </div>
+
+            <a asp-controller="Contact"
+               asp-action="Index"
+               class="kih-button kih-outline">
+
+                <i class="bi bi-envelope"></i>
+
+                Свържете се с нас
 
             </a>
 

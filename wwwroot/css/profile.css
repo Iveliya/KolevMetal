@@ -1,0 +1,751 @@
+﻿
+/* Customer profile */
+
+.kprofile-page {
+    --kp-accent: #b94b00;
+    --kp-accent-dark: #963d00;
+    --kp-text: #242424;
+    --kp-muted: #666;
+    --kp-border: #dedede;
+    background: #f7f7f7;
+    color: var(--kp-text);
+    min-height: 70vh;
+    padding: 36px 0 45px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+    .kprofile-page h1,
+    .kprofile-page h2,
+    .kprofile-page h3,
+    .kprofile-page h4 {
+        color: var(--kp-text);
+        font-weight: 650;
+        text-transform: none;
+        letter-spacing: normal;
+    }
+
+
+/* Page heading */
+
+.kprofile-heading {
+    margin-bottom: 26px;
+}
+
+.kprofile-page .kprofile-heading h1 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin: 0 0 8px;
+}
+
+.kprofile-heading p {
+    color: var(--kp-muted);
+    font-size: .95rem;
+    margin: 0;
+}
+
+
+/* Profile layout */
+
+.kprofile-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+
+/* Sidebar */
+
+.kprofile-sidebar {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--kp-border);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.kprofile-sidebar-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 16px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.kprofile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: #fff0e5;
+    color: var(--kp-accent);
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.kprofile-sidebar-heading strong {
+    display: block;
+    color: var(--kp-text);
+    font-size: .95rem;
+    font-weight: 650;
+}
+
+.kprofile-sidebar-heading span {
+    display: block;
+    color: var(--kp-muted);
+    font-size: .78rem;
+}
+
+
+/* Navigation */
+
+.kprofile-navigation {
+    padding: 14px 10px;
+}
+
+.kprofile-nav-label {
+    color: #777;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 10px 12px 7px;
+}
+
+.kprofile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+    margin: 0 0 14px;
+    list-style: none;
+}
+
+.kprofile-page .kprofile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    background: transparent;
+    color: #444;
+    border: none;
+    border-radius: 5px;
+    font-size: .88rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background .15s, color .15s;
+}
+
+.kprofile-nav-link i {
+    flex-shrink: 0;
+    width: 19px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+.kprofile-page .kprofile-nav-link:hover {
+    background: #f5f5f5;
+    color: var(--kp-accent-dark);
+}
+
+.kprofile-page .kprofile-nav-link.active {
+    background: #fff0e5;
+    color: var(--kp-accent-dark);
+    font-weight: 650;
+}
+
+.kprofile-nav-bottom {
+    padding-top: 12px;
+    border-top: 1px solid #e5e5e5;
+}
+
+
+/* Main content */
+
+.kprofile-content {
+    min-width: 0;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid var(--kp-border);
+    border-radius: 7px;
+}
+
+.kprofile-content-heading {
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.kprofile-page .kprofile-content-heading h2 {
+    font-size: 1.4rem;
+    margin: 0 0 7px;
+}
+
+.kprofile-content-heading p {
+    color: var(--kp-muted);
+    font-size: .9rem;
+    margin: 0;
+}
+
+.kprofile-page .kprofile-content h3 {
+    font-size: 1.2rem;
+}
+
+
+/* Profile form */
+
+.kprofile-form {
+    max-width: 550px;
+}
+
+.kprofile-field {
+    margin-bottom: 20px;
+}
+
+.kprofile-page .kprofile-field label {
+    display: block;
+    color: #333;
+    font-size: .9rem;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.kprofile-page .kprofile-field input,
+.kprofile-page .kprofile-content .form-control {
+    width: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    color: var(--kp-text);
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: .95rem;
+}
+
+.kprofile-page .kprofile-field input {
+    height: 44px;
+    padding: 10px 12px;
+}
+
+.kprofile-page .kprofile-content .form-control:focus {
+    border-color: var(--kp-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(185, 75, 0, .08);
+}
+
+.kprofile-page .kprofile-content input:disabled {
+    background: #f3f3f3;
+    color: #777;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.kprofile-field-note {
+    display: block;
+    color: var(--kp-muted);
+    font-size: .78rem;
+    margin-top: 7px;
+}
+
+.kprofile-form-actions {
+    margin-top: 24px;
+}
+
+
+/* Buttons */
+
+.kprofile-page .kprofile-button,
+.kprofile-page .kprofile-content .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    background: var(--kp-accent);
+    color: #fff;
+    border: 1px solid var(--kp-accent);
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+    .kprofile-page .kprofile-button:hover,
+    .kprofile-page .kprofile-content .btn-primary:hover {
+        background: var(--kp-accent-dark);
+        border-color: var(--kp-accent-dark);
+        color: #fff;
+    }
+
+.kprofile-page .kprofile-content a:not(.btn):not(.kprofile-quick-card):not(.kprofile-button) {
+    color: var(--kp-accent-dark);
+}
+
+
+/* Quick links */
+
+.kprofile-quick-links {
+    padding-top: 24px;
+    margin-top: 32px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.kprofile-page .kprofile-quick-links h3 {
+    font-size: 1.15rem;
+    margin: 0 0 16px;
+}
+
+.kprofile-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.kprofile-page .kprofile-quick-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    background: #fafafa;
+    color: var(--kp-text);
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+}
+
+    .kprofile-page .kprofile-quick-card:hover {
+        background: #fff8f2;
+        border-color: var(--kp-accent);
+    }
+
+.kprofile-quick-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: #fff0e5;
+    color: var(--kp-accent);
+    border-radius: 5px;
+    font-size: 1.15rem;
+}
+
+.kprofile-quick-card > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+}
+
+.kprofile-quick-card strong {
+    display: block;
+    color: var(--kp-text);
+    font-size: .88rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.kprofile-quick-card span {
+    display: block;
+    color: var(--kp-muted);
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+.kprofile-quick-card > i {
+    color: var(--kp-muted);
+    font-size: .8rem;
+}
+
+
+/* Validation */
+
+.kprofile-page .field-validation-error {
+    display: block;
+    color: #b42318;
+    font-size: .82rem;
+    margin-top: 6px;
+}
+
+.kprofile-page .field-validation-valid,
+.kprofile-page .validation-summary-valid {
+    display: none;
+}
+
+.kprofile-page .kprofile-content .input-validation-error {
+    background: #fffafa;
+    border-color: #b42318;
+}
+
+.kprofile-page .validation-summary-errors {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    background: #fff1f1;
+    color: #b42318;
+    border: 1px solid #e8bcbc;
+    border-radius: 5px;
+    font-size: .85rem;
+}
+
+    .kprofile-page .validation-summary-errors ul {
+        padding-left: 18px;
+        margin: 0;
+    }
+
+
+/* Status messages */
+
+.kprofile-page .alert {
+    padding: 12px 16px;
+    border-radius: 5px;
+    font-size: .88rem;
+}
+
+
+/* Accessibility */
+
+.kprofile-page a:focus-visible,
+.kprofile-page button:focus-visible {
+    outline: 2px solid var(--kp-accent);
+    outline-offset: 3px;
+}
+
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .kprofile-layout {
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .kprofile-content {
+        padding: 22px;
+    }
+
+    .kprofile-quick-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .kprofile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .kprofile-sidebar-heading {
+        padding: 16px;
+    }
+
+    .kprofile-navigation {
+        padding: 10px;
+    }
+
+    .kprofile-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kprofile-page .kprofile-nav-link {
+        font-size: .82rem;
+    }
+}
+
+@media (max-width: 575px) {
+
+    .kprofile-page {
+        padding: 24px 0 30px;
+    }
+
+    .kprofile-heading {
+        margin-bottom: 20px;
+    }
+
+    .kprofile-content {
+        padding: 18px;
+    }
+
+    .kprofile-nav {
+        grid-template-columns: 1fr;
+    }
+
+    .kprofile-page .kprofile-form-actions .kprofile-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .kprofile-quick-card {
+        padding: 12px;
+    }
+}
+
+/* ============================= */
+/* ADDITIONAL PROFILE SETTINGS   */
+/* ============================= */
+
+
+/* Information box */
+
+.kprofile-info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    margin: 20px 0;
+    background: #f5f5f5;
+    border: 1px solid #e5e5e5;
+    border-radius: 5px;
+    color: var(--kp-muted);
+    font-size: .85rem;
+    line-height: 1.7;
+}
+
+    .kprofile-info-box > i {
+        flex-shrink: 0;
+        color: var(--kp-accent);
+        font-size: 1.1rem;
+    }
+
+    .kprofile-info-box p {
+        margin: 0;
+    }
+
+
+/* Email verification */
+
+.kprofile-email-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 9px;
+    font-size: .82rem;
+}
+
+.kprofile-verified {
+    color: #286337;
+}
+
+.kprofile-unverified {
+    color: #8a5a00;
+}
+
+.kprofile-page .kprofile-text-button {
+    padding: 0;
+    margin-top: 9px;
+    background: transparent;
+    color: var(--kp-accent-dark);
+    border: none;
+    font-family: inherit;
+    font-size: .85rem;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+    .kprofile-page .kprofile-text-button:hover {
+        color: var(--kp-accent);
+    }
+
+
+/* Settings cards */
+
+.kprofile-settings-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    background: #fff;
+    border: 1px solid var(--kp-border);
+    border-radius: 6px;
+}
+
+.kprofile-settings-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: #fff0e5;
+    color: var(--kp-accent);
+    border-radius: 6px;
+    font-size: 1.4rem;
+}
+
+.kprofile-settings-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.kprofile-page .kprofile-settings-body h3 {
+    font-size: 1.1rem;
+    margin: 0 0 8px;
+}
+
+.kprofile-settings-body p {
+    color: var(--kp-muted);
+    font-size: .88rem;
+    line-height: 1.7;
+    margin: 0 0 16px;
+}
+
+.kprofile-settings-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+    .kprofile-settings-actions form {
+        margin: 0;
+    }
+
+
+/* Outline button */
+
+.kprofile-page .kprofile-button.kprofile-outline {
+    background: #fff;
+    color: var(--kp-accent-dark);
+    border-color: var(--kp-accent);
+}
+
+    .kprofile-page .kprofile-button.kprofile-outline:hover {
+        background: #fff0e5;
+        color: var(--kp-accent-dark);
+    }
+
+
+/* Danger section */
+
+.kprofile-danger-card {
+    border-color: #e8bcbc;
+}
+
+    .kprofile-danger-card .kprofile-settings-icon {
+        background: #fceaea;
+        color: #b42318;
+    }
+
+.kprofile-page .kprofile-danger-text {
+    color: #b42318;
+    font-weight: 500;
+}
+
+.kprofile-page .kprofile-content .kprofile-danger-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #b42318;
+    color: #fff;
+    border: 1px solid #b42318;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: .88rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+    .kprofile-page .kprofile-content .kprofile-danger-button:hover {
+        background: #8e1c14;
+        color: #fff;
+        border-color: #8e1c14;
+    }
+
+
+/* Security status */
+
+.kprofile-security-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    background: #fafafa;
+    border: 1px solid var(--kp-border);
+    border-radius: 6px;
+}
+
+.kprofile-page .kprofile-security-status h3 {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+}
+
+.kprofile-security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.kprofile-enabled {
+    background: #eaf6ed;
+    color: #286337;
+}
+
+.kprofile-disabled {
+    background: #fff1d7;
+    color: #8a5a00;
+}
+
+
+/* Security alerts */
+
+.kprofile-page .alert p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Mobile */
+
+@media (max-width: 575px) {
+
+    .kprofile-settings-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .kprofile-settings-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1.15rem;
+    }
+
+    .kprofile-settings-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+        .kprofile-settings-actions form {
+            width: 100%;
+        }
+
+    .kprofile-settings-card .kprofile-button,
+    .kprofile-settings-card .kprofile-danger-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .kprofile-security-status {
+        padding: 16px;
+    }
+}

@@ -1,0 +1,772 @@
+﻿
+/* Inquiry history, details and success */
+
+.kih-page {
+    --kih-accent: #b94b00;
+    --kih-accent-dark: #963d00;
+    --kih-text: #242424;
+    --kih-muted: #666;
+    --kih-border: #dedede;
+    background: #f7f7f7;
+    color: var(--kih-text);
+    padding: 36px 0 45px;
+    min-height: 65vh;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+    .kih-page h1,
+    .kih-page h2,
+    .kih-page h3 {
+        color: var(--kih-text);
+        font-weight: 650;
+        text-transform: none;
+        letter-spacing: normal;
+    }
+
+
+/* Heading */
+
+.kih-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.kih-page .kih-heading h1 {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin: 0 0 8px;
+}
+
+.kih-heading p {
+    color: var(--kih-muted);
+    font-size: .95rem;
+    margin: 0;
+}
+
+.kih-count {
+    color: var(--kih-muted);
+    font-size: .9rem;
+    margin-bottom: 16px;
+}
+
+
+/* Inquiry list */
+
+.kih-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+
+/* Inquiry card */
+
+.kih-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--kih-border);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.kih-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px;
+    background: #fafafa;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+    .kih-card-header > div {
+        min-width: 0;
+    }
+
+.kih-label {
+    display: block;
+    color: var(--kih-muted);
+    font-size: .8rem;
+    margin-bottom: 4px;
+}
+
+.kih-number {
+    display: block;
+    color: var(--kih-accent-dark);
+    font-size: 1.2rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    margin-bottom: 5px;
+}
+
+.kih-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--kih-muted);
+    font-size: .8rem;
+}
+
+
+/* Inquiry status */
+
+.kih-page .kih-status {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 6px 11px;
+    background: #eee;
+    color: #555;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+}
+
+
+    /* New / Pending */
+
+    .kih-page .kih-status.new,
+    .kih-page .kih-status.pending,
+    .kih-page .kih-status.status-new,
+    .kih-page .kih-status.status-pending,
+    .kih-page .kih-status.inquiry-status-new,
+    .kih-page .kih-status.inquiry-status-pending {
+        background: #fff1d7;
+        color: #8a5a00;
+    }
+
+
+    /* In progress */
+
+    .kih-page .kih-status.processing,
+    .kih-page .kih-status.in-progress,
+    .kih-page .kih-status.status-processing,
+    .kih-page .kih-status.status-in-progress,
+    .kih-page .kih-status.inquiry-status-processing,
+    .kih-page .kih-status.inquiry-status-in-progress {
+        background: #e8f0fc;
+        color: #285a9e;
+    }
+
+
+    /* Answered / Completed */
+
+    .kih-page .kih-status.answered,
+    .kih-page .kih-status.completed,
+    .kih-page .kih-status.status-answered,
+    .kih-page .kih-status.status-completed,
+    .kih-page .kih-status.inquiry-status-answered,
+    .kih-page .kih-status.inquiry-status-completed {
+        background: #eaf6ed;
+        color: #286337;
+    }
+
+
+    /* Rejected / Cancelled */
+
+    .kih-page .kih-status.rejected,
+    .kih-page .kih-status.cancelled,
+    .kih-page .kih-status.canceled,
+    .kih-page .kih-status.status-rejected,
+    .kih-page .kih-status.status-cancelled,
+    .kih-page .kih-status.status-canceled,
+    .kih-page .kih-status.inquiry-status-rejected,
+    .kih-page .kih-status.inquiry-status-cancelled,
+    .kih-page .kih-status.inquiry-status-canceled {
+        background: #fceaea;
+        color: #b42318;
+    }
+
+
+    /* Closed */
+
+    .kih-page .kih-status.closed,
+    .kih-page .kih-status.status-closed,
+    .kih-page .kih-status.inquiry-status-closed {
+        background: #eee;
+        color: #555;
+    }
+
+
+/* Card body */
+
+.kih-card-body {
+    flex: 1;
+    padding: 22px 20px;
+}
+
+.kih-page .kih-card-body h2 {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    margin: 0 0 12px;
+}
+
+.kih-service {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--kih-muted);
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+}
+
+    .kih-service i {
+        color: var(--kih-accent);
+    }
+
+
+/* Card footer */
+
+.kih-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px 20px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.kih-files-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--kih-muted);
+    font-size: .82rem;
+}
+
+
+/* Buttons */
+
+.kih-page .kih-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    background: var(--kih-accent);
+    color: #fff;
+    border: 1px solid var(--kih-accent);
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+    .kih-page .kih-button:hover {
+        background: var(--kih-accent-dark);
+        border-color: var(--kih-accent-dark);
+        color: #fff;
+    }
+
+.kih-page .kih-outline {
+    background: #fff;
+    color: var(--kih-accent-dark);
+}
+
+    .kih-page .kih-outline:hover {
+        background: #fff0e5;
+        color: var(--kih-accent-dark);
+    }
+
+
+/* Empty state */
+
+.kih-empty {
+    max-width: 750px;
+    padding: 45px 25px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--kih-border);
+    border-radius: 7px;
+    text-align: center;
+}
+
+.kih-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    background: #fff0e5;
+    color: var(--kih-accent);
+    border-radius: 50%;
+    font-size: 2rem;
+}
+
+.kih-page .kih-empty h2 {
+    font-size: 1.4rem;
+    margin: 0 0 10px;
+}
+
+.kih-empty p {
+    color: var(--kih-muted);
+    font-size: .95rem;
+    margin: 0 0 24px;
+}
+
+
+/* ============================= */
+/* INQUIRY DETAILS               */
+/* ============================= */
+
+
+/* Back link */
+
+.kih-page .kih-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--kih-accent-dark);
+    font-size: .85rem;
+    text-decoration: none;
+    margin-bottom: 16px;
+}
+
+    .kih-page .kih-back:hover {
+        text-decoration: underline;
+    }
+
+
+/* Details header */
+
+.kih-details-header {
+    margin-bottom: 24px;
+}
+
+    .kih-details-header .kih-card-header {
+        padding: 22px 25px;
+    }
+
+    .kih-details-header .kih-card-body {
+        padding: 22px 25px;
+    }
+
+    .kih-details-header .kih-number {
+        font-size: 1.5rem;
+    }
+
+.kih-page .kih-details-header h2 {
+    font-size: 1.4rem;
+}
+
+
+/* Details layout */
+
+.kih-details-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: start;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.kih-panel {
+    min-width: 0;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid var(--kih-border);
+    border-radius: 7px;
+}
+
+.kih-page .kih-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    margin: 0 0 18px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 1.2rem;
+}
+
+.kih-panel h2 i {
+    color: var(--kih-accent);
+    font-size: 1.2rem;
+}
+
+
+/* Contact and project information */
+
+.kih-detail-row {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+    .kih-detail-row:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .kih-detail-row > span {
+        display: block;
+        color: var(--kih-muted);
+        font-size: .82rem;
+        margin-bottom: 5px;
+    }
+
+    .kih-detail-row > strong {
+        display: block;
+        color: var(--kih-text);
+        font-size: .95rem;
+        font-weight: 550;
+        overflow-wrap: anywhere;
+    }
+
+.kih-description {
+    color: var(--kih-text);
+    font-size: .95rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+
+/* Attached files */
+
+.kih-attachments {
+    margin-bottom: 24px;
+}
+
+.kih-file-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+    .kih-file-row:first-of-type {
+        padding-top: 0;
+    }
+
+    .kih-file-row:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+.kih-file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 48px;
+    background: #f5f5f5;
+    color: var(--kih-accent);
+    border: 1px solid #e5e5e5;
+    border-radius: 5px;
+    font-size: 1.4rem;
+}
+
+.kih-file-info {
+    flex: 1;
+    min-width: 0;
+}
+
+    .kih-file-info strong {
+        display: block;
+        color: var(--kih-text);
+        font-size: .9rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        margin-bottom: 4px;
+    }
+
+    .kih-file-info span {
+        display: block;
+        color: var(--kih-muted);
+        font-size: .8rem;
+    }
+
+.kih-no-files {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #f5f5f5;
+    border-radius: 5px;
+    color: var(--kih-muted);
+    font-size: .9rem;
+}
+
+    .kih-no-files i {
+        font-size: 1.2rem;
+    }
+
+
+/* Contact */
+
+.kih-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid var(--kih-border);
+    border-left: 3px solid var(--kih-accent);
+    border-radius: 5px;
+}
+
+.kih-page .kih-contact h2 {
+    font-size: 1.15rem;
+    margin: 0 0 6px;
+}
+
+.kih-contact p {
+    color: var(--kih-muted);
+    font-size: .85rem;
+    margin: 0;
+}
+
+
+/* ============================= */
+/* INQUIRY SUCCESS               */
+/* ============================= */
+
+.kih-success-page {
+    padding: 45px 0;
+}
+
+.kih-success-card {
+    max-width: 650px;
+    padding: 35px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--kih-border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.kih-success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 20px;
+    background: #eaf6ed;
+    color: #32834a;
+    border-radius: 50%;
+    font-size: 2.5rem;
+}
+
+.kih-page .kih-success-card h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+.kih-success-description {
+    max-width: 470px;
+    margin: 0 auto 24px;
+    color: var(--kih-muted);
+    font-size: .95rem;
+    line-height: 1.7;
+}
+
+
+/* Inquiry number */
+
+.kih-success-number {
+    padding: 22px;
+    margin-bottom: 18px;
+    background: #f7f7f7;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+}
+
+    .kih-success-number span {
+        display: block;
+        color: var(--kih-muted);
+        font-size: .85rem;
+        margin-bottom: 6px;
+    }
+
+    .kih-success-number strong {
+        display: block;
+        color: var(--kih-accent-dark);
+        font-size: 1.7rem;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+
+/* Success information */
+
+.kih-success-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 24px;
+    background: #f5f5f5;
+    border-radius: 5px;
+    color: var(--kih-muted);
+    font-size: .85rem;
+    text-align: left;
+}
+
+    .kih-success-info p {
+        margin: 0;
+    }
+
+.kih-success-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.kih-success-contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 20px;
+    margin-top: 24px;
+    border-top: 1px solid #e5e5e5;
+    color: var(--kih-muted);
+    font-size: .82rem;
+}
+
+.kih-page .kih-success-contact a {
+    color: var(--kih-accent-dark);
+    text-decoration: none;
+}
+
+    .kih-page .kih-success-contact a:hover {
+        text-decoration: underline;
+    }
+
+
+/* Accessibility */
+
+.kih-page a:focus-visible,
+.kih-page button:focus-visible {
+    outline: 2px solid var(--kih-accent);
+    outline-offset: 3px;
+}
+
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .kih-list {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .kih-details-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 575px) {
+
+    .kih-page {
+        padding: 24px 0 30px;
+    }
+
+    .kih-heading {
+        margin-bottom: 20px;
+        gap: 14px;
+    }
+
+    .kih-card-header,
+    .kih-card-body,
+    .kih-card-footer {
+        padding: 16px;
+    }
+
+        .kih-card-footer .kih-button {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+    .kih-details-header .kih-card-header,
+    .kih-details-header .kih-card-body {
+        padding: 18px;
+    }
+
+    .kih-panel {
+        padding: 18px;
+    }
+
+    .kih-file-row {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+        .kih-file-row .kih-button {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+    .kih-file-icon {
+        width: 38px;
+        height: 42px;
+    }
+
+    .kih-contact {
+        padding: 18px;
+    }
+
+        .kih-contact .kih-button {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+    .kih-empty {
+        padding: 32px 18px;
+    }
+
+    .kih-success-card {
+        padding: 24px 16px;
+    }
+
+    .kih-success-number strong {
+        font-size: 1.4rem;
+    }
+
+    .kih-success-actions {
+        flex-direction: column;
+    }
+
+        .kih-success-actions .kih-button {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+    .kih-success-contact {
+        align-items: flex-start;
+    }
+}

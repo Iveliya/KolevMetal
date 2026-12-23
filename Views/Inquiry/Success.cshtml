@@ -2,24 +2,35 @@
     ViewData["Title"] = "Успешно запитване";
 }
 
-<section class="inquiry-section">
+<link rel="stylesheet"
+      href="~/css/inquiry-history.css"
+      asp-append-version="true" />
+
+<section class="kih-page kih-success-page">
 
     <div class="container">
 
-        <div class="inquiry-success reveal-up">
+        <div class="kih-success-card">
 
-            <div class="inquiry-success-icon">✓</div>
+            <div class="kih-success-icon">
+
+                <i class="bi bi-check-lg"></i>
+
+            </div>
 
             <h1>Запитването е изпратено!</h1>
 
-            <p>
+            <p class="kih-success-description">
+
                 Благодарим Ви за проявения интерес.
-                Ще се свържем с Вас след разглеждане на проекта.
+                Ще се свържем с Вас след разглеждане
+                на проекта.
+
             </p>
 
-            <div class="inquiry-success-number">
+            <div class="kih-success-number">
 
-                <span>НОМЕР НА ЗАПИТВАНЕТО</span>
+                <span>Номер на запитването</span>
 
                 <strong>
                     @TempData.Peek("InquiryNumber")
@@ -27,26 +38,73 @@
 
             </div>
 
-            <div class="inquiry-success-actions">
+            <div class="kih-success-info">
 
-                <a asp-controller="Home"
-                   asp-action="Index"
-                   class="inquiry-submit-button">
+                <i class="bi bi-info-circle"></i>
 
-                    КЪМ НАЧАЛОТО
+                <p>
 
-                </a>
+                    Запазете номера на запитването.
+                    Можете да го използвате при
+                    последващ контакт с нас.
+
+                </p>
+
+            </div>
+
+            <div class="kih-success-actions">
 
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <a asp-controller="Inquiry"
                        asp-action="MyInquiries"
-                       class="inquiry-outline-button">
+                       class="kih-button">
 
-                        МОИТЕ ЗАПИТВАНИЯ →
+                        <i class="bi bi-file-earmark-text"></i>
+
+                        Моите запитвания
+
+                    </a>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="kih-button kih-outline">
+
+                        Към началната страница
 
                     </a>
                 }
+                else
+                {
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="kih-button">
+
+                        Към началната страница
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+                }
+
+            </div>
+
+            <div class="kih-success-contact">
+
+                <i class="bi bi-question-circle"></i>
+
+                <span>
+
+                    Имате допълнителен въпрос?
+
+                    <a asp-controller="Contact"
+                       asp-action="Index">
+
+                        Свържете се с нас.
+
+                    </a>
+
+                </span>
 
             </div>
 

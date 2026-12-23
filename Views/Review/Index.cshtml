@@ -1,4 +1,4 @@
-﻿@model KolevMetal.ViewModels.Review.ReviewIndexViewModel
+﻿@* @model KolevMetal.ViewModels.Review.ReviewIndexViewModel
 
 @{
     ViewData["Title"] = "Отзиви";
@@ -195,6 +195,310 @@
                     ВХОД В ПРОФИЛА →
 
                 </a>
+            }
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+} *@
+
+
+
+@model KolevMetal.ViewModels.Review.ReviewIndexViewModel
+
+@{
+    ViewData["Title"] = "Отзиви";
+}
+
+<link rel="stylesheet"
+      href="~/css/reviews.css"
+      asp-append-version="true" />
+
+<section class="kr-page">
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <div class="kr-heading">
+
+            <h1>Отзиви от клиенти</h1>
+
+            <p>
+                Мнения и впечатления от нашите продукти и услуги.
+            </p>
+
+        </div>
+
+
+        <!-- Success message -->
+        @if (TempData["ReviewSuccess"] != null)
+        {
+            <div class="kr-success" role="status">
+
+                <i class="bi bi-check-circle"></i>
+
+                @TempData["ReviewSuccess"]
+
+            </div>
+        }
+
+
+        <!-- Average rating -->
+        @if (Model.TotalReviews > 0)
+        {
+            <div class="kr-summary">
+
+                <div class="kr-average">
+
+                    @Model.AverageRating.ToString("F1")
+
+                    <small>/ 5</small>
+
+                </div>
+
+                <div>
+
+                    <div class="kr-stars"
+                         aria-label="Средна оценка @Model.AverageRating.ToString("F1") от 5">
+
+                        @for (int i = 1; i <= 5; i++)
+                        {
+                            <i class="bi @(i <= Math.Round(Model.AverageRating) ? "bi-star-fill" : "bi-star")"
+                               aria-hidden="true"></i>
+                        }
+
+                    </div>
+
+                    <span class="kr-review-count">
+
+                        Въз основа на @Model.TotalReviews отзива
+
+                    </span>
+
+                </div>
+
+                <a href="#leave-review"
+                   class="kr-button kr-outline">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    Оставете отзив
+
+                </a>
+
+            </div>
+        }
+
+
+        <!-- Customer reviews -->
+        @if (Model.Reviews.Any())
+        {
+            <div class="kr-grid">
+
+                @foreach (var review in Model.Reviews)
+                {
+                    <article class="kr-card">
+
+                        <div class="kr-author">
+
+                            <div class="kr-avatar">
+
+                                @review.CustomerName.FirstOrDefault()
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    @review.CustomerName
+                                </strong>
+
+                                <small>
+                                    @review.CreatedOn.ToString("dd.MM.yyyy")
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="kr-stars"
+                             aria-label="Оценка @review.Rating от 5">
+
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <i class="bi @(i <= review.Rating ? "bi-star-fill" : "bi-star")"
+                                   aria-hidden="true"></i>
+                            }
+
+                        </div>
+
+                        <p class="kr-comment">
+
+                            @review.Comment
+
+                        </p>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="kr-empty">
+
+                <i class="bi bi-chat-square-text"></i>
+
+                <h2>Все още няма публикувани отзиви</h2>
+
+                <p>
+                    Бъдете първите, които ще споделят
+                    своето мнение.
+                </p>
+
+                <a href="#leave-review"
+                   class="kr-button kr-outline">
+
+                    Оставете отзив
+
+                </a>
+
+            </div>
+        }
+
+
+        <!-- Review form -->
+
+        <div id="leave-review"
+             class="kr-form-panel">
+
+            <h2>Оставете отзив</h2>
+
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <p>
+                    Споделете впечатленията си от нашите
+                    продукти и услуги.
+                </p>
+
+                <form asp-area=""
+                      asp-controller="Review"
+                      asp-action="Create"
+                      method="post">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="kr-validation-summary">
+                    </div>
+
+
+                    <!-- Rating -->
+
+                    <fieldset class="kr-form-group">
+
+                        <legend>Вашата оценка</legend>
+
+                        <div class="kr-star-picker">
+
+                            @for (int i = 5; i >= 1; i--)
+                            {
+                                <input type="radio"
+                                       asp-for="Form.Rating"
+                                       id="rating-@i"
+                                       value="@i"
+                                       aria-label="@i звезди" />
+
+                                <label for="rating-@i"
+                                       title="@i звезди">
+
+                                    <i class="bi bi-star-fill"
+                                       aria-hidden="true"></i>
+
+                                </label>
+                            }
+
+                        </div>
+
+                        <span asp-validation-for="Form.Rating"
+                              class="kr-validation">
+                        </span>
+
+                    </fieldset>
+
+
+                    <!-- Comment -->
+
+                    <div class="kr-form-group">
+
+                        <label asp-for="Form.Comment">
+
+                            Вашият коментар
+
+                        </label>
+
+                        <textarea asp-for="Form.Comment"
+                                  rows="5"
+                                  maxlength="2000"
+                                  placeholder="Разкажете ни за Вашия опит..."></textarea>
+
+                        <span asp-validation-for="Form.Comment"
+                              class="kr-validation">
+                        </span>
+
+                    </div>
+
+
+                    <p class="kr-note">
+
+                        Името от Вашия профил ще бъде видимо
+                        при публикуване. Отзивът ще бъде
+                        публикуван след одобрение.
+
+                    </p>
+
+                    <button type="submit"
+                            class="kr-button">
+
+                        <i class="bi bi-send"></i>
+
+                        Изпратете отзив
+
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <div class="kr-login-message">
+
+                    <div class="kr-login-icon">
+
+                        <i class="bi bi-person-circle"></i>
+
+                    </div>
+
+                    <p>
+                        Влезте в своя профил,
+                        за да оставите отзив.
+                    </p>
+
+                    <a asp-area="Identity"
+                       asp-page="/Account/Login"
+                       asp-route-returnUrl="@Url.Action("Index", "Review", new { area = "" })"
+                       class="kr-button">
+
+                        Вход в профила
+
+                    </a>
+
+                </div>
             }
 
         </div>

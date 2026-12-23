@@ -1,4 +1,4 @@
-html {
+/*html {
   font-size: 14px;
 }
 
@@ -28,13 +28,13 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
-}
+}*/
 
 /* ===================================
    KOLEV METAL
    =================================== */
 
-html {
+/*html {
     scroll-behavior: smooth;
 }
 
@@ -42,14 +42,14 @@ body {
     margin: 0;
     background: #ffffff;
     color: #1b1b1b;
-}
+}*/
 
 
 /* HEADER */
 
 /* HEADER */
 
-.site-header {
+/*.site-header {
     background: #0d0d0d;
     border-bottom: 1px solid #292929;
     position: sticky;
@@ -74,12 +74,12 @@ body {
 .brand-accent {
     color: #a7a7a7;
     margin-left: 5px;
-}
+}*/
 
 
 /* MENU */
 
-.site-header .nav-link {
+/*.site-header .nav-link {
     color: #bdbdbd !important;
     font-size: 13px;
     font-weight: 600;
@@ -106,19 +106,19 @@ body {
 
     .site-header .nav-link:hover::after {
         width: 60%;
-    }
+    }*/
 
 
 /* LOGIN */
 
-.login-area .nav-link {
+/*.login-area .nav-link {
     color: #ffffff !important;
-}
+}*/
 
 
 /* HERO */
 
-.hero-section {
+/*.hero-section {
     position: relative;
     min-height: 650px;
     background: linear-gradient( 90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.72) 45%, rgba(0,0,0,0.25) 100% ), url('/images/hero-metal.jpg');
@@ -160,12 +160,12 @@ body {
     color: #d0d0d0;
     margin-top: 25px;
     line-height: 1.7;
-}
+}*/
 
 
 /* BUTTONS */
 
-.hero-buttons {
+/*.hero-buttons {
     margin-top: 35px;
     display: flex;
     gap: 15px;
@@ -200,12 +200,12 @@ body {
     .btn-outline-custom:hover {
         background: #ffffff;
         color: #111111;
-    }
+    }*/
 
 
 /* HIGHLIGHTS */
 
-.company-highlights {
+/*.company-highlights {
     background: #111111;
     color: white;
     padding: 45px 0;
@@ -230,12 +230,12 @@ body {
         color: #999999;
         font-size: 14px;
         margin: 8px 0 0;
-    }
+    }*/
 
 
 /* FOOTER */
 
-.site-footer {
+/*.site-footer {
     background: #090909;
     color: #888888;
     padding: 35px 0;
@@ -243,12 +243,12 @@ body {
 
     .site-footer p {
         color: #ffffff;
-    }
+    }*/
 
 
 /* MOBILE */
 
-@media (max-width: 768px) {
+/*@media (max-width: 768px) {
 
     .hero-section {
         min-height: 550px;
@@ -268,13 +268,13 @@ body {
         border-bottom: 1px solid #333333;
         padding: 25px;
     }
-}
+}*/
 
 /* ==================================================
    KOLEV METAL - HOME PAGE
    ================================================== */
 
-:root {
+/*:root {
     --km-orange: #ff6a00;
     --km-black: #0b0b0b;
     --km-dark: #111111;
@@ -290,12 +290,12 @@ body {
     background: var(--km-black);
     color: white;
     overflow-x: hidden;
-}
+}*/
 
 
 /* ================= HERO ================= */
 
-.km-hero {
+/*.km-hero {
     position: relative;
     min-height: calc(100vh - 80px);
     display: flex;
@@ -352,12 +352,12 @@ body {
     gap: 15px;
     margin-top: 38px;
     flex-wrap: wrap;
-}
+}*/
 
 
 /* BUTTONS */
 
-.km-btn {
+/*.km-btn {
     display: inline-block;
     padding: 16px 28px;
     text-decoration: none;
@@ -388,12 +388,12 @@ body {
         background: white;
         color: black;
         transform: translateY(-3px);
-    }
+    }*/
 
 
 /* SCROLL */
 
-.km-scroll-down {
+/*.km-scroll-down {
     position: absolute;
     z-index: 3;
     bottom: 35px;
@@ -410,12 +410,12 @@ body {
 .km-scroll-arrow {
     color: var(--km-orange);
     font-size: 1.5rem;
-}
+}*/
 
 
 /* ================= ABOUT ================= */
 
-.km-about {
+/*.km-about {
     background: #0d0d0d;
     padding: 130px 0;
 }
@@ -480,12 +480,12 @@ body {
     bottom: -18px;
     border-right: 2px solid var(--km-orange);
     border-bottom: 2px solid var(--km-orange);
-}
+}*/
 
 
 /* STATS */
 
-.km-about-stats {
+/*.km-about-stats {
     display: flex;
     gap: 35px;
     margin-top: 45px;
@@ -505,12 +505,12 @@ body {
         color: #777;
         font-size: .65rem;
         letter-spacing: 1.5px;
-    }
+    }*/
 
 
 /* ================= SERVICES ================= */
 
-.km-services {
+/*.km-services {
     background: #151515;
     padding: 130px 0;
 }
@@ -604,12 +604,12 @@ body {
 .km-service-card:hover .km-service-content a {
     transform: translateY(0);
     opacity: 1;
-}
+}*/
 
 
 /* ================= PROCESS ================= */
 
-.km-process {
+/*.km-process {
     min-height: 850px;
     position: relative;
     display: flex;
@@ -671,12 +671,12 @@ body {
     .km-process-steps i {
         color: #555;
         font-style: normal;
-    }
+    }*/
 
 
 /* ================= QUALITY ================= */
 
-.km-quality {
+/*.km-quality {
     padding: 130px 0;
     background: #0d0d0d;
 }
@@ -716,12 +716,12 @@ body {
         color: white;
         letter-spacing: 2px;
         font-size: .8rem;
-    }
+    }*/
 
 
 /* ================= CTA ================= */
 
-.km-cta {
+/*.km-cta {
     position: relative;
     min-height: 650px;
     background: url('/images/KM8.png') center center / cover no-repeat;
@@ -761,12 +761,12 @@ body {
 .km-cta p {
     color: #aaa;
     margin-bottom: 35px;
-}
+}*/
 
 
 /* ================= RESPONSIVE ================= */
 
-@media (max-width: 991px) {
+/*@media (max-width: 991px) {
 
     .km-hero h1 {
         letter-spacing: -1px;
@@ -818,36 +818,36 @@ body {
         .km-process-steps i {
             transform: rotate(90deg);
         }
-}
+}*/
 
 /* ==================================================
    KOLEV METAL - PREMIUM DARK OVERRIDES
    ================================================== */
 
-body {
+/*body {
     background: #070707;
-}
+}*/
 
 /* ABOUT */
-.km-about {
+/*.km-about {
     position: relative;
     background: radial-gradient(circle at 85% 20%, rgba(255, 106, 0, .055), transparent 25%), linear-gradient(180deg, #080808 0%, #0c0c0c 100%);
-}
+}*/
 
 /* SERVICES */
-.km-services {
+/*.km-services {
     position: relative;
     background: radial-gradient(circle at 10% 50%, rgba(255, 106, 0, .045), transparent 28%), #090909;
-}
+}*/
 
 /* QUALITY */
-.km-quality {
+/*.km-quality {
     position: relative;
     background: radial-gradient(circle at 80% 50%, rgba(255, 106, 0, .05), transparent 28%), #080808;
-}
+}*/
 
     /* Разделител между секциите */
-    .km-about::after,
+    /*.km-about::after,
     .km-services::after,
     .km-quality::after {
         content: "";
@@ -858,13 +858,13 @@ body {
         width: 85%;
         height: 1px;
         background: linear-gradient( 90deg, transparent, rgba(255, 106, 0, .35), transparent );
-    }
+    }*/
 
 /* ==================================================
    SCROLL REVEAL ANIMATIONS
    ================================================== */
 
-.reveal-left,
+/*.reveal-left,
 .reveal-right,
 .reveal-up {
     opacity: 0;
@@ -911,25 +911,25 @@ body {
 
 .km-service-content h3 {
     transition: transform .4s ease;
-}
+}*/
 
 
 /* ==================================================
    KOLEV METAL - PREMIUM FOOTER
    ================================================== */
 
-.km-footer {
+/*.km-footer {
     position: relative;
     overflow: hidden;
     background: radial-gradient(circle at 15% 20%, rgba(255, 106, 0, 0.07), transparent 25%), #050505;
     color: #fff;
     padding: 90px 0 35px;
     border-top: 1px solid rgba(255, 106, 0, 0.25);
-}
+}*/
 
 /* ORANGE LIGHT */
 
-.km-footer-glow {
+/*.km-footer-glow {
     position: absolute;
     width: 500px;
     height: 500px;
@@ -939,11 +939,11 @@ body {
     filter: blur(120px);
     border-radius: 50%;
     pointer-events: none;
-}
+}*/
 
 /* COMPANY */
 
-.km-footer-brand-name {
+/*.km-footer-brand-name {
     font-size: 2rem;
     font-weight: 900;
     letter-spacing: 4px;
@@ -973,12 +973,12 @@ body {
     max-width: 370px;
     line-height: 1.8;
     font-size: 0.95rem;
-}
+}*/
 
 
 /* TITLES */
 
-.km-footer-title {
+/*.km-footer-title {
     position: relative;
     color: #fff;
     font-size: 0.85rem;
@@ -995,12 +995,12 @@ body {
         width: 30px;
         height: 2px;
         background: #ff6a00;
-    }
+    }*/
 
 
 /* LINKS */
 
-.km-footer-links {
+/*.km-footer-links {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -1036,12 +1036,12 @@ body {
 
             .km-footer-links a:hover::before {
                 width: 10px;
-            }
+            }*/
 
 
 /* CONTACTS */
 
-.km-footer-contact {
+/*.km-footer-contact {
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -1092,12 +1092,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #ccc;
     font-size: 0.9rem;
     font-weight: 500;
-}
+}*/
 
 
 /* BOTTOM LINE */
 
-.km-footer-bottom {
+/*.km-footer-bottom {
     position: relative;
     z-index: 2;
     display: flex;
@@ -1119,12 +1119,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .km-footer-bottom-slogan span {
         color: #ff6a00;
-    }
+    }*/
 
 
 /* GIANT BACKGROUND TEXT */
 
-.km-footer-background-text {
+/*.km-footer-background-text {
     position: absolute;
     left: 50%;
     bottom: -65px;
@@ -1136,12 +1136,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: rgba(255, 255, 255, 0.012);
     pointer-events: none;
     user-select: none;
-}
+}*/
 
 
 /* MOBILE */
 
-@media (max-width: 991px) {
+/*@media (max-width: 991px) {
 
     .km-footer {
         padding-top: 65px;
@@ -1176,7 +1176,7 @@ a.km-contact-item:hover .km-contact-icon {
     position: sticky;
     top: 0;
     z-index: 1050;
-}
+}*/
 
 
 /* ==================================================
@@ -1186,7 +1186,7 @@ a.km-contact-item:hover .km-contact-icon {
 
 /* ================= HERO ================= */
 
-.about-hero {
+/*.about-hero {
     position: relative;
     min-height: 760px;
     display: flex;
@@ -1238,12 +1238,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #c3c3c3;
     font-size: 1.2rem;
     line-height: 1.8;
-}
+}*/
 
 
 /* BIG 20+ IN BACKGROUND */
 
-.about-hero-number {
+/*.about-hero-number {
     position: absolute;
     z-index: 1;
     right: 3%;
@@ -1253,12 +1253,12 @@ a.km-contact-item:hover .km-contact-icon {
     font-weight: 900;
     line-height: 1;
     pointer-events: none;
-}
+}*/
 
 
 /* ================= STORY ================= */
 
-.about-story {
+/*.about-story {
     position: relative;
     padding: 150px 0;
     background: radial-gradient( circle at 85% 40%, rgba(255,106,0,.055), transparent 28% ), #080808;
@@ -1290,12 +1290,12 @@ a.km-contact-item:hover .km-contact-icon {
 
 .about-story strong {
     color: #fff;
-}
+}*/
 
 
 /* IMAGE */
 
-.about-story-image {
+/*.about-story-image {
     position: relative;
     margin-left: 30px;
 }
@@ -1350,12 +1350,12 @@ a.km-contact-item:hover .km-contact-icon {
         font-size: .65rem;
         font-weight: 700;
         letter-spacing: 2px;
-    }
+    }*/
 
 
 /* ================= STATEMENT ================= */
 
-.about-statement {
+/*.about-statement {
     position: relative;
     padding: 150px 0;
     overflow: hidden;
@@ -1408,12 +1408,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #777;
     font-size: .7rem;
     letter-spacing: 6px;
-}
+}*/
 
 
 /* ================= VALUES ================= */
 
-.about-values {
+/*.about-values {
     padding: 140px 0;
     background: radial-gradient( circle at 10% 20%, rgba(255,106,0,.04), transparent 25% ), #090909;
 }
@@ -1433,12 +1433,12 @@ a.km-contact-item:hover .km-contact-icon {
 
         .about-values-heading h2 span {
             color: var(--km-orange);
-        }
+        }*/
 
 
 /* VALUE CARDS */
 
-.about-value-card {
+/*.about-value-card {
     position: relative;
     min-height: 420px;
     padding: 50px 40px;
@@ -1505,12 +1505,12 @@ a.km-contact-item:hover .km-contact-icon {
     margin-top: 20px;
     color: #777;
     line-height: 1.8;
-}
+}*/
 
 
 /* ================= NUMBERS ================= */
 
-.about-numbers {
+/*.about-numbers {
     padding: 100px 0;
     background: #050505;
     border-top: 1px solid #191919;
@@ -1552,12 +1552,12 @@ a.km-contact-item:hover .km-contact-icon {
     width: 1px;
     height: 100px;
     background: linear-gradient( transparent, #333, transparent );
-}
+}*/
 
 
 /* ================= TECHNOLOGY ================= */
 
-.about-technology {
+/*.about-technology {
     position: relative;
     min-height: 800px;
     display: flex;
@@ -1609,12 +1609,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #aaa;
     font-size: 1.08rem;
     line-height: 1.9;
-}
+}*/
 
 
 /* ================= FINAL ================= */
 
-.about-final {
+/*.about-final {
     position: relative;
     padding: 140px 0;
     text-align: center;
@@ -1644,12 +1644,12 @@ a.km-contact-item:hover .km-contact-icon {
     margin-bottom: 40px;
     color: #777;
     font-size: 1.05rem;
-}
+}*/
 
 
 /* ================= RESPONSIVE ================= */
 
-@media (max-width: 991px) {
+/*@media (max-width: 991px) {
 
     .about-hero {
         min-height: 650px;
@@ -1718,13 +1718,13 @@ a.km-contact-item:hover .km-contact-icon {
     .about-final {
         padding: 100px 0;
     }
-}
+}*/
 
 /* ==========================================
    ABOUT - PREMIUM VALUES
    ========================================== */
 
-.about-values-list {
+/*.about-values-list {
     margin-top: 20px;
     border-top: 1px solid #282828;
 }
@@ -1740,10 +1740,10 @@ a.km-contact-item:hover .km-contact-icon {
     border-bottom: 1px solid #282828;
     overflow: hidden;
     transition: background .4s ease, padding-left .4s ease;
-}
+}*/
 
     /* orange hover background */
-    .about-value-row::before {
+    /*.about-value-row::before {
         content: "";
         position: absolute;
         inset: 0;
@@ -1758,12 +1758,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .about-value-row:hover {
         padding-left: 38px;
-    }
+    }*/
 
 
 /* NUMBER */
 
-.about-value-big-number {
+/*.about-value-big-number {
     position: relative;
     z-index: 2;
     color: #333;
@@ -1775,12 +1775,12 @@ a.km-contact-item:hover .km-contact-icon {
 
 .about-value-row:hover .about-value-big-number {
     color: #ff6a00;
-}
+}*/
 
 
 /* TITLE */
 
-.about-value-main {
+/*.about-value-main {
     position: relative;
     z-index: 2;
 }
@@ -1800,24 +1800,24 @@ a.km-contact-item:hover .km-contact-icon {
         font-size: clamp(1.8rem, 3vw, 3rem);
         font-weight: 700;
         letter-spacing: 1px;
-    }
+    }*/
 
 
 /* DESCRIPTION */
 
-.about-value-row p {
+/*.about-value-row p {
     position: relative;
     z-index: 2;
     max-width: 370px;
     margin: 0;
     color: #777;
     line-height: 1.8;
-}
+}*/
 
 
 /* ARROW */
 
-.about-value-arrow {
+/*.about-value-arrow {
     position: relative;
     z-index: 2;
     display: flex;
@@ -1837,12 +1837,12 @@ a.km-contact-item:hover .km-contact-icon {
     border-color: #ff6a00;
     color: #000;
     transform: rotate(45deg);
-}
+}*/
 
 
 /* MOBILE */
 
-@media (max-width: 900px) {
+/*@media (max-width: 900px) {
 
     .about-value-row {
         grid-template-columns: 70px 1fr;
@@ -1862,7 +1862,7 @@ a.km-contact-item:hover .km-contact-icon {
     .about-value-arrow {
         display: none;
     }
-}
+}*/
 
 /* ==================================================
    KOLEV METAL - SERVICES PAGE
@@ -1871,7 +1871,7 @@ a.km-contact-item:hover .km-contact-icon {
 
 /* ================= HERO ================= */
 
-.services-hero {
+/*.services-hero {
     position: relative;
     min-height: 780px;
     display: flex;
@@ -1953,12 +1953,12 @@ a.km-contact-item:hover .km-contact-icon {
     .services-scroll span {
         color: var(--km-orange);
         font-size: 1.4rem;
-    }
+    }*/
 
 
 /* ================= INTRO ================= */
 
-.services-intro {
+/*.services-intro {
     padding: 130px 0;
     background: radial-gradient( circle at 85% 50%, rgba(255,106,0,.055), transparent 28% ), #080808;
 }
@@ -1980,12 +1980,12 @@ a.km-contact-item:hover .km-contact-icon {
         color: #888;
         font-size: 1.05rem;
         line-height: 1.9;
-    }
+    }*/
 
 
 /* ================= SERVICE SECTIONS ================= */
 
-.services-list {
+/*.services-list {
     background: #070707;
 }
 
@@ -1997,12 +1997,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .service-feature:nth-child(even) {
         background: radial-gradient( circle at 10% 50%, rgba(255,106,0,.04), transparent 25% ), #0a0a0a;
-    }
+    }*/
 
 
 /* IMAGE */
 
-.service-feature-image {
+/*.service-feature-image {
     position: relative;
     overflow: hidden;
     background: #111;
@@ -2038,12 +2038,12 @@ a.km-contact-item:hover .km-contact-icon {
     font-size: 5rem;
     font-weight: 800;
     line-height: 1;
-}
+}*/
 
 
 /* CONTENT */
 
-.service-feature-content {
+/*.service-feature-content {
     max-width: 500px;
 }
 
@@ -2071,12 +2071,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #8c8c8c;
     font-size: 1.05rem;
     line-height: 1.9;
-}
+}*/
 
 
 /* POINTS */
 
-.service-points {
+/*.service-points {
     margin-top: 35px;
     border-top: 1px solid #282828;
 }
@@ -2100,12 +2100,12 @@ a.km-contact-item:hover .km-contact-icon {
         color: #ccc;
         font-size: .8rem;
         letter-spacing: 1.5px;
-    }
+    }*/
 
 
 /* SERVICE LINK */
 
-.service-link {
+/*.service-link {
     display: inline-flex;
     align-items: center;
     gap: 20px;
@@ -2138,12 +2138,12 @@ a.km-contact-item:hover .km-contact-icon {
             background: var(--km-orange);
             color: #000;
             transform: rotate(45deg);
-        }
+        }*/
 
 
 /* ================= PROCESS ================= */
 
-.services-process {
+/*.services-process {
     padding: 140px 0;
     background: radial-gradient( circle at 80% 20%, rgba(255,106,0,.045), transparent 25% ), #080808;
 }
@@ -2163,12 +2163,12 @@ a.km-contact-item:hover .km-contact-icon {
 
         .services-process-heading h2 span {
             color: var(--km-orange);
-        }
+        }*/
 
 
 /* PROCESS ROW */
 
-.services-process-list {
+/*.services-process-list {
     border-top: 1px solid #292929;
 }
 
@@ -2227,12 +2227,12 @@ a.km-contact-item:hover .km-contact-icon {
     margin: 0;
     color: #777;
     line-height: 1.8;
-}
+}*/
 
 
 /* ================= FINAL CTA ================= */
 
-.services-final {
+/*.services-final {
     position: relative;
     min-height: 680px;
     display: flex;
@@ -2283,12 +2283,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #aaa;
     font-size: 1.05rem;
     line-height: 1.8;
-}
+}*/
 
 
 /* ================= RESPONSIVE ================= */
 
-@media (max-width: 991px) {
+/*@media (max-width: 991px) {
 
     .services-hero {
         min-height: 650px;
@@ -2344,13 +2344,13 @@ a.km-contact-item:hover .km-contact-icon {
     .services-final {
         min-height: 600px;
     }
-}
+}*/
 
 /* =========================================================
    SERVICES PAGE
 ========================================================= */
 
-.services-page {
+/*.services-page {
     background: #070707;
     color: #fff;
 }
@@ -2395,11 +2395,11 @@ a.km-contact-item:hover .km-contact-icon {
     line-height: 1;
     font-weight: 900;
     color: rgba(255,255,255,.12);
-}
+}*/
 
 /* TEXT SIDE */
 
-.service-detail-content {
+/*.service-detail-content {
     padding: 80px 6vw;
     display: flex;
     flex-direction: column;
@@ -2457,12 +2457,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #8c8c8c;
     font-size: 1rem;
     line-height: 1.9;
-}
+}*/
 
 
 /* FEATURES */
 
-.service-properties {
+/*.service-properties {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
@@ -2493,12 +2493,12 @@ a.km-contact-item:hover .km-contact-icon {
         font-size: .63rem;
         letter-spacing: 1px;
         line-height: 1.5;
-    }
+    }*/
 
 
 /* BUTTON */
 
-.service-inquiry-btn {
+/*.service-inquiry-btn {
     width: fit-content;
     display: inline-flex;
     align-items: center;
@@ -2521,20 +2521,20 @@ a.km-contact-item:hover .km-contact-icon {
 
     .service-inquiry-btn span {
         font-size: 1.2rem;
-    }
+    }*/
 
 
 /* REVERSE ROW */
 
-.service-detail-reverse
+/*.service-detail-reverse
 .service-detail-image::after {
     background: linear-gradient( 270deg, transparent 60%, rgba(7,7,7,.35) );
-}
+}*/
 
 
 /* RESPONSIVE */
 
-@media (max-width: 991px) {
+/*@media (max-width: 991px) {
 
     .service-detail-row {
         grid-template-columns: 1fr;
@@ -2579,12 +2579,12 @@ a.km-contact-item:hover .km-contact-icon {
     .service-properties {
         grid-template-columns: 1fr 1fr;
     }
-}
+}*/
 /* ==========================================
    SERVICES HERO - PREMIUM CTA
    ========================================== */
 
-.services-scroll {
+/*.services-scroll {
     position: absolute;
     z-index: 10;
     left: 50%;
@@ -2597,17 +2597,17 @@ a.km-contact-item:hover .km-contact-icon {
     align-items: stretch;
     color: #fff;
     text-decoration: none;
-    background: linear-gradient( 100deg, #ff7a00 0%, #ff5a00 65%, #d74700 100% );
+    background: linear-gradient( 100deg, #ff7a00 0%, #ff5a00 65%, #d74700 100% );*/
     /* скосени краища */
-    clip-path: polygon( 28px 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 28px 100%, 0 50% );
+    /*clip-path: polygon( 28px 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 28px 100%, 0 50% );
     filter: drop-shadow(0 10px 20px rgba(255, 106, 0, .18));
     transition: transform .35s cubic-bezier(.2,.7,.2,1), filter .35s ease;
-}
+}*/
 
 
 /* ТЕКСТ */
 
-.services-scroll-text {
+/*.services-scroll-text {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2616,12 +2616,12 @@ a.km-contact-item:hover .km-contact-icon {
     font-weight: 800;
     letter-spacing: 4px;
     white-space: nowrap;
-}
+}*/
 
 
 /* ДЯСНА ЧАСТ СЪС СТРЕЛКАТА */
 
-.services-scroll-arrow {
+/*.services-scroll-arrow {
     position: relative;
     display: flex;
     align-items: center;
@@ -2631,12 +2631,12 @@ a.km-contact-item:hover .km-contact-icon {
     font-size: 1.8rem;
     font-weight: 300;
     transition: background .35s ease, color .35s ease;
-}
+}*/
 
 
     /* разделителна линия */
 
-    .services-scroll-arrow::before {
+    /*.services-scroll-arrow::before {
         content: "";
         position: absolute;
         left: 0;
@@ -2644,12 +2644,12 @@ a.km-contact-item:hover .km-contact-icon {
         width: 1px;
         height: 60%;
         background: rgba(255,255,255,.18);
-    }
+    }*/
 
 
 /* малък оранжев кант */
 
-.services-scroll::after {
+/*.services-scroll::after {
     content: "";
     position: absolute;
     left: 45px;
@@ -2658,14 +2658,14 @@ a.km-contact-item:hover .km-contact-icon {
     height: 2px;
     background: rgba(255, 190, 110, .85);
     box-shadow: 0 0 10px rgba(255,106,0,.8), 0 0 25px rgba(255,106,0,.4);
-}
+}*/
 
 
 /* ==========================================
    HOVER
    ========================================== */
 
-.services-scroll:hover {
+/*.services-scroll:hover {
     color: #fff;
     transform: translateX(-50%) translateY(-6px);
     filter: drop-shadow(0 15px 28px rgba(255,106,0,.32));
@@ -2675,12 +2675,12 @@ a.km-contact-item:hover .km-contact-icon {
     .services-scroll:hover .services-scroll-arrow {
         background: #111;
         color: #fff;
-    }
+    }*/
 
 
     /* стрелката се движи леко */
 
-    .services-scroll:hover .services-scroll-arrow {
+    /*.services-scroll:hover .services-scroll-arrow {
         animation: servicesArrow .8s ease infinite alternate;
     }
 
@@ -2694,14 +2694,14 @@ a.km-contact-item:hover .km-contact-icon {
     to {
         padding-top: 8px;
     }
-}
+}*/
 
 
 /* ==========================================
    SERVICES HERO - SCROLL BUTTON
    ========================================== */
 
-.services-scroll {
+/*.services-scroll {
     position: absolute;
     z-index: 10;
     left: 50%;
@@ -2718,14 +2718,14 @@ a.km-contact-item:hover .km-contact-icon {
     clip-path: polygon( 28px 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 28px 100%, 0 50% );
     box-shadow: 0 15px 45px rgba(255, 101, 0, .22);
     transition: transform .35s ease, filter .35s ease;
-}
+}*/
 
 
     /* ==========================================
    TEXT
    ========================================== */
 
-    .services-scroll .services-scroll-text {
+    /*.services-scroll .services-scroll-text {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2737,14 +2737,14 @@ a.km-contact-item:hover .km-contact-icon {
         text-transform: uppercase;
         opacity: 1 !important;
         text-shadow: none;
-    }
+    }*/
 
 
     /* ==========================================
    ARROW
    ========================================== */
 
-    .services-scroll .services-scroll-arrow {
+    /*.services-scroll .services-scroll-arrow {
         position: relative;
         display: flex;
         align-items: center;
@@ -2755,12 +2755,12 @@ a.km-contact-item:hover .km-contact-icon {
         font-weight: 400;
         opacity: 1 !important;
         transition: background .3s ease, color .3s ease, transform .3s ease;
-    }
+    }*/
 
 
         /* линия между текста и стрелката */
 
-        .services-scroll .services-scroll-arrow::before {
+        /*.services-scroll .services-scroll-arrow::before {
             content: "";
             position: absolute;
             left: 0;
@@ -2768,47 +2768,47 @@ a.km-contact-item:hover .km-contact-icon {
             bottom: 18px;
             width: 1px;
             background: rgba(255, 255, 255, .18);
-        }
+        }*/
 
 
     /* ==========================================
    HOVER
    ========================================== */
 
-    .services-scroll:hover {
+    /*.services-scroll:hover {
         transform: translateX(-50%) translateY(-5px);
         filter: drop-shadow(0 12px 18px rgba(255, 101, 0, .30));
         text-decoration: none !important;
-    }
+    }*/
 
 
         /* ВАЖНО - текстът остава БЯЛ и при hover */
 
-        .services-scroll:hover .services-scroll-text {
+        /*.services-scroll:hover .services-scroll-text {
             color: #ffffff !important;
-        }
+        }*/
 
 
         /* стрелката става бяла */
 
-        .services-scroll:hover .services-scroll-arrow {
+        /*.services-scroll:hover .services-scroll-arrow {
             color: #ffffff !important;
             background: #101010;
-        }
+        }*/
 
 
         /* стрелката леко се премества */
 
-        .services-scroll:hover .services-scroll-arrow {
+        /*.services-scroll:hover .services-scroll-arrow {
             padding-top: 6px;
-        }
+        }*/
 
 
     /* ==========================================
    ДЕКОРАТИВЕН КАНТ
    ========================================== */
 
-    .services-scroll::after {
+    /*.services-scroll::after {
         content: "";
         position: absolute;
         left: 45px;
@@ -2816,14 +2816,14 @@ a.km-contact-item:hover .km-contact-icon {
         bottom: 0;
         height: 2px;
         background: rgba(255, 255, 255, .65);
-    }
+    }*/
 
 
 /* ==========================================
    MOBILE
    ========================================== */
 
-@media (max-width: 700px) {
+/*@media (max-width: 700px) {
 
     .services-scroll {
         bottom: 25px;
@@ -2842,7 +2842,7 @@ a.km-contact-item:hover .km-contact-icon {
         .services-scroll .services-scroll-arrow {
             font-size: 1.3rem;
         }
-}
+}*/
 /* ==========================================
    KOLEV METAL - PRODUCTS PAGE
    ========================================== */
@@ -2850,7 +2850,7 @@ a.km-contact-item:hover .km-contact-icon {
 
 /* HERO */
 
-.products-hero {
+/*.products-hero {
     position: relative;
     min-height: 720px;
     display: flex;
@@ -2917,12 +2917,12 @@ a.km-contact-item:hover .km-contact-icon {
     font-weight: 900;
     line-height: 1;
     pointer-events: none;
-}
+}*/
 
 
 /* PRODUCTS SECTION */
 
-.products-section {
+/*.products-section {
     padding: 140px 0;
     background: radial-gradient( circle at 85% 20%, rgba(255,106,0,.045), transparent 25% ), #080808;
 }
@@ -2941,21 +2941,21 @@ a.km-contact-item:hover .km-contact-icon {
 
         .products-heading h2 span {
             color: #ff6a00;
-        }
+        }*/
 
 
 /* GRID */
 
-.products-grid {
+/*.products-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
-}
+}*/
 
 
 /* PRODUCT CARD */
 
-.product-card {
+/*.product-card {
     position: relative;
     overflow: hidden;
     background: #0d0d0d;
@@ -2966,12 +2966,12 @@ a.km-contact-item:hover .km-contact-icon {
     .product-card:hover {
         transform: translateY(-8px);
         border-color: rgba(255,106,0,.55);
-    }
+    }*/
 
 
 /* IMAGE */
 
-.product-card-image {
+/*.product-card-image {
     position: relative;
     display: block;
     height: 360px;
@@ -3005,12 +3005,12 @@ a.km-contact-item:hover .km-contact-icon {
     font-size: .7rem;
     font-weight: 700;
     letter-spacing: 3px;
-}
+}*/
 
 
 /* NO IMAGE */
 
-.product-no-image {
+/*.product-no-image {
     width: 100%;
     height: 100%;
     display: flex;
@@ -3023,12 +3023,12 @@ a.km-contact-item:hover .km-contact-icon {
         color: #222;
         font-size: 6rem;
         font-weight: 900;
-    }
+    }*/
 
 
 /* CONTENT */
 
-.product-card-content {
+/*.product-card-content {
     padding: 35px;
 }
 
@@ -3056,12 +3056,12 @@ a.km-contact-item:hover .km-contact-icon {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-}
+}*/
 
 
 /* DETAILS LINK */
 
-.product-link {
+/*.product-link {
     display: inline-flex;
     align-items: center;
     gap: 15px;
@@ -3085,12 +3085,12 @@ a.km-contact-item:hover .km-contact-icon {
 
         .product-link:hover span {
             transform: translate(5px, -5px);
-        }
+        }*/
 
 
 /* EMPTY DATABASE */
 
-.products-empty {
+/*.products-empty {
     padding: 100px 40px;
     text-align: center;
     border-top: 1px solid #252525;
@@ -3122,12 +3122,12 @@ a.km-contact-item:hover .km-contact-icon {
         margin: auto;
         color: #777;
         line-height: 1.8;
-    }
+    }*/
 
 
 /* CTA */
 
-.products-cta {
+/*.products-cta {
     padding: 140px 0;
     background: radial-gradient( circle at 50% 100%, rgba(255,106,0,.09), transparent 35% ), #050505;
     text-align: center;
@@ -3159,12 +3159,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #777;
     font-size: 1.05rem;
     line-height: 1.8;
-}
+}*/
 
 
 /* RESPONSIVE */
 
-@media (max-width: 1000px) {
+/*@media (max-width: 1000px) {
 
     .products-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -3196,13 +3196,13 @@ a.km-contact-item:hover .km-contact-icon {
     .products-cta {
         padding: 100px 0;
     }
-}
+}*/
 
 /* ==========================================
    PRODUCTS - SIMPLE TITLE
    ========================================== */
 
-.products-section {
+/*.products-section {
     padding: 90px 0 140px;
     background: radial-gradient( circle at 50% 0%, rgba(255, 106, 0, .055), transparent 30% ), #080808;
 }
@@ -3228,12 +3228,12 @@ a.km-contact-item:hover .km-contact-icon {
     width: 80px;
     height: 2px;
     background: #ff6a00;
-}
+}*/
 
 
 /* MOBILE */
 
-@media (max-width: 600px) {
+/*@media (max-width: 600px) {
 
     .products-section {
         padding-top: 65px;
@@ -3252,12 +3252,12 @@ a.km-contact-item:hover .km-contact-icon {
         font-size: 2.5rem;
         letter-spacing: 3px;
     }
-}
+}*/
 /* ==========================================
    PRODUCT DETAILS
    ========================================== */
 
-.product-details {
+/*.product-details {
     min-height: 100vh;
     padding: 80px 0 140px;
     background: radial-gradient( circle at 10% 30%, rgba(255, 106, 0, .055), transparent 25% ), #080808;
@@ -3278,22 +3278,22 @@ a.km-contact-item:hover .km-contact-icon {
 
         .product-details-back a:hover {
             color: #ff6a00;
-        }
+        }*/
 
 
 /* MAIN GRID */
 
-.product-details-grid {
+/*.product-details-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
     gap: 90px;
     align-items: start;
-}
+}*/
 
 
 /* MAIN IMAGE */
 
-.product-main-image {
+/*.product-main-image {
     position: relative;
     height: 620px;
     overflow: hidden;
@@ -3306,12 +3306,12 @@ a.km-contact-item:hover .km-contact-icon {
         height: 100%;
         object-fit: cover;
         transition: opacity .3s ease;
-    }
+    }*/
 
 
 /* NO IMAGE */
 
-.product-details-no-image {
+/*.product-details-no-image {
     width: 100%;
     height: 100%;
     display: flex;
@@ -3324,12 +3324,12 @@ a.km-contact-item:hover .km-contact-icon {
         color: #222;
         font-size: 9rem;
         font-weight: 900;
-    }
+    }*/
 
 
 /* THUMBNAILS */
 
-.product-thumbnails {
+/*.product-thumbnails {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
@@ -3355,12 +3355,12 @@ a.km-contact-item:hover .km-contact-icon {
         width: 100%;
         height: 100%;
         object-fit: cover;
-    }
+    }*/
 
 
 /* INFORMATION */
 
-.product-details-info {
+/*.product-details-info {
     padding-top: 20px;
 }
 
@@ -3395,12 +3395,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #999;
     font-size: 1.05rem;
     line-height: 1.9;
-}
+}*/
 
 
 /* META */
 
-.product-details-meta {
+/*.product-details-meta {
     margin-top: 50px;
     border-top: 1px solid #252525;
     border-bottom: 1px solid #252525;
@@ -3430,12 +3430,12 @@ a.km-contact-item:hover .km-contact-icon {
         font-size: .75rem;
         font-weight: 600;
         letter-spacing: 1px;
-    }
+    }*/
 
 
 /* INQUIRY */
 
-.product-details-contact {
+/*.product-details-contact {
     margin-top: 55px;
 }
 
@@ -3471,12 +3471,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .product-inquiry-btn span {
         font-size: 1.25rem;
-    }
+    }*/
 
 
 /* RESPONSIVE */
 
-@media (max-width: 1000px) {
+/*@media (max-width: 1000px) {
 
     .product-details-grid {
         grid-template-columns: 1fr;
@@ -3513,7 +3513,7 @@ a.km-contact-item:hover .km-contact-icon {
     .product-details-info h1 {
         font-size: 2.8rem;
     }
-}
+}*/
 
 /* ==========================================
    PRODUCT SHOP CARDS
@@ -3522,32 +3522,32 @@ a.km-contact-item:hover .km-contact-icon {
 
 /* PRICE */
 
-.product-price {
+/*.product-price {
     margin: 25px 0;
     color: #ff6a00;
     font-size: 1.65rem;
     font-weight: 800;
     letter-spacing: 1px;
-}
+}*/
 
 
 /* DESCRIPTION */
 
-.product-description {
+/*.product-description {
     min-height: 75px;
-}
+}*/
 
 
 /* PURCHASE AREA */
 
-.product-purchase {
+/*.product-purchase {
     margin-top: 25px;
-}
+}*/
 
 
 /* QUANTITY */
 
-.product-quantity {
+/*.product-quantity {
     width: 100%;
     display: grid;
     grid-template-columns: 50px 1fr 50px;
@@ -3594,12 +3594,12 @@ a.km-contact-item:hover .km-contact-icon {
     .quantity-input::-webkit-outer-spin-button {
         appearance: none;
         margin: 0;
-    }
+    }*/
 
 
 /* ADD TO CART */
 
-.add-to-cart-button {
+/*.add-to-cart-button {
     width: 100%;
     display: flex;
     align-items: center;
@@ -3630,13 +3630,13 @@ a.km-contact-item:hover .km-contact-icon {
 
 .add-to-cart-button:hover .cart-arrow {
     transform: translate(4px, -4px);
-}
+}*/
 
 /* ==========================================
    CART SUCCESS MESSAGE
    ========================================== */
 
-.cart-success-message {
+/*.cart-success-message {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -3666,32 +3666,32 @@ a.km-contact-item:hover .km-contact-icon {
 
     .cart-success-message a:hover {
         color: #ffffff;
-    }
+    }*/
 
 /* ==========================================
    KOLEV METAL - SHOPPING CART
    ========================================== */
 
-.cart-section {
+/*.cart-section {
     min-height: 75vh;
     padding: 90px 0 140px;
     background: #080808;
-}
+}*/
 
 
 /* CART LAYOUT */
 
-.cart-layout {
+/*.cart-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 370px;
     gap: 40px;
     align-items: start;
-}
+}*/
 
 
 /* PRODUCTS HEADER */
 
-.cart-products-header {
+/*.cart-products-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3713,12 +3713,12 @@ a.km-contact-item:hover .km-contact-icon {
         color: #ff6a00;
         font-size: .85rem;
         font-weight: 700;
-    }
+    }*/
 
 
 /* CART ITEM */
 
-.cart-item {
+/*.cart-item {
     display: grid;
     grid-template-columns: 140px minmax(0, 1fr) auto;
     gap: 25px;
@@ -3732,12 +3732,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .cart-item:hover {
         border-color: #ff6a00;
-    }
+    }*/
 
 
 /* PRODUCT IMAGE */
 
-.cart-item-image {
+/*.cart-item-image {
     width: 140px;
     height: 150px;
     overflow: hidden;
@@ -3752,12 +3752,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .cart-item-image .product-no-image span {
         font-size: 3rem;
-    }
+    }*/
 
 
 /* PRODUCT INFORMATION */
 
-.cart-item-category {
+/*.cart-item-category {
     display: block;
     margin-bottom: 10px;
     color: #ff6a00;
@@ -3778,12 +3778,12 @@ a.km-contact-item:hover .km-contact-icon {
     margin-bottom: 18px;
     color: #999;
     font-size: .85rem;
-}
+}*/
 
 
 /* QUANTITY */
 
-.cart-quantity {
+/*.cart-quantity {
     display: grid;
     grid-template-columns: 40px 50px 40px;
     width: fit-content;
@@ -3819,12 +3819,12 @@ a.km-contact-item:hover .km-contact-icon {
         border-right: 1px solid #292929;
         color: #fff;
         font-weight: 700;
-    }
+    }*/
 
 
 /* PRICE AND REMOVE */
 
-.cart-item-right {
+/*.cart-item-right {
     text-align: right;
 }
 
@@ -3852,12 +3852,12 @@ a.km-contact-item:hover .km-contact-icon {
     .cart-remove-button:hover,
     .cart-clear-button:hover {
         color: #ff6a00;
-    }
+    }*/
 
 
 /* BOTTOM ACTIONS */
 
-.cart-bottom-actions {
+/*.cart-bottom-actions {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3877,12 +3877,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .cart-continue-link:hover {
         color: #ff6a00;
-    }
+    }*/
 
 
 /* ORDER SUMMARY */
 
-.cart-summary {
+/*.cart-summary {
     padding: 35px;
     background: #101010;
     border: 1px solid #292929;
@@ -3949,12 +3949,12 @@ a.km-contact-item:hover .km-contact-icon {
         color: #ff6a00;
         font-size: 1.8rem;
         font-weight: 800;
-    }
+    }*/
 
 
 /* CHECKOUT BUTTON */
 
-.cart-checkout-button {
+/*.cart-checkout-button {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3978,12 +3978,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .cart-checkout-button span {
         font-size: 1.2rem;
-    }
+    }*/
 
 
 /* EMPTY CART */
 
-.cart-empty {
+/*.cart-empty {
     padding: 100px 20px;
     text-align: center;
     border-top: 1px solid #252525;
@@ -4015,12 +4015,12 @@ a.km-contact-item:hover .km-contact-icon {
     max-width: 500px;
     color: #999;
     line-height: 1.8;
-}
+}*/
 
 
 /* RESPONSIVE */
 
-@media (max-width: 1200px) {
+/*@media (max-width: 1200px) {
 
     .cart-layout {
         grid-template-columns: 1fr;
@@ -4070,11 +4070,11 @@ a.km-contact-item:hover .km-contact-icon {
     .cart-item-info h3 {
         font-size: 1rem;
     }
-}
+}*/
 
 /* NAVBAR CART */
 
-.navbar-cart {
+/*.navbar-cart {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -4089,13 +4089,13 @@ a.km-contact-item:hover .km-contact-icon {
     .navbar-cart:hover {
         color: #ff6a00;
         transform: translateY(-2px);
-    }
+    }*/
 
 /* ==========================================
    NAVBAR CART COUNTER
    ========================================== */
 
-.navbar-cart {
+/*.navbar-cart {
     position: relative;
 }
 
@@ -4121,21 +4121,21 @@ a.km-contact-item:hover .km-contact-icon {
 
 .navbar-cart:hover .navbar-cart-count {
     transform: scale(1.1);
-}
+}*/
 /* ==========================================
    KOLEV METAL - CHECKOUT
    ========================================== */
 
-.checkout-section {
+/*.checkout-section {
     min-height: 75vh;
     padding: 60px 0 100px;
     background: #080808;
-}
+}*/
 
 
 /* PAGE HEADING */
 
-.checkout-heading {
+/*.checkout-heading {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -4155,22 +4155,22 @@ a.km-contact-item:hover .km-contact-icon {
     .checkout-heading .products-heading-line {
         width: 40px;
         flex-shrink: 0;
-    }
+    }*/
 
 
 /* MAIN LAYOUT */
 
-.checkout-layout {
+/*.checkout-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
     gap: 35px;
     align-items: start;
-}
+}*/
 
 
 /* PANELS */
 
-.checkout-panel {
+/*.checkout-panel {
     padding: 35px;
     background: #101010;
     border: 1px solid #292929;
@@ -4188,12 +4188,12 @@ a.km-contact-item:hover .km-contact-icon {
     height: 2px;
     margin: 20px 0 30px;
     background: #ff6a00;
-}
+}*/
 
 
 /* FORM FIELDS */
 
-.checkout-field {
+/*.checkout-field {
     margin-bottom: 24px;
 }
 
@@ -4241,12 +4241,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .checkout-field textarea {
         resize: vertical;
-    }
+    }*/
 
 
 /* VALIDATION */
 
-.checkout-error {
+/*.checkout-error {
     display: block;
     margin-top: 7px;
     color: #ff8585;
@@ -4274,12 +4274,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .checkout-validation-summary.validation-summary-valid {
         display: none;
-    }
+    }*/
 
 
 /* ORDER ITEMS */
 
-.checkout-item {
+/*.checkout-item {
     display: grid;
     grid-template-columns: 65px minmax(0, 1fr) auto;
     align-items: center;
@@ -4326,12 +4326,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #ff6a00;
     font-size: .95rem;
     white-space: nowrap;
-}
+}*/
 
 
 /* PAYMENT */
 
-.checkout-payment {
+/*.checkout-payment {
     margin: 30px 0;
 }
 
@@ -4369,12 +4369,12 @@ a.km-contact-item:hover .km-contact-icon {
     margin: 5px 0 0;
     color: #999;
     font-size: .8rem;
-}
+}*/
 
 
 /* SUMMARY */
 
-.checkout-summary-row {
+/*.checkout-summary-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -4433,14 +4433,14 @@ a.km-contact-item:hover .km-contact-icon {
 
     .checkout-back-link:hover {
         color: #ff6a00;
-    }
+    }*/
 
 
 /* ==========================================
    ORDER SUCCESS
    ========================================== */
 
-.order-success-section {
+/*.order-success-section {
     min-height: 75vh;
     padding: 70px 0 100px;
     background: #080808;
@@ -4453,12 +4453,12 @@ a.km-contact-item:hover .km-contact-icon {
     background: #101010;
     border: 1px solid #292929;
     text-align: center;
-}
+}*/
 
 
 /* SUCCESS ICON */
 
-.order-success-icon {
+/*.order-success-icon {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -4469,12 +4469,12 @@ a.km-contact-item:hover .km-contact-icon {
     border: 1px solid rgba(255, 106, 0, .3);
     border-radius: 50%;
     color: #ff6a00;
-}
+}*/
 
 
 /* SUCCESS HEADING */
 
-.order-success-card h1 {
+/*.order-success-card h1 {
     margin-bottom: 18px;
     color: #fff;
     font-size: clamp(1.5rem, 3vw, 2.2rem);
@@ -4487,12 +4487,12 @@ a.km-contact-item:hover .km-contact-icon {
     color: #999;
     font-size: .95rem;
     line-height: 1.8;
-}
+}*/
 
 
 /* ORDER INFORMATION */
 
-.order-success-details {
+/*.order-success-details {
     margin-bottom: 35px;
     padding: 28px;
     background: #080808;
@@ -4562,12 +4562,12 @@ a.km-contact-item:hover .km-contact-icon {
 
     .order-success-home:hover {
         color: #ff6a00;
-    }
+    }*/
 
 
 /* RESPONSIVE */
 
-@media (max-width: 1000px) {
+/*@media (max-width: 1000px) {
 
     .checkout-layout {
         grid-template-columns: 1fr;
@@ -4635,12 +4635,12 @@ a.cart-checkout-button {
 
     a.cart-checkout-button:hover {
         color: #fff;
-    }
+    }*/
 /* ==========================================
    ORDER HISTORY
    ========================================== */
 
-.order-history-section {
+/*.order-history-section {
     min-height: 65vh;
     padding: 60px 0 90px;
     background: #080808;
@@ -4695,12 +4695,12 @@ a.cart-checkout-button {
 .order-history-date {
     color: #888;
     font-size: .8rem;
-}
+}*/
 
 
 /* ORDER STATUS */
 
-.order-status {
+/*.order-status {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -4739,12 +4739,12 @@ a.cart-checkout-button {
     color: #ff7777;
     background: rgba(255, 119, 119, .07);
     border-color: rgba(255, 119, 119, .3);
-}
+}*/
 
 
 /* ORDER PRODUCTS */
 
-.order-history-items {
+/*.order-history-items {
     margin-top: 25px;
     border-top: 1px solid #292929;
 }
@@ -4774,12 +4774,12 @@ a.cart-checkout-button {
         color: #ddd;
         font-size: 1rem;
         white-space: nowrap;
-    }
+    }*/
 
 
 /* ORDER FOOTER */
 
-.order-history-footer {
+/*.order-history-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -4810,14 +4810,14 @@ a.cart-checkout-button {
     .order-details-link:hover {
         background: #ff6a00;
         color: #fff;
-    }
+    }*/
 
 
 /* ==========================================
    ORDER DETAILS
    ========================================== */
 
-.order-details-header {
+/*.order-details-header {
     margin-bottom: 30px;
 }
 
@@ -4867,14 +4867,14 @@ a.cart-checkout-button {
 
     .order-details-back:hover {
         color: #ff6a00;
-    }
+    }*/
 
 
 /* ==========================================
    USER ACCOUNT MENU
    ========================================== */
 
-.km-account-nav {
+/*.km-account-nav {
     align-items: center;
     gap: 10px;
 }
@@ -4965,12 +4965,12 @@ a.cart-checkout-button {
     .km-account-nav .km-login-link:hover,
     .km-account-nav .km-register-link:hover {
         color: #ff6a00;
-    }
+    }*/
 
 
 /* RESPONSIVE */
 
-@media (max-width: 991px) {
+/*@media (max-width: 991px) {
 
     .km-account-nav {
         align-items: flex-start;
@@ -5016,12 +5016,12 @@ a.cart-checkout-button {
         padding: 12px 15px;
         font-size: .65rem;
     }
-}
+}*/
 /* ==========================================
    ORDER HISTORY - DESIGN REFINEMENTS
    ========================================== */
 
-.order-history-section {
+/*.order-history-section {
     padding: 100px 0 80px;
     min-height: 65vh;
 }
@@ -5094,21 +5094,21 @@ a.cart-checkout-button {
         .order-history-section .cart-empty {
             padding: 35px 20px;
         }
-}
+}*/
 /* ==========================================
    KOLEV METAL - GALLERY
    ========================================== */
 
-.gallery-section {
+/*.gallery-section {
     min-height: 65vh;
     padding: 110px 0 90px;
     background: #080808;
-}
+}*/
 
 
 /* GALLERY HEADING */
 
-.gallery-heading {
+/*.gallery-heading {
     max-width: 800px;
     margin: 0 auto 45px;
     text-align: center;
@@ -5149,12 +5149,12 @@ a.cart-checkout-button {
     height: 2px;
     margin: 25px auto 0;
     background: #ff6a00;
-}
+}*/
 
 
 /* GALLERY FILTERS */
 
-.gallery-filters {
+/*.gallery-filters {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -5184,12 +5184,12 @@ a.cart-checkout-button {
         background: #ff6a00;
         border-color: #ff6a00;
         color: #fff;
-    }
+    }*/
 
 
 /* GALLERY GRID */
 
-.gallery-grid {
+/*.gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
@@ -5210,12 +5210,12 @@ a.cart-checkout-button {
     .gallery-card:hover {
         border-color: #ff6a00;
         transform: translateY(-4px);
-    }
+    }*/
 
 
     /* ASYMMETRIC GALLERY */
 
-    .gallery-card:nth-child(6n + 1),
+    /*.gallery-card:nth-child(6n + 1),
     .gallery-card:nth-child(6n + 5) {
         grid-column: span 2;
     }
@@ -5255,12 +5255,12 @@ a.cart-checkout-button {
 .gallery-card:hover .gallery-image-overlay,
 .gallery-image-button:focus-visible .gallery-image-overlay {
     opacity: 1;
-}
+}*/
 
 
 /* EXPAND IMAGE ICON */
 
-.gallery-expand-icon {
+/*.gallery-expand-icon {
     position: absolute;
     top: 50%;
     left: 50%;
@@ -5280,12 +5280,12 @@ a.cart-checkout-button {
 .gallery-image-button:focus-visible .gallery-expand-icon {
     opacity: 1;
     transform: translate(-50%, -50%);
-}
+}*/
 
 
 /* CARD CONTENT */
 
-.gallery-card-content {
+/*.gallery-card-content {
     padding: 22px;
 }
 
@@ -5313,12 +5313,12 @@ a.cart-checkout-button {
     font-size: .85rem;
     line-height: 1.7;
     overflow-wrap: anywhere;
-}
+}*/
 
 
 /* FILTER ANIMATION */
 
-.gallery-animate {
+/*.gallery-animate {
     animation: galleryFadeIn .4s ease both;
 }
 
@@ -5333,14 +5333,14 @@ a.cart-checkout-button {
         opacity: 1;
         transform: translateY(0);
     }
-}
+}*/
 
 
 /* ==========================================
    EMPTY GALLERY
    ========================================== */
 
-.gallery-empty {
+/*.gallery-empty {
     max-width: 760px;
     margin: 0 auto;
     padding: 50px 25px;
@@ -5375,14 +5375,14 @@ a.cart-checkout-button {
     color: #999;
     font-size: .95rem;
     line-height: 1.7;
-}
+}*/
 
 
 /* ==========================================
    GALLERY LIGHTBOX
    ========================================== */
 
-body.gallery-lightbox-open {
+/*body.gallery-lightbox-open {
     overflow: hidden;
 }
 
@@ -5458,12 +5458,12 @@ body.gallery-lightbox-open {
 #galleryLightboxCounter {
     color: #777;
     font-size: .8rem;
-}
+}*/
 
 
 /* LIGHTBOX BUTTONS */
 
-.gallery-lightbox-close,
+/*.gallery-lightbox-close,
 .gallery-lightbox-arrow {
     position: fixed;
     display: flex;
@@ -5508,14 +5508,14 @@ body.gallery-lightbox-open {
 
 .gallery-lightbox-arrow[hidden] {
     display: none !important;
-}
+}*/
 
 
 /* ==========================================
    GALLERY CALL TO ACTION
    ========================================== */
 
-.gallery-cta {
+/*.gallery-cta {
     padding: 65px 0 80px;
     background: #101010;
     border-top: 1px solid #292929;
@@ -5553,14 +5553,14 @@ body.gallery-lightbox-open {
         color: #999;
         font-size: .95rem;
         line-height: 1.8;
-    }
+    }*/
 
 
 /* ==========================================
    RESPONSIVE GALLERY
    ========================================== */
 
-@media (max-width: 991px) {
+/*@media (max-width: 991px) {
 
     .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5654,24 +5654,24 @@ body.gallery-lightbox-open {
     .gallery-expand-icon {
         transition: none;
     }
-}
+}*/
 /* ==========================================
    GALLERY - REFINED DESIGN
    ========================================== */
 
-.gallery-section {
+/*.gallery-section {
     padding: 95px 0 65px;
     min-height: 65vh;
 }
 
     .gallery-section > .container {
         max-width: 1320px;
-    }
+    }*/
 
 
 /* COMPACT HEADING */
 
-.gallery-heading {
+/*.gallery-heading {
     max-width: 750px;
     margin: 0 auto 30px;
 }
@@ -5701,12 +5701,12 @@ body.gallery-lightbox-open {
 .gallery-heading p {
     font-size: .9rem;
     line-height: 1.6;
-}
+}*/
 
 
 /* COMPACT FILTERS */
 
-.gallery-filters {
+/*.gallery-filters {
     gap: 8px;
     margin-bottom: 30px;
 }
@@ -5715,21 +5715,21 @@ body.gallery-lightbox-open {
     padding: 11px 17px;
     font-size: .7rem;
     letter-spacing: .5px;
-}
+}*/
 
 
 /* UNIFORM GALLERY GRID */
 
-.gallery-grid {
+/*.gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
     align-items: stretch;
-}
+}*/
 
     /* Remove asymmetric layout */
 
-    .gallery-grid .gallery-card:nth-child(n) {
+    /*.gallery-grid .gallery-card:nth-child(n) {
         grid-column: span 1;
     }
 
@@ -5744,12 +5744,12 @@ body.gallery-lightbox-open {
     .gallery-card:hover {
         transform: translateY(-3px);
         border-color: #ff6a00;
-    }
+    }*/
 
 
 /* IMAGE SIZE */
 
-.gallery-image-button {
+/*.gallery-image-button {
     height: auto;
     aspect-ratio: 4 / 3;
     background: #171717;
@@ -5764,12 +5764,12 @@ body.gallery-lightbox-open {
 
 .gallery-card:hover .gallery-image-button img {
     transform: scale(1.035);
-}
+}*/
 
 
 /* SMALLER EXPAND ICON */
 
-.gallery-expand-icon {
+/*.gallery-expand-icon {
     width: 42px;
     height: 42px;
     background: rgba(255, 106, 0, .85);
@@ -5778,12 +5778,12 @@ body.gallery-lightbox-open {
     .gallery-expand-icon svg {
         width: 20px;
         height: 20px;
-    }
+    }*/
 
 
 /* COMPACT CARD CONTENT */
 
-.gallery-card-content {
+/*.gallery-card-content {
     padding: 18px 20px;
     flex: 1;
 }
@@ -5804,23 +5804,23 @@ body.gallery-lightbox-open {
     margin-top: 8px;
     font-size: .8rem;
     line-height: 1.6;
-}
+}*/
 
 
 /* COMPACT CALL TO ACTION */
 
-.gallery-cta {
+/*.gallery-cta {
     padding: 45px 0 55px;
 }
 
 .gallery-cta-inner h2 {
     font-size: clamp(1.5rem, 2.5vw, 2rem);
-}
+}*/
 
 
 /* TABLET */
 
-@media (max-width: 991px) {
+/*@media (max-width: 991px) {
 
     .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5829,12 +5829,12 @@ body.gallery-lightbox-open {
     .gallery-section {
         padding: 85px 0 55px;
     }
-}
+}*/
 
 
 /* MOBILE */
 
-@media (max-width: 600px) {
+/*@media (max-width: 600px) {
 
     .gallery-grid {
         grid-template-columns: 1fr;
@@ -5861,10 +5861,10 @@ body.gallery-lightbox-open {
     .gallery-card-content {
         padding: 16px;
     }
-}
+}*/
 /* DISPLAY FULL DECORATIVE PANELS */
 
-.gallery-card[data-category="Декоративни пана"]
+/*.gallery-card[data-category="Декоративни пана"]
 .gallery-image-button img {
     object-fit: contain;
     padding: 12px;
@@ -5873,11 +5873,11 @@ body.gallery-lightbox-open {
 .gallery-card[data-category="Декоративни пана"]
 .gallery-image-button {
     background: #171717;
-}
+}*/
 
 /* SOLID HEADER ON GALLERY PAGE */
 
-body:has(.gallery-section) .sticky-header {
+/*body:has(.gallery-section) .sticky-header {
     background: #080808;
     z-index: 1030;
     border-bottom: 1px solid #252525;
@@ -5885,13 +5885,13 @@ body:has(.gallery-section) .sticky-header {
 
 body:has(.gallery-section) .main-navbar {
     background: #080808;
-}
+}*/
 
 /* ==========================================
    KOLEV METAL - CONTACT PAGE
    ========================================== */
 
-.contact-section {
+/*.contact-section {
     min-height: 65vh;
     padding: 95px 0 75px;
     background: #080808;
@@ -5899,12 +5899,12 @@ body:has(.gallery-section) .main-navbar {
 
     .contact-section > .container {
         max-width: 1320px;
-    }
+    }*/
 
 
 /* CONTACT HEADING */
 
-.contact-heading {
+/*.contact-heading {
     max-width: 750px;
     margin: 0 auto 40px;
     text-align: center;
@@ -5937,12 +5937,12 @@ body:has(.gallery-section) .main-navbar {
     color: #999;
     font-size: .9rem;
     line-height: 1.7;
-}
+}*/
 
 
 /* CONTACT LAYOUT */
 
-.contact-layout {
+/*.contact-layout {
     display: grid;
     grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
     gap: 25px;
@@ -5977,12 +5977,12 @@ body:has(.gallery-section) .main-navbar {
     height: 2px;
     margin: 18px 0 25px;
     background: #ff6a00;
-}
+}*/
 
 
 /* COMPANY INFORMATION */
 
-.contact-info-item {
+/*.contact-info-item {
     display: flex;
     align-items: center;
     gap: 18px;
@@ -6055,12 +6055,12 @@ body:has(.gallery-section) .main-navbar {
     .contact-map-link:hover {
         background: #ff6a00;
         color: #fff;
-    }
+    }*/
 
 
 /* CONTACT FORM */
 
-.contact-form {
+/*.contact-form {
     display: grid;
     gap: 20px;
 }
@@ -6116,12 +6116,12 @@ body:has(.gallery-section) .main-navbar {
         .contact-form-group textarea:focus {
             border-color: #ff6a00;
             box-shadow: 0 0 0 2px rgba(255, 106, 0, .07);
-        }
+        }*/
 
 
 /* VALIDATION */
 
-.contact-validation {
+/*.contact-validation {
     color: #ff7777;
     font-size: .75rem;
     line-height: 1.5;
@@ -6139,12 +6139,12 @@ body:has(.gallery-section) .main-navbar {
 .contact-validation-summary {
     color: #ff7777;
     font-size: .8rem;
-}
+}*/
 
 
 /* PRIVACY NOTE */
 
-.contact-privacy-note {
+/*.contact-privacy-note {
     margin: 0;
     color: #888;
     font-size: .75rem;
@@ -6158,12 +6158,12 @@ body:has(.gallery-section) .main-navbar {
 
         .contact-privacy-note a:hover {
             text-decoration: underline;
-        }
+        }*/
 
 
 /* SUBMIT BUTTON */
 
-.contact-submit-button {
+/*.contact-submit-button {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -6187,12 +6187,12 @@ body:has(.gallery-section) .main-navbar {
 
     .contact-submit-button span {
         font-size: 1.2rem;
-    }
+    }*/
 
 
 /* SUCCESS MESSAGE */
 
-.contact-success {
+/*.contact-success {
     display: flex;
     align-items: center;
     gap: 18px;
@@ -6225,12 +6225,12 @@ body:has(.gallery-section) .main-navbar {
     color: #aaa;
     font-size: .85rem;
     line-height: 1.6;
-}
+}*/
 
 
 /* SOLID NAVIGATION */
 
-body:has(.contact-section) .sticky-header {
+/*body:has(.contact-section) .sticky-header {
     background: #080808;
     z-index: 1030;
     border-bottom: 1px solid #252525;
@@ -6238,12 +6238,12 @@ body:has(.contact-section) .sticky-header {
 
 body:has(.contact-section) .main-navbar {
     background: #080808;
-}
+}*/
 
 
 /* RESPONSIVE */
 
-@media (max-width: 991px) {
+/*@media (max-width: 991px) {
 
     .contact-layout {
         grid-template-columns: 1fr;
@@ -6287,12 +6287,12 @@ body:has(.contact-section) .main-navbar {
     .contact-success {
         padding: 15px;
     }
-}
+}*/
 /* ==========================================
    KOLEV METAL - INQUIRIES
    ========================================== */
 
-.inquiry-section {
+/*.inquiry-section {
     min-height: 65vh;
     padding: 95px 0 75px;
     background: #080808;
@@ -6300,12 +6300,12 @@ body:has(.contact-section) .main-navbar {
 
     .inquiry-section > .container {
         max-width: 1250px;
-    }
+    }*/
 
 
 /* HEADING */
 
-.inquiry-heading {
+/*.inquiry-heading {
     text-align: center;
     margin: 0 auto 35px;
 }
@@ -6326,12 +6326,12 @@ body:has(.contact-section) .main-navbar {
         color: #999;
         font-size: .9rem;
         line-height: 1.7;
-    }
+    }*/
 
 
 /* FORM LAYOUT */
 
-.inquiry-form {
+/*.inquiry-form {
     display: grid;
     gap: 25px;
 }
@@ -6370,12 +6370,12 @@ body:has(.contact-section) .main-navbar {
     height: 2px;
     margin: 17px 0 25px;
     background: #ff6a00;
-}
+}*/
 
 
 /* FORM FIELDS */
 
-.inquiry-field {
+/*.inquiry-field {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -6447,12 +6447,12 @@ body:has(.contact-section) .main-navbar {
     .inquiry-validation-summary.validation-summary-valid,
     .inquiry-field .field-validation-valid {
         display: none;
-    }
+    }*/
 
 
 /* FILE UPLOAD */
 
-.inquiry-upload-area {
+/*.inquiry-upload-area {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -6569,12 +6569,12 @@ body:has(.contact-section) .main-navbar {
 
 .inquiry-download-row {
     margin-bottom: 10px;
-}
+}*/
 
 
 /* BUTTONS */
 
-.inquiry-submit-area {
+/*.inquiry-submit-area {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -6629,12 +6629,12 @@ body:has(.contact-section) .main-navbar {
     .inquiry-outline-button:hover {
         background: #ff6a00;
         color: #fff;
-    }
+    }*/
 
 
 /* SUCCESS AND EMPTY STATES */
 
-.inquiry-success,
+/*.inquiry-success,
 .inquiry-empty {
     max-width: 760px;
     margin: 0 auto;
@@ -6707,12 +6707,12 @@ body:has(.contact-section) .main-navbar {
     justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
-}
+}*/
 
 
 /* INQUIRY HISTORY */
 
-.inquiry-list {
+/*.inquiry-list {
     display: grid;
     gap: 20px;
 }
@@ -6778,12 +6778,12 @@ body:has(.contact-section) .main-navbar {
     .inquiry-list-footer > span {
         color: #999;
         font-size: .8rem;
-    }
+    }*/
 
 
 /* STATUSES */
 
-.inquiry-status {
+/*.inquiry-status {
     padding: 10px 14px;
     border: 1px solid currentColor;
     font-size: .75rem;
@@ -6808,12 +6808,12 @@ body:has(.contact-section) .main-navbar {
     .inquiry-status.status-closed {
         color: #999;
         background: rgba(150, 150, 150, .06);
-    }
+    }*/
 
 
 /* DETAILS */
 
-.inquiry-details-grid {
+/*.inquiry-details-grid {
     margin: 25px 0;
 }
 
@@ -6856,12 +6856,12 @@ body:has(.contact-section) .main-navbar {
 
 .inquiry-back {
     margin-top: 25px;
-}
+}*/
 
 
 /* SOLID HEADER */
 
-body:has(.inquiry-section) .sticky-header {
+/*body:has(.inquiry-section) .sticky-header {
     background: #080808;
     z-index: 1030;
     border-bottom: 1px solid #292929;
@@ -6869,12 +6869,12 @@ body:has(.inquiry-section) .sticky-header {
 
 body:has(.inquiry-section) .main-navbar {
     background: #080808;
-}
+}*/
 
 
 /* RESPONSIVE */
 
-@media (max-width: 991px) {
+/*@media (max-width: 991px) {
 
     .inquiry-grid {
         grid-template-columns: 1fr;
@@ -6918,10 +6918,10 @@ body:has(.inquiry-section) .main-navbar {
     .inquiry-upload-area {
         padding: 25px 15px;
     }
-}
+}*/
 /* INQUIRY PAGE TITLE */
 
-.inquiry-section .products-simple-heading {
+/*.inquiry-section .products-simple-heading {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -6954,11 +6954,11 @@ body:has(.inquiry-section) .main-navbar {
     .inquiry-section .products-heading-line {
         width: 20px;
     }
-}
+}*/
 
 /* ADMIN ACCOUNT LINK */
 
-.km-account-menu .km-admin-link {
+/*.km-account-menu .km-admin-link {
     color: #ff6a00;
     font-weight: 600;
 }
@@ -6966,11 +6966,11 @@ body:has(.inquiry-section) .main-navbar {
     .km-account-menu .km-admin-link:hover {
         background: rgba(255, 106, 0, .08);
         color: #ff6a00;
-    }
+    }*/
 
 /* ACCESS DENIED PAGE */
 
-.km-access-denied {
+/*.km-access-denied {
     min-height: 65vh;
     display: flex;
     align-items: center;
@@ -7022,23 +7022,23 @@ body:has(.inquiry-section) .main-navbar {
     font-size: .95rem;
     line-height: 1.8;
     margin-bottom: 30px;
-}
+}*/
 
 /* ==================================================
    KOLEV METAL - PRODUCT IMAGE GALLERY
    ================================================== */
 
-.km-product-gallery {
+/*.km-product-gallery {
     position: relative;
     overflow: hidden;
     background: #101010;
     touch-action: pan-y;
-}
+}*/
 
 
     /* PRODUCT SLIDES */
 
-    .km-product-gallery .km-product-slide {
+    /*.km-product-gallery .km-product-slide {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -7056,29 +7056,29 @@ body:has(.inquiry-section) .main-navbar {
             opacity: 1;
             visibility: visible;
             pointer-events: auto;
-        }
+        }*/
 
 
 /* REMOVE EXCESSIVE IMAGE ZOOM */
 
-.product-card:hover
+/*.product-card:hover
 .km-product-gallery .km-product-slide {
     transform: none;
-}
+}*/
 
 
 /* IMAGE OVERLAY */
 
-.km-product-gallery .product-image-overlay {
+/*.km-product-gallery .product-image-overlay {
     pointer-events: none;
     z-index: 1;
     background: linear-gradient( 0deg, rgba(0, 0, 0, .55), transparent 35% );
-}
+}*/
 
 
 /* GALLERY ARROWS */
 
-.km-gallery-arrow {
+/*.km-gallery-arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -7107,12 +7107,12 @@ body:has(.inquiry-section) .main-navbar {
 .km-gallery-arrow:hover {
     background: #ff6a00;
     border-color: #ff6a00;
-}
+}*/
 
 
 /* IMAGE COUNTER */
 
-.km-gallery-counter {
+/*.km-gallery-counter {
     position: absolute;
     top: 15px;
     left: 15px;
@@ -7123,12 +7123,12 @@ body:has(.inquiry-section) .main-navbar {
     border: 1px solid rgba(255, 255, 255, .15);
     font-size: 12px;
     letter-spacing: 1px;
-}
+}*/
 
 
 /* EXPAND BUTTON */
 
-.km-gallery-expand {
+/*.km-gallery-expand {
     position: absolute;
     top: 15px;
     right: 15px;
@@ -7149,12 +7149,12 @@ body:has(.inquiry-section) .main-navbar {
     .km-gallery-expand:hover {
         background: #ff6a00;
         border-color: #ff6a00;
-    }
+    }*/
 
 
 /* NAVIGATION DOTS */
 
-.km-gallery-dots {
+/*.km-gallery-dots {
     position: absolute;
     bottom: 12px;
     left: 50%;
@@ -7200,23 +7200,23 @@ body:has(.inquiry-section) .main-navbar {
 
     .km-gallery-dot:hover::after {
         background: #ff6a00;
-    }
+    }*/
 
 
 /* KEYBOARD FOCUS */
 
-.km-product-gallery button:focus-visible,
+/*.km-product-gallery button:focus-visible,
 .km-product-lightbox button:focus-visible {
     outline: 2px solid #ff6a00;
     outline-offset: 3px;
-}
+}*/
 
 
 /* ==================================================
    FULLSCREEN PRODUCT LIGHTBOX
    ================================================== */
 
-.km-product-lightbox {
+/*.km-product-lightbox {
     position: fixed;
     inset: 0;
     z-index: 99999;
@@ -7242,12 +7242,12 @@ body:has(.inquiry-section) .main-navbar {
     object-fit: contain;
     border: 1px solid #292929;
     user-select: none;
-}
+}*/
 
 
 /* CLOSE BUTTON */
 
-.km-lightbox-close {
+/*.km-lightbox-close {
     position: absolute;
     top: 25px;
     right: 30px;
@@ -7262,12 +7262,12 @@ body:has(.inquiry-section) .main-navbar {
     font-size: 34px;
     cursor: pointer;
     transition: .25s ease;
-}
+}*/
 
 
 /* FULLSCREEN ARROWS */
 
-.km-lightbox-prev,
+/*.km-lightbox-prev,
 .km-lightbox-next {
     position: absolute;
     top: 50%;
@@ -7298,12 +7298,12 @@ body:has(.inquiry-section) .main-navbar {
     .km-lightbox-close:hover {
         background: #ff6a00;
         border-color: #ff6a00;
-    }
+    }*/
 
 
 /* FULLSCREEN COUNTER */
 
-.km-lightbox-counter {
+/*.km-lightbox-counter {
     position: absolute;
     bottom: 25px;
     left: 50%;
@@ -7314,12 +7314,12 @@ body:has(.inquiry-section) .main-navbar {
     color: #fff;
     font-size: 14px;
     letter-spacing: 2px;
-}
+}*/
 
 
 /* MOBILE */
 
-@media (max-width: 600px) {
+/*@media (max-width: 600px) {
 
     .km-gallery-arrow {
         width: 36px;
@@ -7363,11 +7363,11 @@ body:has(.inquiry-section) .main-navbar {
         top: 12px;
         right: 12px;
     }
-}
+}*/
 
 /* CART PAGE HEADING */
 
-.cart-section .products-simple-heading h1 {
+/*.cart-section .products-simple-heading h1 {
     font-size: clamp(2.2rem, 5vw, 4.5rem);
     line-height: 1.1;
 }
@@ -7389,13 +7389,13 @@ body:has(.inquiry-section) .main-navbar {
     .cart-section .products-simple-heading {
         gap: 12px;
     }
-}
+}*/
 
 /* =========================================
    PRIVACY POLICY
    ========================================= */
 
-.km-privacy-section {
+/*.km-privacy-section {
     background: #080808;
     padding: 120px 0 100px;
     color: #fff;
@@ -7520,11 +7520,11 @@ body:has(.inquiry-section) .main-navbar {
 
         .km-footer-legal a:hover {
             color: #ff6a00;
-        }
+        }*/
 
 /* PRODUCTS PAGE HEADING */
 
-.products-section .products-simple-heading h1 {
+/*.products-section .products-simple-heading h1 {
     font-size: clamp(2.2rem, 5vw, 4.5rem);
     line-height: 1.1;
 }
@@ -7546,13 +7546,13 @@ body:has(.inquiry-section) .main-navbar {
     .products-section .products-simple-heading {
         gap: 12px;
     }
-}
+}*/
 
 /* =========================================
    CUSTOMER REVIEWS
 ========================================= */
 
-.km-reviews-section {
+/*.km-reviews-section {
     background: #080808;
     color: #fff;
     padding: 90px 0;
@@ -7815,12 +7815,12 @@ body:has(.inquiry-section) .main-navbar {
         .km-reviews-heading > span {
             width: 30px;
         }
-}
+}*/
 
 
 /* Password recovery */
 
-.km-password-section {
+/*.km-password-section {
     min-height: 75vh;
     display: flex;
     align-items: center;
@@ -7921,4 +7921,269 @@ body:has(.inquiry-section) .main-navbar {
     .km-password-card {
         padding: 28px 20px;
     }
+}*/
+
+
+/* Public layout. Existing page styles remain in site.css during migration. */
+.km-public {
+    --public-accent: #b94b00;
+    --public-ink: #242424;
+    --public-border: #dedede;
+    --public-muted: #595959;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
+
+.km-public-main {
+    flex: 1;
+}
+
+.km-public-header, .km-public-footer {
+    background: #fff;
+    color: var(--public-ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+}
+
+.km-public-header {
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    border-bottom: 1px solid var(--public-border);
+}
+
+    .km-public-header .navbar {
+        padding: 14px 0;
+        min-height: 72px;
+    }
+
+.km-public-container {
+    max-width: 1540px;
+    padding-inline: 24px;
+}
+
+.km-public-brand {
+    color: var(--public-ink);
+    font-size: 1.4rem;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+    letter-spacing: -.5px;
+}
+
+    .km-public-brand span {
+        color: var(--public-accent);
+    }
+
+    .km-public-brand:hover {
+        color: var(--public-ink);
+    }
+
+.km-public-header .nav-link {
+    color: var(--public-ink);
+    font-size: .9rem;
+    font-weight: 500;
+    padding: 10px 8px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+    .km-public-header .nav-link:hover, .km-public-header .nav-link.active {
+        color: var(--public-accent);
+    }
+
+    .km-public-header .nav-link.active {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+    }
+
+.km-public-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.km-public-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--public-accent);
+    color: white;
+    border: 1px solid var(--public-accent);
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: .9rem;
+    text-decoration: none;
+}
+
+    .km-public-primary:hover {
+        background: #963d00;
+        color: white;
+    }
+
+.km-public-cart, .km-public-profile {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--public-ink);
+    background: transparent;
+    border: 0;
+    padding: 8px 0;
+    text-decoration: none;
+    font-size: .9rem;
+    white-space: nowrap;
+}
+
+    .km-public-cart i, .km-public-profile i {
+        font-size: 1.25rem;
+    }
+
+    .km-public-cart:hover, .km-public-profile:hover {
+        color: var(--public-accent);
+    }
+
+.km-public-count {
+    background: var(--public-accent);
+    color: white;
+    border-radius: 12px;
+    padding: 1px 6px;
+    font-size: .75rem;
+}
+
+.km-public-account {
+    margin: 0;
+}
+
+    .km-public-account .dropdown-menu {
+        min-width: 220px;
+        max-width: min(320px, 85vw);
+        border: 1px solid var(--public-border);
+        background: white;
+    }
+
+    .km-public-account .dropdown-item {
+        color: var(--public-ink);
+        padding: 9px 16px;
+    }
+
+        .km-public-account .dropdown-item:hover, .km-public-account .dropdown-item:focus {
+            background: #f3f3f3;
+            color: var(--public-ink);
+        }
+
+.km-public-account-name {
+    padding: 8px 16px;
+    overflow-wrap: anywhere;
+}
+
+    .km-public-account-name small {
+        display: block;
+        color: var(--public-muted);
+    }
+
+.km-public-footer {
+    background: #f5f5f5;
+    border-top: 1px solid var(--public-border);
+    padding: 38px 0 20px;
+    font-size: .92rem;
+}
+
+    .km-public-footer h2 {
+        font-size: 1rem;
+        font-weight: 650;
+        margin-bottom: 12px;
+    }
+
+    .km-public-footer p {
+        color: var(--public-muted);
+    }
+
+    .km-public-footer a:not(.km-public-brand) {
+        display: block;
+        color: var(--public-muted);
+        text-decoration: none;
+        margin-bottom: 7px;
+    }
+
+    .km-public-footer a:hover {
+        color: var(--public-accent);
+    }
+
+.km-public-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--public-border);
+    padding-top: 18px;
+    margin-top: 25px;
+    color: var(--public-muted);
+    font-size: .85rem;
+}
+
+    .km-public-footer-bottom a {
+        margin: 0 !important;
+    }
+
+.km-public-header a:focus-visible, .km-public-header button:focus-visible, .km-public-footer a:focus-visible {
+    outline: 2px solid var(--public-accent);
+    outline-offset: 3px;
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+    .km-public-container {
+        padding-inline: 16px;
+    }
+
+    .km-public-header .nav-link {
+        padding-inline: 5px;
+        font-size: .85rem;
+    }
+
+    .km-public-actions {
+        gap: 8px;
+    }
+
+    .km-public-cart > span:not(.km-public-count) {
+        display: none;
+    }
+}
+
+@media (max-width: 1199.98px) {
+    .km-public-header .navbar-collapse {
+        padding-top: 14px;
+        max-height: 75vh;
+        overflow-y: auto;
+    }
+
+    .km-public-actions {
+        flex-wrap: wrap;
+        border-top: 1px solid var(--public-border);
+        padding: 12px 0 4px;
+    }
+
+    .km-public-account {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+        .km-public-account .dropdown-menu {
+            position: static;
+        }
+}
+
+@media (max-width: 575px) {
+    .km-public-container {
+        padding-inline: 16px;
+    }
+
+    .km-public-footer {
+        padding-top: 28px;
+    }
+}
+
+
+

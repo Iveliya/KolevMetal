@@ -1,11 +1,11 @@
-﻿@* @page
+﻿@* @* @* @page
 @model KolevMetal.Views.Home.AboutModel
 @{
 }
 
 @{
     ViewData["Title"] = "За нас";
-} *@
+} 
 
 <!-- ABOUT HERO -->
 <section class="about-hero">
@@ -336,4 +336,320 @@
 
     </div>
 
-</section>
+</section>*@
+
+
+@{
+    ViewData["Title"] = "За нас";
+}
+
+<link rel="stylesheet"
+      href="~/css/about.css"
+      asp-append-version="true" />
+
+<div class="ka-page">
+
+    <!-- Company introduction -->
+
+    <section class="ka-intro">
+
+        <div class="container">
+
+            <div class="ka-heading">
+
+                <h1>За нас</h1>
+
+                <p>
+                    Над 20 години опит в металообработката.
+                </p>
+
+            </div>
+
+            <div class="ka-story">
+
+                <div class="ka-story-text">
+
+                    <h2>Колев Метал</h2>
+
+                    <p class="ka-lead">
+                        „Колев Метал“ е фирма с над 20 години
+                        опит в областта на металообработката.
+                    </p>
+
+                    <p>
+                        Основана от <strong>Николай Колев</strong>,
+                        фирмата развива своята дейност в
+                        производството и обработката на метални
+                        изделия.
+                    </p>
+
+                    <p>
+                        Предлагаме готови метални изделия,
+                        както и изработка по индивидуални
+                        размери, чертежи и проекти.
+                    </p>
+
+                    <p>
+                        Съчетаваме натрупания през годините
+                        опит със съвременни технологии,
+                        като обръщаме внимание на качеството
+                        и изискванията на всеки клиент.
+                    </p>
+
+                    <a asp-controller="Contact"
+                       asp-action="Index"
+                       class="ka-button">
+
+                        Свържете се с нас
+
+                    </a>
+
+                </div>
+
+                <div class="ka-story-image">
+
+                    <img src="~/images/KM1.png"
+                         alt="Производствена база на Колев Метал" />
+
+                    <div class="ka-experience">
+
+                        <strong>20+</strong>
+
+                        <span>години опит</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Production and equipment -->
+
+    <section class="ka-production">
+
+        <div class="container">
+
+            <div class="ka-section-heading">
+
+                <h2>Производство и оборудване</h2>
+
+                <p>
+                    Основните направления в нашата дейност.
+                </p>
+
+            </div>
+
+            <div class="ka-production-grid">
+
+                <article class="ka-production-card">
+
+                    <img src="~/images/KM19.png"
+                         alt="Оборудване за лазерно рязане"
+                         loading="lazy" />
+
+                    <div class="ka-card-content">
+
+                        <h3>Лазерно рязане</h3>
+
+                        <p>
+                            Прецизно рязане на метални листове
+                            и изработка на детайли по чертеж.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="ka-production-card">
+
+                    <img src="~/images/KM18.png"
+                         alt="Металообработка"
+                         loading="lazy" />
+
+                    <div class="ka-card-content">
+
+                        <h3>Металообработка</h3>
+
+                        <p>
+                            Обработка и изработка на метални
+                            детайли и изделия според
+                            изискванията на клиента.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="ka-production-card">
+
+                    <img src="~/images/KM16.png"
+                         alt="Прахово боядисване"
+                         loading="lazy" />
+
+                    <div class="ka-card-content">
+
+                        <h3>Прахово боядисване</h3>
+
+                        <p>
+                            Защитно и декоративно покритие
+                            за завършен вид на металните изделия.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="ka-production-actions">
+
+                <a asp-controller="Home"
+                   asp-action="Services"
+                   class="ka-button">
+
+                    Разгледайте услугите →
+
+                </a>
+
+                <a asp-controller="Gallery"
+                   asp-action="Index"
+                   class="ka-button ka-outline">
+
+                    Нашите проекти
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Company values -->
+
+    <section class="ka-values">
+
+        <div class="container">
+
+            <div class="ka-section-heading">
+
+                <h2>Как работим</h2>
+
+            </div>
+
+            <div class="ka-values-grid">
+
+                <article class="ka-value">
+
+                    <div class="ka-value-icon">
+
+                        <i class="bi bi-rulers"></i>
+
+                    </div>
+
+                    <h3>Прецизност</h3>
+
+                    <p>
+                        Внимание към размерите, обработката
+                        и детайлите на всяко изделие.
+                    </p>
+
+                </article>
+
+
+                <article class="ka-value">
+
+                    <div class="ka-value-icon">
+
+                        <i class="bi bi-person-check"></i>
+
+                    </div>
+
+                    <h3>Индивидуален подход</h3>
+
+                    <p>
+                        Съобразяваме изработката с конкретните
+                        нужди и изисквания на клиента.
+                    </p>
+
+                </article>
+
+
+                <article class="ka-value">
+
+                    <div class="ka-value-icon">
+
+                        <i class="bi bi-shield-check"></i>
+
+                    </div>
+
+                    <h3>Качество</h3>
+
+                    <p>
+                        Отговорно отношение към всеки етап
+                        от производството до готовото изделие.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact and inquiry -->
+
+    <section class="ka-final">
+
+        <div class="container">
+
+            <div class="ka-final-inner">
+
+                <div>
+
+                    <h2>Имате проект или въпрос?</h2>
+
+                    <p>
+                        Свържете се с нас, за да обсъдим
+                        възможностите за изработка.
+                    </p>
+
+                </div>
+
+                <div class="ka-final-actions">
+
+                    <a asp-controller="Inquiry"
+                       asp-action="Create"
+                       class="ka-button">
+
+                        Изпратете запитване
+
+                    </a>
+
+                    <a asp-controller="Contact"
+                       asp-action="Index"
+                       class="ka-button ka-outline">
+
+                        Контакти
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>

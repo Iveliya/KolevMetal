@@ -1,4 +1,4 @@
-﻿@model IEnumerable<KolevMetal.ViewModels.Inquiry.InquiryListViewModel>
+﻿@* @model IEnumerable<KolevMetal.ViewModels.Inquiry.InquiryListViewModel>
 
 @{
     ViewData["Title"] = "Моите запитвания";
@@ -115,6 +115,160 @@
                                class="inquiry-outline-button">
 
                                 ВИЖ ДЕТАЙЛИ →
+
+                            </a>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</section> *@
+
+                                
+@model IEnumerable<KolevMetal.ViewModels.Inquiry.InquiryListViewModel>
+
+@{
+    ViewData["Title"] = "Моите запитвания";
+
+    var inquiries = Model.ToList();
+}
+
+<link rel="stylesheet"
+      href="~/css/inquiry-history.css"
+      asp-append-version="true" />
+
+<section class="kih-page">
+
+    <div class="container">
+
+        <div class="kih-heading">
+
+            <div>
+                <h1>Моите запитвания</h1>
+
+                <p>
+                    Проследявайте изпратените от Вас
+                    индивидуални запитвания.
+                </p>
+            </div>
+
+            <a asp-controller="Inquiry"
+               asp-action="Create"
+               class="kih-button">
+
+                <i class="bi bi-plus-lg"></i>
+                Ново запитване
+
+            </a>
+
+        </div>
+
+        @if (!inquiries.Any())
+        {
+            <div class="kih-empty">
+
+                <div class="kih-empty-icon">
+                    <i class="bi bi-file-earmark-text"></i>
+                </div>
+
+                <h2>Все още нямате запитвания</h2>
+
+                <p>
+                    Тук ще откриете информация за Вашите
+                    индивидуални проекти.
+                </p>
+
+                <a asp-controller="Inquiry"
+                   asp-action="Create"
+                   class="kih-button">
+
+                    Изпратете запитване
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="kih-count">
+                Брой запитвания: @inquiries.Count
+            </div>
+
+            <div class="kih-list">
+
+                @foreach (var inquiry in inquiries)
+                {
+                    <article class="kih-card">
+
+                        <div class="kih-card-header">
+
+                            <div>
+
+                                <span class="kih-label">
+                                    Номер на запитването
+                                </span>
+
+                                <strong class="kih-number">
+                                    @inquiry.InquiryNumber
+                                </strong>
+
+                                <span class="kih-date">
+
+                                    <i class="bi bi-calendar3"></i>
+
+                                    @inquiry.CreatedOn.ToString("dd.MM.yyyy") г.
+
+                                </span>
+
+                            </div>
+
+                            <span class="kih-status inquiry-status @inquiry.StatusClass">
+
+                                @inquiry.StatusName
+
+                            </span>
+
+                        </div>
+
+                        <div class="kih-card-body">
+
+                            <h2>@inquiry.Subject</h2>
+
+                            <span class="kih-service">
+
+                                <i class="bi bi-tools"></i>
+
+                                @inquiry.ServiceName
+
+                            </span>
+
+                        </div>
+
+                        <div class="kih-card-footer">
+
+                            <span class="kih-files-count">
+
+                                <i class="bi bi-paperclip"></i>
+
+                                Прикачени файлове:
+                                @inquiry.FilesCount
+
+                            </span>
+
+                            <a asp-controller="Inquiry"
+                               asp-action="Details"
+                               asp-route-id="@inquiry.Id"
+                               class="kih-button kih-outline">
+
+                                Вижте детайли
+                                <i class="bi bi-arrow-right"></i>
 
                             </a>
 

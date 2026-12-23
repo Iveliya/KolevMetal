@@ -1,4 +1,4 @@
-﻿@model KolevMetal.ViewModels.Order.CheckoutViewModel
+﻿@* @model KolevMetal.ViewModels.Order.CheckoutViewModel
 
 @{
     ViewData["Title"] = "Завършване на поръчката";
@@ -241,4 +241,357 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+} *@
+
+
+
+@model KolevMetal.ViewModels.Order.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Завършване на поръчката";
+}
+
+<link rel="stylesheet"
+      href="~/css/checkout.css"
+      asp-append-version="true" />
+
+<section class="ko-page">
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <div class="ko-heading">
+
+            <h1>Завършване на поръчката</h1>
+
+            <p>
+                Попълнете необходимите данни за доставка.
+            </p>
+
+            <div class="ko-steps">
+
+                <a asp-controller="Cart"
+                   asp-action="Index">
+
+                    <i class="bi bi-check-circle"></i>
+                    Количка
+
+                </a>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <span class="ko-step-active">
+                    Данни за доставка
+                </span>
+
+                <i class="bi bi-chevron-right"></i>
+
+                <span>Потвърждение</span>
+
+            </div>
+
+        </div>
+
+
+        <form asp-controller="Order"
+              asp-action="Checkout"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="ko-validation-summary">
+            </div>
+
+            <div class="ko-layout">
+
+                <!-- Customer information -->
+
+                <div class="ko-panel">
+
+                    <h2>
+                        <i class="bi bi-truck"></i>
+                        Данни за доставка
+                    </h2>
+
+                    <div class="ko-fields">
+
+                        <div class="ko-field ko-full-width">
+
+                            <label asp-for="CustomerName">
+                                Име и фамилия
+                            </label>
+
+                            <input asp-for="CustomerName"
+                                   placeholder="Име и фамилия"
+                                   autocomplete="name" />
+
+                            <span asp-validation-for="CustomerName"
+                                  class="ko-error"></span>
+
+                        </div>
+
+
+                        <div class="ko-field">
+
+                            <label asp-for="Email">
+                                Имейл
+                            </label>
+
+                            <input asp-for="Email"
+                                   type="email"
+                                   placeholder="example@email.com"
+                                   autocomplete="email" />
+
+                            <span asp-validation-for="Email"
+                                  class="ko-error"></span>
+
+                        </div>
+
+
+                        <div class="ko-field">
+
+                            <label asp-for="Phone">
+                                Телефон
+                            </label>
+
+                            <input asp-for="Phone"
+                                   type="tel"
+                                   placeholder="+359..."
+                                   autocomplete="tel" />
+
+                            <span asp-validation-for="Phone"
+                                  class="ko-error"></span>
+
+                        </div>
+
+
+                        <div class="ko-field ko-full-width">
+
+                            <label asp-for="DeliveryAddress">
+                                Адрес за доставка
+                            </label>
+
+                            <textarea asp-for="DeliveryAddress"
+                                      rows="3"
+                                      placeholder="Населено място, улица, номер..."
+                                      autocomplete="street-address"></textarea>
+
+                            <span asp-validation-for="DeliveryAddress"
+                                  class="ko-error"></span>
+
+                        </div>
+
+
+                        <div class="ko-field ko-full-width">
+
+                            <label asp-for="Notes">
+
+                                Допълнителна бележка
+
+                                <small>(по желание)</small>
+
+                            </label>
+
+                            <textarea asp-for="Notes"
+                                      rows="4"
+                                      placeholder="Допълнителна информация за поръчката..."></textarea>
+
+                            <span asp-validation-for="Notes"
+                                  class="ko-error"></span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="ko-customer-note">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        <p>
+                            Ще използваме посочените данни,
+                            за да се свържем с Вас и да уточним
+                            доставката на поръчката.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Order summary -->
+
+                <aside class="ko-panel ko-summary">
+
+                    <h2>
+                        <i class="bi bi-bag-check"></i>
+                        Вашата поръчка
+                    </h2>
+
+
+                    <!-- Products -->
+
+                    <div class="ko-items">
+
+                        @foreach (var item in Model.Cart.Items)
+                        {
+                            <article class="ko-item">
+
+                                <div class="ko-item-image">
+
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <img src="@Url.Content(item.ImageUrl)"
+                                             alt="@item.Name" />
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-image"></i>
+                                    }
+
+                                </div>
+
+                                <div class="ko-item-info">
+
+                                    <h3>@item.Name</h3>
+
+                                    <span>
+
+                                        @item.Quantity бр. ×
+                                        @item.Price.ToString("F2") €
+
+                                    </span>
+
+                                </div>
+
+                                <strong class="ko-item-price">
+
+                                    @item.TotalPrice.ToString("F2") €
+
+                                </strong>
+
+                            </article>
+                        }
+
+                    </div>
+
+
+                    <!-- Payment method -->
+
+                    <div class="ko-payment">
+
+                        <h3>Начин на плащане</h3>
+
+                        <div class="ko-payment-option">
+
+                            <i class="bi bi-cash-stack"></i>
+
+                            <div>
+
+                                <strong>Наложен платеж</strong>
+
+                                <p>Плащане при получаване.</p>
+
+                            </div>
+
+                            <i class="bi bi-check-circle-fill
+                            ko-payment-check"></i>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Order totals -->
+
+                    <div class="ko-summary-row">
+
+                        <span>Брой изделия</span>
+
+                        <strong>
+                            @Model.Cart.TotalQuantity
+                        </strong>
+
+                    </div>
+
+                    <div class="ko-summary-row">
+
+                        <span>Доставка</span>
+
+                        <strong>По уточнение</strong>
+
+                    </div>
+
+                    <div class="ko-total">
+
+                        <span>Общо за продуктите</span>
+
+                        <strong>
+
+                            @Model.Cart.TotalPrice.ToString("F2") €
+
+                        </strong>
+
+                    </div>
+
+                    <div class="ko-delivery-note">
+
+                        <i class="bi bi-info-circle"></i>
+
+                        <p>
+                            Цената на доставката ще бъде
+                            уточнена допълнително.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Submit order -->
+
+                    <button type="submit"
+                            class="ko-button ko-submit">
+
+                        Потвърдете поръчката
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                    <p class="ko-privacy-note">
+
+                        Информация за обработката на личните
+                        Ви данни можете да намерите в нашата
+
+                        <a asp-controller="Home"
+                           asp-action="Privacy">
+
+                            политика за поверителност.
+
+                        </a>
+
+                    </p>
+
+                    <a asp-controller="Cart"
+                       asp-action="Index"
+                       class="ko-back-link">
+
+                        <i class="bi bi-arrow-left"></i>
+
+                        Назад към количката
+
+                    </a>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
 }

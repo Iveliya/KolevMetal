@@ -1,4 +1,4 @@
-﻿@model KolevMetal.ViewModels.Order.OrderSuccessViewModel
+﻿@* @model KolevMetal.ViewModels.Order.OrderSuccessViewModel
 
 @{
     ViewData["Title"] = "Успешна поръчка";
@@ -103,6 +103,191 @@
                 Към началната страница
 
             </a>
+
+        </div>
+
+    </div>
+
+</section> *@
+
+                        
+@model KolevMetal.ViewModels.Order.OrderSuccessViewModel
+
+@{
+    ViewData["Title"] = "Успешна поръчка";
+}
+
+<link rel="stylesheet"
+      href="~/css/checkout.css"
+      asp-append-version="true" />
+
+<section class="ko-page ko-success-page">
+
+    <div class="container">
+
+        <div class="ko-success-card">
+
+            <!-- Success icon -->
+
+            <div class="ko-success-icon">
+
+                <i class="bi bi-check-lg"></i>
+
+            </div>
+
+
+            <!-- Success message -->
+
+            <h1>Благодарим за Вашата поръчка!</h1>
+
+            <p class="ko-success-description">
+
+                Вашата поръчка е приета успешно.
+                Ще се свържем с Вас за уточняване
+                на доставката.
+
+            </p>
+
+
+            <!-- Order details -->
+
+            <div class="ko-success-details">
+
+                <div class="ko-order-number">
+
+                    <span>Номер на поръчката</span>
+
+                    <strong>@Model.OrderNumber</strong>
+
+                </div>
+
+                <div class="ko-success-row">
+
+                    <span>Клиент</span>
+
+                    <strong>@Model.CustomerName</strong>
+
+                </div>
+
+                <div class="ko-success-row">
+
+                    <span>Брой изделия</span>
+
+                    <strong>@Model.TotalQuantity бр.</strong>
+
+                </div>
+
+                <div class="ko-success-row">
+
+                    <span>Начин на плащане</span>
+
+                    <strong>Наложен платеж</strong>
+
+                </div>
+
+                <div class="ko-success-row">
+
+                    <span>Статус</span>
+
+                    <span class="ko-order-status">
+
+                        <i class="bi bi-clock"></i>
+
+                        Очаква потвърждение
+
+                    </span>
+
+                </div>
+
+                <div class="ko-success-total">
+
+                    <span>Стойност на продуктите</span>
+
+                    <strong>
+
+                        @Model.TotalAmount.ToString("F2") €
+
+                    </strong>
+
+                </div>
+
+                <p class="ko-success-delivery">
+
+                    Доставката ще бъде уточнена допълнително.
+
+                </p>
+
+            </div>
+
+
+            <!-- Customer actions -->
+
+            <div class="ko-success-actions">
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Order"
+                       asp-action="MyOrders"
+                       class="ko-button">
+
+                        <i class="bi bi-bag"></i>
+
+                        Моите поръчки
+
+                    </a>
+
+                    <a asp-controller="Product"
+                       asp-action="Index"
+                       class="ko-button ko-outline">
+
+                        Продължете пазаруването
+
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Product"
+                       asp-action="Index"
+                       class="ko-button">
+
+                        Продължете пазаруването
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+                }
+
+            </div>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="ko-home-link">
+
+                Към началната страница
+
+            </a>
+
+
+            <!-- Contact information -->
+
+            <div class="ko-success-contact">
+
+                <i class="bi bi-question-circle"></i>
+
+                <span>
+
+                    Имате въпрос относно поръчката?
+
+                    <a asp-controller="Contact"
+                       asp-action="Index">
+
+                        Свържете се с нас.
+
+                    </a>
+
+                </span>
+
+            </div>
 
         </div>
 

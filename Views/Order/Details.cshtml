@@ -1,4 +1,4 @@
-﻿@model KolevMetal.ViewModels.Order.OrderDetailsViewModel
+﻿@* @model KolevMetal.ViewModels.Order.OrderDetailsViewModel
 
 @{
     ViewData["Title"] = "Детайли на поръчката";
@@ -190,6 +190,288 @@
             ← НАЗАД КЪМ МОИТЕ ПОРЪЧКИ
 
         </a>
+
+    </div>
+
+</section> *@
+
+
+
+@model KolevMetal.ViewModels.Order.OrderDetailsViewModel
+
+@{
+    ViewData["Title"] = "Детайли на поръчката";
+}
+
+<link rel="stylesheet"
+      href="~/css/orders.css"
+      asp-append-version="true" />
+
+<section class="khistory-page">
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <div class="khistory-heading">
+
+            <div>
+
+                <a asp-controller="Order"
+                   asp-action="MyOrders"
+                   class="khistory-back">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Назад към моите поръчки
+
+                </a>
+
+                <h1>Детайли на поръчката</h1>
+
+                <p>
+                    Информация за поръчаните изделия
+                    и данните за доставка.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Order number and status -->
+
+        <div class="khistory-card khistory-details-header">
+
+            <div class="khistory-card-header">
+
+                <div>
+
+                    <span class="khistory-label">
+
+                        Номер на поръчката
+
+                    </span>
+
+                    <h2>@Model.OrderNumber</h2>
+
+                    <span class="khistory-date">
+
+                        <i class="bi bi-calendar3"></i>
+
+                        @Model.CreatedOn.ToString("dd.MM.yyyy") г.
+
+                    </span>
+
+                </div>
+
+                <span class="khistory-status order-status @Model.StatusCssClass">
+
+                    @Model.StatusName
+
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="khistory-details-layout">
+
+            <!-- Delivery information -->
+
+            <div class="khistory-panel">
+
+                <h2>
+
+                    <i class="bi bi-truck"></i>
+
+                    Данни за доставка
+
+                </h2>
+
+                <div class="khistory-info-field">
+
+                    <span>Име и фамилия</span>
+
+                    <strong>@Model.CustomerName</strong>
+
+                </div>
+
+                <div class="khistory-info-field">
+
+                    <span>Имейл адрес</span>
+
+                    <strong>@Model.Email</strong>
+
+                </div>
+
+                <div class="khistory-info-field">
+
+                    <span>Телефон</span>
+
+                    <strong>@Model.Phone</strong>
+
+                </div>
+
+                <div class="khistory-info-field">
+
+                    <span>Адрес за доставка</span>
+
+                    <strong>@Model.DeliveryAddress</strong>
+
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Notes))
+                {
+                    <div class="khistory-info-field">
+
+                        <span>Допълнителна бележка</span>
+
+                        <strong>@Model.Notes</strong>
+
+                    </div>
+                }
+
+            </div>
+
+
+            <!-- Ordered products -->
+
+            <div class="khistory-panel">
+
+                <h2>
+
+                    <i class="bi bi-bag-check"></i>
+
+                    Поръчани изделия
+
+                </h2>
+
+                <div class="khistory-details-items">
+
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="khistory-item">
+
+                            <div class="khistory-item-info">
+
+                                <h3>@item.ProductName</h3>
+
+                                <span>
+
+                                    @item.Quantity бр. ×
+                                    @item.UnitPrice.ToString("F2") €
+
+                                </span>
+
+                            </div>
+
+                            <strong>
+
+                                @item.TotalPrice.ToString("F2") €
+
+                            </strong>
+
+                        </div>
+                    }
+
+                </div>
+
+
+                <!-- Payment method -->
+
+                <div class="khistory-payment">
+
+                    <h3>Начин на плащане</h3>
+
+                    <div class="khistory-payment-option">
+
+                        <i class="bi bi-cash-stack"></i>
+
+                        <div>
+
+                            <strong>Наложен платеж</strong>
+
+                            <p>Плащане при получаване.</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Order summary -->
+
+                <div class="khistory-summary-row">
+
+                    <span>Общо изделия</span>
+
+                    <strong>@Model.TotalQuantity бр.</strong>
+
+                </div>
+
+                <div class="khistory-summary-row">
+
+                    <span>Доставка</span>
+
+                    <strong>По уточнение</strong>
+
+                </div>
+
+                <div class="khistory-summary-total">
+
+                    <span>Общо за продуктите</span>
+
+                    <strong>
+
+                        @Model.TotalAmount.ToString("F2") €
+
+                    </strong>
+
+                </div>
+
+                <div class="khistory-delivery-note">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    <p>
+                        Доставката се уточнява допълнително.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Contact -->
+
+        <div class="khistory-contact">
+
+            <div>
+
+                <h2>Имате въпрос относно поръчката?</h2>
+
+                <p>
+                    При запитване посочете номера на поръчката.
+                </p>
+
+            </div>
+
+            <a asp-controller="Contact"
+               asp-action="Index"
+               class="khistory-button khistory-outline">
+
+                <i class="bi bi-envelope"></i>
+
+                Свържете се с нас
+
+            </a>
+
+        </div>
 
     </div>
 

@@ -1,4 +1,4 @@
-@page
+@* @page
 @model RegisterModel
 @{
     ViewData["Title"] = "Регистрация";
@@ -109,4 +109,236 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+} *@
+
+
+
+                    
+@page
+@model RegisterModel
+
+@{
+    ViewData["Title"] = "Регистрация";
+}
+
+<link rel="stylesheet"
+      href="~/css/account.css"
+      asp-append-version="true" />
+
+<section class="kaccount-page">
+
+    <div class="container">
+
+        <div class="kaccount-card kaccount-register">
+
+            <div class="kaccount-heading">
+
+                <div class="kaccount-icon">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+
+                <h1>Създаване на профил</h1>
+
+                <p>
+                    Регистрирайте се, за да проследявате
+                    Вашите поръчки и индивидуални запитвания.
+                </p>
+
+            </div>
+
+            <form id="registerForm"
+                  asp-route-returnUrl="@Model.ReturnUrl"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="kaccount-validation"
+                     role="alert">
+                </div>
+
+                <div class="kaccount-fields">
+
+                    <!-- First name -->
+
+                    <div class="kaccount-field">
+
+                        <label asp-for="Input.FirstName">
+                            Име
+                        </label>
+
+                        <input asp-for="Input.FirstName"
+                               autocomplete="given-name"
+                               placeholder="Име" />
+
+                        <span asp-validation-for="Input.FirstName"
+                              class="kaccount-error"></span>
+
+                    </div>
+
+
+                    <!-- Last name -->
+
+                    <div class="kaccount-field">
+
+                        <label asp-for="Input.LastName">
+                            Фамилия
+                        </label>
+
+                        <input asp-for="Input.LastName"
+                               autocomplete="family-name"
+                               placeholder="Фамилия" />
+
+                        <span asp-validation-for="Input.LastName"
+                              class="kaccount-error"></span>
+
+                    </div>
+
+
+                    <!-- Company -->
+
+                    <div class="kaccount-field kaccount-full">
+
+                        <label asp-for="Input.CompanyName">
+
+                            Фирма
+
+                            <small>(по желание)</small>
+
+                        </label>
+
+                        <input asp-for="Input.CompanyName"
+                               autocomplete="organization"
+                               placeholder="Наименование на фирмата" />
+
+                        <span asp-validation-for="Input.CompanyName"
+                              class="kaccount-error"></span>
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="kaccount-field kaccount-full">
+
+                        <label asp-for="Input.Email">
+                            Имейл адрес
+                        </label>
+
+                        <input asp-for="Input.Email"
+                               autocomplete="username"
+                               aria-required="true"
+                               placeholder="name@example.com" />
+
+                        <span asp-validation-for="Input.Email"
+                              class="kaccount-error"></span>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="kaccount-field kaccount-full">
+
+                        <label asp-for="Input.Password">
+                            Парола
+                        </label>
+
+                        <input asp-for="Input.Password"
+                               autocomplete="new-password"
+                               aria-required="true"
+                               placeholder="Въведете парола" />
+
+                        <span asp-validation-for="Input.Password"
+                              class="kaccount-error"></span>
+
+                    </div>
+
+
+                    <!-- Confirm password -->
+
+                    <div class="kaccount-field kaccount-full">
+
+                        <label asp-for="Input.ConfirmPassword">
+                            Потвърдете паролата
+                        </label>
+
+                        <input asp-for="Input.ConfirmPassword"
+                               autocomplete="new-password"
+                               aria-required="true"
+                               placeholder="Въведете паролата отново" />
+
+                        <span asp-validation-for="Input.ConfirmPassword"
+                              class="kaccount-error"></span>
+
+                    </div>
+
+                </div>
+
+                <p class="kaccount-privacy">
+
+                    Информация за обработката на личните Ви
+                    данни можете да намерите в нашата
+
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Privacy">
+
+                        политика за поверителност.
+
+                    </a>
+
+                </p>
+
+                <button id="registerSubmit"
+                        type="submit"
+                        class="kaccount-button">
+
+                    Създайте профил
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- Login -->
+
+            <div class="kaccount-bottom">
+
+                <p>Вече имате профил?</p>
+
+                <a asp-page="./Login"
+                   asp-route-returnUrl="@Model.ReturnUrl"
+                   class="kaccount-button kaccount-outline">
+
+                    Вход в профила
+
+                </a>
+
+            </div>
+
+            <div class="kaccount-home">
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Към началната страница
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
 }

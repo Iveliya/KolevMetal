@@ -1,0 +1,286 @@
+﻿
+.kl-page {
+    --kl-accent: #b94b00;
+    --kl-dark: #963d00;
+    --kl-text: #242424;
+    --kl-muted: #666;
+    --kl-border: #dedede;
+    background: #f7f7f7;
+    color: var(--kl-text);
+    padding: 40px 0 55px;
+    min-height: 65vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+    .kl-page .kl-container {
+        max-width: 1000px;
+    }
+
+    .kl-page h1,
+    .kl-page h2,
+    .kl-page h3 {
+        color: var(--kl-text);
+        text-transform: none;
+        letter-spacing: normal;
+        font-family: inherit;
+        font-weight: 650;
+    }
+
+    .kl-page .kl-heading {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+        .kl-page .kl-heading h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            margin: 0 0 10px;
+        }
+
+        .kl-page .kl-heading p {
+            color: var(--kl-muted);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+    .kl-page .kl-content {
+        background: #fff;
+        border: 1px solid var(--kl-border);
+        border-radius: 7px;
+        padding: 35px 40px;
+    }
+
+    .kl-page article {
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid #e8e8e8;
+    }
+
+        .kl-page article:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .kl-page article h2 {
+            font-size: 1.25rem;
+            margin: 0 0 16px;
+        }
+
+        .kl-page article p,
+        .kl-page article li {
+            font-size: .95rem;
+            line-height: 1.85;
+            color: #444;
+        }
+
+        .kl-page article p {
+            margin-bottom: 12px;
+        }
+
+            .kl-page article p:last-child {
+                margin-bottom: 0;
+            }
+
+        .kl-page article ul,
+        .kl-page article ol {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .kl-page article li {
+            margin-bottom: 6px;
+        }
+
+    .kl-page a {
+        color: var(--kl-dark);
+        text-decoration: underline;
+        overflow-wrap: anywhere;
+    }
+
+        .kl-page a:hover {
+            color: var(--kl-accent);
+        }
+
+    .kl-page .kl-company {
+        padding: 20px;
+        margin: 18px 0;
+        background: #f7f7f7;
+        border: 1px solid #e5e5e5;
+        border-radius: 5px;
+    }
+
+        .kl-page .kl-company p {
+            margin: 0 0 6px;
+        }
+
+            .kl-page .kl-company p:last-child {
+                margin-bottom: 0;
+            }
+
+    .kl-page .kl-notice {
+        background: #fff5eb;
+        border-left: 3px solid var(--kl-accent);
+        border-radius: 3px;
+        padding: 16px 18px;
+        margin: 18px 0;
+        font-size: .9rem;
+        line-height: 1.8;
+    }
+
+    .kl-page .kl-highlights {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .kl-page .kl-highlight {
+        background: #fff;
+        border: 1px solid var(--kl-border);
+        border-radius: 6px;
+        padding: 24px 16px;
+        text-align: center;
+    }
+
+        .kl-page .kl-highlight i {
+            display: block;
+            color: var(--kl-accent);
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+        }
+
+        .kl-page .kl-highlight h2 {
+            font-size: 1.05rem;
+            margin: 0 0 7px;
+        }
+
+        .kl-page .kl-highlight p {
+            color: var(--kl-muted);
+            font-size: .85rem;
+            margin: 0;
+        }
+
+    .kl-page .kl-contact {
+        background: #fff;
+        border: 1px solid var(--kl-border);
+        border-radius: 6px;
+        padding: 26px;
+        margin-top: 24px;
+        text-align: center;
+    }
+
+        .kl-page .kl-contact h2 {
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+        }
+
+        .kl-page .kl-contact p {
+            color: var(--kl-muted);
+            font-size: .9rem;
+            margin-bottom: 18px;
+        }
+
+    .kl-page .kl-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--kl-accent);
+        color: #fff;
+        border: 1px solid var(--kl-accent);
+        border-radius: 5px;
+        padding: 11px 20px;
+        font-size: .9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background .2s;
+    }
+
+        .kl-page .kl-button:hover {
+            background: var(--kl-dark);
+            border-color: var(--kl-dark);
+            color: #fff;
+        }
+
+    .kl-page .kl-form-example {
+        background: #fafafa;
+        border: 1px solid var(--kl-border);
+        border-radius: 5px;
+        padding: 24px;
+        overflow-wrap: anywhere;
+    }
+
+    .kl-page .kl-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        margin: 18px 0;
+    }
+
+    .kl-page .kl-table {
+        width: 100%;
+        min-width: 540px;
+        border-collapse: collapse;
+        font-size: .88rem;
+    }
+
+        .kl-page .kl-table th,
+        .kl-page .kl-table td {
+            border: 1px solid var(--kl-border);
+            padding: 12px;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.7;
+        }
+
+        .kl-page .kl-table th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+
+    .kl-page a:focus-visible {
+        outline: 2px solid var(--kl-accent);
+        outline-offset: 3px;
+    }
+
+@media (max-width: 767px) {
+
+    .kl-page {
+        padding: 28px 0 35px;
+    }
+
+        .kl-page .kl-content {
+            padding: 24px;
+        }
+
+        .kl-page .kl-highlights {
+            grid-template-columns: 1fr;
+        }
+
+        .kl-page .kl-highlight {
+            padding: 18px;
+        }
+}
+
+@media (max-width: 575px) {
+
+    .kl-page .kl-content {
+        padding: 18px;
+    }
+
+    .kl-page article h2 {
+        font-size: 1.1rem;
+    }
+
+    .kl-page article p,
+    .kl-page article li {
+        font-size: .9rem;
+    }
+
+    .kl-page .kl-company,
+    .kl-page .kl-form-example {
+        padding: 14px;
+    }
+
+    .kl-page .kl-contact {
+        padding: 20px 15px;
+    }
+}

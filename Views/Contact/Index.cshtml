@@ -1,4 +1,4 @@
-﻿@model KolevMetal.ViewModels.Contact.ContactIndexViewModel
+﻿@* @model KolevMetal.ViewModels.Contact.ContactIndexViewModel
 
 @{
     ViewData["Title"] = "Контакти";
@@ -367,4 +367,335 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+} *@
+
+
+
+@model KolevMetal.ViewModels.Contact.ContactIndexViewModel
+
+@{
+    ViewData["Title"] = "Контакти";
+}
+
+<link rel="stylesheet"
+      href="~/css/contact.css"
+      asp-append-version="true" />
+
+<section class="kc-page">
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <div class="kc-heading">
+
+            <h1>Контакти</h1>
+
+            <p>
+                Свържете се с нас за въпроси,
+                поръчки и индивидуални проекти.
+            </p>
+
+        </div>
+
+
+        <!-- Success message -->
+        @if (TempData["ContactSuccess"] != null)
+        {
+            <div class="kc-success" role="status">
+
+                <i class="bi bi-check-circle"></i>
+
+                <div>
+
+                    <strong>Благодарим Ви!</strong>
+
+                    <p>@TempData["ContactSuccess"]</p>
+
+                </div>
+
+            </div>
+        }
+
+
+        <div class="kc-layout">
+
+            <!-- Company information -->
+
+            <div class="kc-panel">
+
+                <h2>Колев Метал</h2>
+
+                <p class="kc-panel-description">
+                    Информация за контакт
+                </p>
+
+
+                <!-- Address -->
+
+                <div class="kc-info-item">
+
+                    <div class="kc-info-icon">
+
+                        <i class="bi bi-geo-alt"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Адрес</span>
+
+                        <strong>
+                            ул. „Цар Освободител“ № 27
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="kc-info-item">
+
+                    <div class="kc-info-icon">
+
+                        <i class="bi bi-telephone"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Телефон</span>
+
+                        <a href="tel:+359898681085">
+                            0898 681 085
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="kc-info-item">
+
+                    <div class="kc-info-icon">
+
+                        <i class="bi bi-envelope"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Имейл</span>
+
+                        <a href="mailto:nnn_kolev@abv.bg">
+                            nnn_kolev@abv.bg
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Working hours -->
+
+                <div class="kc-info-item">
+
+                    <div class="kc-info-icon">
+
+                        <i class="bi bi-clock"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>Работно време</span>
+
+                        <strong>
+                            Понеделник – Петък
+                        </strong>
+
+                        <p>08:00 – 20:00 ч.</p>
+
+                        <small>
+                            Събота и неделя – почивни дни
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Individual inquiries -->
+
+                <div class="kc-inquiry">
+
+                    <h3>Имате индивидуален проект?</h3>
+
+                    <p>
+                        Изпратете ни размери, чертеж
+                        или описание на необходимото изделие.
+                    </p>
+
+                    <a asp-controller="Inquiry"
+                       asp-action="Create"
+                       class="kc-button kc-outline">
+
+                        Изпратете запитване →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Contact form -->
+
+            <div class="kc-panel">
+
+                <h2>Изпратете съобщение</h2>
+
+                <p class="kc-panel-description">
+                    Попълнете формата, за да се свържете с нас.
+                </p>
+
+                <form asp-controller="Contact"
+                      asp-action="Index"
+                      method="post"
+                      class="kc-form">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="kc-validation-summary">
+                    </div>
+
+
+                    <div class="kc-form-row">
+
+                        <div class="kc-field">
+
+                            <label asp-for="Form.Name"></label>
+
+                            <input asp-for="Form.Name"
+                                   placeholder="Вашето име"
+                                   autocomplete="name"
+                                   maxlength="100" />
+
+                            <span asp-validation-for="Form.Name"
+                                  class="kc-validation">
+                            </span>
+
+                        </div>
+
+                        <div class="kc-field">
+
+                            <label asp-for="Form.Email"></label>
+
+                            <input asp-for="Form.Email"
+                                   type="email"
+                                   placeholder="example@email.com"
+                                   autocomplete="email"
+                                   maxlength="150" />
+
+                            <span asp-validation-for="Form.Email"
+                                  class="kc-validation">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="kc-form-row">
+
+                        <div class="kc-field">
+
+                            <label asp-for="Form.Phone"></label>
+
+                            <input asp-for="Form.Phone"
+                                   type="tel"
+                                   placeholder="Вашият телефон"
+                                   autocomplete="tel"
+                                   maxlength="30" />
+
+                            <span asp-validation-for="Form.Phone"
+                                  class="kc-validation">
+                            </span>
+
+                        </div>
+
+                        <div class="kc-field">
+
+                            <label asp-for="Form.Subject"></label>
+
+                            <input asp-for="Form.Subject"
+                                   placeholder="Тема на съобщението"
+                                   maxlength="200" />
+
+                            <span asp-validation-for="Form.Subject"
+                                  class="kc-validation">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="kc-field">
+
+                        <label asp-for="Form.Message"></label>
+
+                        <textarea asp-for="Form.Message"
+                                  rows="6"
+                                  maxlength="3000"
+                                  placeholder="Как можем да Ви помогнем?"></textarea>
+
+                        <span asp-validation-for="Form.Message"
+                              class="kc-validation">
+                        </span>
+
+                    </div>
+
+
+                    <p class="kc-privacy-note">
+
+                        Предоставените данни ще бъдат използвани
+                        за обработка на Вашето съобщение.
+
+                        <a asp-controller="Home"
+                           asp-action="Privacy">
+
+                            Политика за поверителност
+
+                        </a>
+
+                    </p>
+
+
+                    <button type="submit"
+                            class="kc-button kc-submit">
+
+                        <i class="bi bi-send"></i>
+
+                        Изпратете съобщение
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
 }

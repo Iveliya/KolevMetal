@@ -1,0 +1,552 @@
+﻿
+/* Gallery page */
+
+.kg-page {
+    --kg-accent: #b94b00;
+    --kg-accent-dark: #963d00;
+    --kg-text: #242424;
+    --kg-muted: #666;
+    --kg-border: #dedede;
+    background: #fff;
+    color: var(--kg-text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+    .kg-page .gallery-section {
+        background: #fff;
+        padding: 36px 0 40px;
+        min-height: 50vh;
+    }
+
+
+    /* Heading */
+
+    .kg-page .gallery-heading {
+        text-align: left;
+        margin: 0 0 26px;
+    }
+
+        .kg-page .gallery-heading h1 {
+            color: var(--kg-text);
+            font-size: clamp(2rem, 3vw, 2.6rem);
+            font-weight: 650;
+            text-transform: none;
+            letter-spacing: normal;
+            margin: 0 0 10px;
+        }
+
+        .kg-page .gallery-heading p {
+            color: var(--kg-muted);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+
+    /* Category filters */
+
+    .kg-page .gallery-filters {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+        padding: 0 0 20px;
+        margin: 0 0 24px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .kg-page .gallery-filter {
+        padding: 9px 17px;
+        background: #fff;
+        color: #444;
+        border: 1px solid #d5d5d5;
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: .9rem;
+        font-weight: 500;
+        text-transform: none;
+        letter-spacing: normal;
+        cursor: pointer;
+        transition: background .2s, color .2s, border-color .2s;
+    }
+
+        .kg-page .gallery-filter:hover {
+            color: var(--kg-accent);
+            border-color: var(--kg-accent);
+        }
+
+        .kg-page .gallery-filter.active {
+            background: var(--kg-accent);
+            color: #fff;
+            border-color: var(--kg-accent);
+        }
+
+
+    /* Gallery grid */
+
+    .kg-page .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 20px;
+    }
+
+
+    /* Gallery cards */
+
+    .kg-page .gallery-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        background: #fff;
+        border: 1px solid var(--kg-border);
+        border-radius: 7px;
+        overflow: hidden;
+        transition: border-color .2s, box-shadow .2s;
+    }
+
+        .kg-page .gallery-card:hover {
+            border-color: #bbb;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, .07);
+        }
+
+        .kg-page .gallery-card[hidden],
+        .kg-page .gallery-card.is-hidden {
+            display: none !important;
+        }
+
+
+    /* Gallery images */
+
+    .kg-page .gallery-image-button {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 210px;
+        padding: 0;
+        margin: 0;
+        background: #f4f4f4;
+        border: none;
+        border-bottom: 1px solid #eee;
+        border-radius: 0;
+        overflow: hidden;
+        cursor: zoom-in;
+    }
+
+        .kg-page .gallery-image-button img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            max-height: 210px;
+            object-fit: cover;
+            object-position: center;
+            transition: transform .25s ease;
+        }
+
+        .kg-page .gallery-image-button:hover img {
+            transform: scale(1.035);
+        }
+
+    .kg-page .gallery-image-overlay {
+        display: none;
+    }
+
+
+    /* Expand icon */
+
+    .kg-page .gallery-expand-icon {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        background: rgba(255, 255, 255, .95);
+        color: #333;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: .95rem;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: background .2s, color .2s;
+    }
+
+    .kg-page .gallery-image-button:hover
+    .gallery-expand-icon {
+        background: var(--kg-accent);
+        color: #fff;
+        border-color: var(--kg-accent);
+    }
+
+
+    /* Card information */
+
+    .kg-page .gallery-card-content {
+        flex: 1;
+        padding: 15px;
+        background: #fff;
+    }
+
+    .kg-page .gallery-category {
+        display: block;
+        color: var(--kg-accent-dark);
+        font-size: .78rem;
+        font-weight: 550;
+        text-transform: none;
+        letter-spacing: normal;
+        margin-bottom: 6px;
+    }
+
+    .kg-page .gallery-card-content h3 {
+        color: var(--kg-text);
+        font-size: 1.05rem;
+        font-weight: 650;
+        line-height: 1.4;
+        text-transform: none;
+        letter-spacing: normal;
+        overflow-wrap: anywhere;
+        margin: 0 0 7px;
+    }
+
+    .kg-page .gallery-card-content p {
+        color: var(--kg-muted);
+        font-size: .85rem;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+
+    /* Empty gallery */
+
+    .kg-page .gallery-empty {
+        padding: 45px 20px;
+        background: #f7f7f7;
+        border: 1px solid #e5e5e5;
+        border-radius: 7px;
+        text-align: center;
+    }
+
+    .kg-page .gallery-empty-icon {
+        color: #888;
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+    }
+
+    .kg-page .gallery-empty h2 {
+        color: var(--kg-text);
+        font-size: 1.4rem;
+        font-weight: 650;
+        text-transform: none;
+        letter-spacing: normal;
+        margin: 0 0 10px;
+    }
+
+    .kg-page .gallery-empty p {
+        color: var(--kg-muted);
+        font-size: .95rem;
+        margin: 0 0 20px;
+    }
+
+
+    /* Buttons */
+
+    .kg-page .kg-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 11px 18px;
+        background: var(--kg-accent);
+        color: #fff;
+        border: 1px solid var(--kg-accent);
+        border-radius: 5px;
+        font-size: .95rem;
+        font-weight: 600;
+        text-decoration: none;
+        text-transform: none;
+        letter-spacing: normal;
+        transition: background .2s;
+    }
+
+        .kg-page .kg-button:hover {
+            background: var(--kg-accent-dark);
+            border-color: var(--kg-accent-dark);
+            color: #fff;
+        }
+
+
+    /* Fullscreen lightbox */
+
+    .kg-page .gallery-lightbox:not([open]) {
+        display: none;
+    }
+
+    .kg-page .gallery-lightbox[open] {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        box-sizing: border-box;
+        padding: 50px 70px;
+        margin: 0;
+        background: #161616;
+        color: #fff;
+        border: none;
+        overflow: auto;
+    }
+
+    .kg-page .gallery-lightbox::backdrop {
+        background: rgba(0, 0, 0, .95);
+    }
+
+    .kg-page .gallery-lightbox-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 1100px;
+        max-height: 100%;
+        overflow: auto;
+    }
+
+    .kg-page #galleryLightboxImage {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 68vh;
+        object-fit: contain;
+        border-radius: 4px;
+    }
+
+
+    /* Lightbox information */
+
+    .kg-page .gallery-lightbox-info {
+        width: 100%;
+        padding: 15px 0 0;
+        background: transparent;
+        color: #fff;
+        text-align: center;
+    }
+
+    .kg-page #galleryLightboxCategory {
+        color: #efb58f;
+        font-size: .8rem;
+    }
+
+    .kg-page #galleryLightboxTitle {
+        color: #fff;
+        font-size: 1.25rem;
+        font-weight: 600;
+        text-transform: none;
+        letter-spacing: normal;
+        margin: 5px 0;
+    }
+
+    .kg-page #galleryLightboxDescription {
+        color: #ddd;
+        font-size: .9rem;
+        line-height: 1.6;
+        margin: 5px 0;
+    }
+
+    .kg-page #galleryLightboxCounter {
+        display: block;
+        color: #bbb;
+        font-size: .85rem;
+        margin-top: 10px;
+    }
+
+
+    /* Lightbox controls */
+
+    .kg-page .gallery-lightbox-close,
+    .kg-page .gallery-lightbox-arrow {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        background: rgba(255, 255, 255, .12);
+        color: #fff;
+        border: 1px solid #777;
+        border-radius: 5px;
+        font-size: 1.8rem;
+        line-height: 1;
+        cursor: pointer;
+        z-index: 5;
+    }
+
+        .kg-page .gallery-lightbox-close:hover,
+        .kg-page .gallery-lightbox-arrow:hover {
+            background: var(--kg-accent);
+            border-color: var(--kg-accent);
+        }
+
+    .kg-page .gallery-lightbox-close {
+        top: 18px;
+        right: 20px;
+    }
+
+    .kg-page .gallery-lightbox-arrow {
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .kg-page .gallery-previous {
+        left: 18px;
+    }
+
+    .kg-page .gallery-next {
+        right: 18px;
+    }
+
+    .kg-page .gallery-lightbox button[hidden] {
+        display: none !important;
+    }
+
+    .kg-page .gallery-lightbox button:disabled {
+        opacity: .3;
+        cursor: default;
+    }
+
+
+    /* Individual inquiry */
+
+    .kg-page .gallery-cta {
+        background: #f5f5f5;
+        padding: 30px 0;
+        border-top: 1px solid #e5e5e5;
+    }
+
+    .kg-page .gallery-cta-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 0;
+        background: transparent;
+        text-align: left;
+    }
+
+        .kg-page .gallery-cta-inner h2 {
+            color: var(--kg-text);
+            font-size: 1.5rem;
+            font-weight: 650;
+            text-transform: none;
+            letter-spacing: normal;
+            margin: 0 0 8px;
+        }
+
+        .kg-page .gallery-cta-inner p {
+            color: var(--kg-muted);
+            font-size: .95rem;
+            margin: 0;
+        }
+
+
+    /* Accessibility */
+
+    .kg-page button:focus-visible,
+    .kg-page a:focus-visible {
+        outline: 2px solid var(--kg-accent);
+        outline-offset: 3px;
+    }
+
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .kg-page .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .kg-page .gallery-image-button {
+        height: 230px;
+    }
+
+        .kg-page .gallery-image-button img {
+            max-height: 230px;
+        }
+}
+
+
+/* Mobile */
+
+@media (max-width: 575px) {
+
+    .kg-page .gallery-section {
+        padding: 24px 0 30px;
+    }
+
+    .kg-page .gallery-heading {
+        margin-bottom: 20px;
+    }
+
+    .kg-page .gallery-filters {
+        gap: 7px;
+        margin-bottom: 18px;
+    }
+
+    .kg-page .gallery-filter {
+        padding: 8px 12px;
+        font-size: .8rem;
+    }
+
+    .kg-page .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .kg-page .gallery-image-button {
+        height: 240px;
+    }
+
+        .kg-page .gallery-image-button img {
+            max-height: 240px;
+        }
+
+    .kg-page .gallery-lightbox[open] {
+        padding: 55px 45px 20px;
+    }
+
+    .kg-page #galleryLightboxImage {
+        max-height: 60vh;
+    }
+
+    .kg-page .gallery-lightbox-arrow {
+        width: 32px;
+        height: 38px;
+    }
+
+    .kg-page .gallery-previous {
+        left: 5px;
+    }
+
+    .kg-page .gallery-next {
+        right: 5px;
+    }
+
+    .kg-page .gallery-cta {
+        padding: 24px 0;
+    }
+
+    .kg-page .gallery-cta-inner .kg-button {
+        width: 100%;
+    }
+}

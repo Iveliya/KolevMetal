@@ -1,4 +1,4 @@
-﻿@model KolevMetal.ViewModels.Gallery.GalleryIndexViewModel
+﻿@* @model KolevMetal.ViewModels.Gallery.GalleryIndexViewModel
 
 @{
     ViewData["Title"] = "Галерия";
@@ -264,4 +264,250 @@
 @section Scripts {
     <script src="~/js/gallery.js"
             asp-append-version="true"></script>
+} *@
+
+
+
+@model KolevMetal.ViewModels.Gallery.GalleryIndexViewModel
+
+@{
+    ViewData["Title"] = "Галерия";
+}
+
+<link rel="stylesheet"
+      href="~/css/gallery.css"
+      asp-append-version="true" />
+
+<div class="kg-page">
+
+    <section class="gallery-section">
+
+        <div class="container">
+
+            <!-- Heading -->
+
+            <div class="gallery-heading">
+
+                <h1>Галерия</h1>
+
+                <p>
+                    Разгледайте част от нашите реализирани
+                    проекти и метални изделия.
+                </p>
+
+            </div>
+
+
+            @if (!Model.Images.Any())
+            {
+                <div class="gallery-empty">
+
+                    <div class="gallery-empty-icon">
+
+                        <i class="bi bi-images"></i>
+
+                    </div>
+
+                    <h2>Галерията се подготвя</h2>
+
+                    <p>
+                        Скоро тук ще можете да разгледате
+                        нашите реализирани проекти.
+                    </p>
+
+                    <a asp-controller="Home"
+                       asp-action="Services"
+                       class="kg-button">
+
+                        Разгледайте услугите →
+
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <!-- Filters -->
+
+                <div class="gallery-filters">
+
+                    <button type="button"
+                            class="gallery-filter active"
+                            data-filter="all"
+                            aria-pressed="true">
+
+                        Всички
+
+                    </button>
+
+                    @foreach (var category in Model.Categories)
+                    {
+                        <button type="button"
+                                class="gallery-filter"
+                                data-filter="@category"
+                                aria-pressed="false">
+
+                            @category
+
+                        </button>
+                    }
+
+                </div>
+
+
+                <!-- Gallery grid -->
+
+                <div class="gallery-grid">
+
+                    @foreach (var image in Model.Images)
+                    {
+                        <article class="gallery-card"
+                                 data-category="@image.Category">
+
+                            <button type="button"
+                                    class="gallery-image-button"
+                                    data-image="@Url.Content(image.ImageUrl)"
+                                    data-title="@image.Title"
+                                    data-description="@image.Description"
+                                    data-category="@image.Category"
+                                    aria-label="Разгледай @image.Title">
+
+                                <img src="@Url.Content(image.ImageUrl)"
+                                     alt="@image.Title"
+                                     loading="lazy" />
+
+                                <span class="gallery-image-overlay"></span>
+
+                                <span class="gallery-expand-icon">
+
+                                    <i class="bi bi-arrows-fullscreen"></i>
+
+                                </span>
+
+                            </button>
+
+                            <div class="gallery-card-content">
+
+                                <span class="gallery-category">
+
+                                    @image.Category
+
+                                </span>
+
+                                <h3>@image.Title</h3>
+
+                                @if (!string.IsNullOrWhiteSpace(image.Description))
+                                {
+                                    <p>@image.Description</p>
+                                }
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+            }
+
+        </div>
+
+    </section>
+
+
+    <!-- Image lightbox -->
+
+    <dialog id="galleryLightbox"
+            class="gallery-lightbox"
+            aria-labelledby="galleryLightboxTitle">
+
+        <button type="button"
+                id="galleryClose"
+                class="gallery-lightbox-close"
+                aria-label="Затвори">
+
+            ×
+
+        </button>
+
+        <button type="button"
+                id="galleryPrevious"
+                class="gallery-lightbox-arrow gallery-previous"
+                aria-label="Предишна снимка">
+
+            ‹
+
+        </button>
+
+        <div class="gallery-lightbox-content">
+
+            <img id="galleryLightboxImage"
+                 alt="" />
+
+            <div class="gallery-lightbox-info">
+
+                <span id="galleryLightboxCategory"></span>
+
+                <h2 id="galleryLightboxTitle"></h2>
+
+                <p id="galleryLightboxDescription"></p>
+
+                <span id="galleryLightboxCounter"></span>
+
+            </div>
+
+        </div>
+
+        <button type="button"
+                id="galleryNext"
+                class="gallery-lightbox-arrow gallery-next"
+                aria-label="Следваща снимка">
+
+            ›
+
+        </button>
+
+    </dialog>
+
+
+    <!-- Individual inquiry -->
+
+    <section class="gallery-cta">
+
+        <div class="container">
+
+            <div class="gallery-cta-inner">
+
+                <div>
+
+                    <h2>Имате собствена идея?</h2>
+
+                    <p>
+                        Изпратете ни чертеж, размери
+                        или описание на желаното изделие.
+                    </p>
+
+                </div>
+
+                <a asp-area=""
+                   asp-controller="Inquiry"
+                   asp-action="Create"
+                   class="kg-button">
+
+                    Изпратете запитване →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/gallery.js"
+            asp-append-version="true"></script>
+
 }

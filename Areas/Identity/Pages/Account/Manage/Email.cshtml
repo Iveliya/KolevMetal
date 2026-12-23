@@ -1,4 +1,4 @@
-@page
+@* @page
 @model EmailModel
 @{
     ViewData["Title"] = "Manage Email";
@@ -41,4 +41,130 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+}
+ *@
+
+                
+@page
+@model EmailModel
+
+@{
+    ViewData["Title"] = "Имейл адрес";
+    ViewData["ActivePage"] = ManageNavPages.Email;
+}
+
+<div class="kprofile-content-heading">
+
+    <h2>Имейл адрес</h2>
+
+    <p>
+        Управлявайте имейл адреса, свързан с Вашия профил.
+    </p>
+
+</div>
+
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<form id="email-form"
+      method="post"
+      class="kprofile-form">
+
+    <div asp-validation-summary="All"
+         class="kprofile-validation"
+         role="alert">
+    </div>
+
+    <div class="kprofile-field">
+
+        <label asp-for="Email">
+            Текущ имейл адрес
+        </label>
+
+        <input asp-for="Email"
+               class="form-control"
+               disabled />
+
+        @if (Model.IsEmailConfirmed)
+        {
+            <div class="kprofile-email-status kprofile-verified">
+
+                <i class="bi bi-check-circle"></i>
+
+                Имейл адресът е потвърден.
+
+            </div>
+        }
+        else
+        {
+            <div class="kprofile-email-status kprofile-unverified">
+
+                <i class="bi bi-info-circle"></i>
+
+                Имейл адресът все още не е потвърден.
+
+            </div>
+
+            <button id="email-verification"
+                    type="submit"
+                    asp-page-handler="SendVerificationEmail"
+                    formnovalidate
+                    class="kprofile-text-button">
+
+                Изпратете имейл за потвърждение
+
+            </button>
+        }
+
+    </div>
+
+    <div class="kprofile-field">
+
+        <label asp-for="Input.NewEmail">
+            Нов имейл адрес
+        </label>
+
+        <input asp-for="Input.NewEmail"
+               class="form-control"
+               autocomplete="email"
+               aria-required="true"
+               placeholder="Въведете нов имейл адрес" />
+
+        <span asp-validation-for="Input.NewEmail"
+              class="kprofile-error"></span>
+
+    </div>
+
+    <div class="kprofile-info-box">
+
+        <i class="bi bi-info-circle"></i>
+
+        <p>
+            За да промените имейл адреса си,
+            ще трябва да потвърдите новия адрес
+            чрез изпратения до него линк.
+        </p>
+
+    </div>
+
+    <div class="kprofile-form-actions">
+
+        <button id="change-email-button"
+                type="submit"
+                asp-page-handler="ChangeEmail"
+                class="kprofile-button">
+
+            <i class="bi bi-envelope"></i>
+
+            Промени имейл адреса
+
+        </button>
+
+    </div>
+
+</form>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
 }

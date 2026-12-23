@@ -1,4 +1,4 @@
-@page
+@* @page
 @model LoginModel
 
 @{
@@ -80,4 +80,189 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+}
+ *@
+
+
+
+
+
+                                    
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<link rel="stylesheet"
+      href="~/css/account.css"
+      asp-append-version="true" />
+
+<section class="kaccount-page">
+
+    <div class="container">
+
+        <div class="kaccount-card kaccount-login">
+
+            <div class="kaccount-heading">
+
+                <div class="kaccount-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <h1>Вход в профила</h1>
+
+                <p>
+                    Влезте, за да управлявате Вашите
+                    поръчки и запитвания.
+                </p>
+
+            </div>
+
+            <form id="account"
+                  asp-route-returnUrl="@Model.ReturnUrl"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="kaccount-validation"
+                     role="alert">
+                </div>
+
+                <div class="kaccount-field">
+
+                    <label asp-for="Input.Email">
+                        Имейл адрес
+                    </label>
+
+                    <input asp-for="Input.Email"
+                           autocomplete="username"
+                           aria-required="true"
+                           placeholder="name@example.com" />
+
+                    <span asp-validation-for="Input.Email"
+                          class="kaccount-error"></span>
+
+                </div>
+
+                <div class="kaccount-field">
+
+                    <label asp-for="Input.Password">
+                        Парола
+                    </label>
+
+                    <input asp-for="Input.Password"
+                           autocomplete="current-password"
+                           aria-required="true"
+                           placeholder="Въведете паролата си" />
+
+                    <span asp-validation-for="Input.Password"
+                          class="kaccount-error"></span>
+
+                </div>
+
+                <div class="kaccount-options">
+
+                    <label class="kaccount-checkbox">
+
+                        <input asp-for="Input.RememberMe" />
+
+                        <span>Запомни ме</span>
+
+                    </label>
+
+                    <a id="forgot-password"
+                       asp-page="./ForgotPassword">
+
+                        Забравена парола?
+
+                    </a>
+
+                </div>
+
+                <button id="login-submit"
+                        type="submit"
+                        class="kaccount-button">
+
+                    Вход
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <!-- External login providers -->
+            @if ((Model.ExternalLogins?.Count ?? 0) > 0)
+            {
+                <div class="kaccount-external">
+
+                    <div class="kaccount-divider">
+                        <span>или</span>
+                    </div>
+
+                    <form id="external-account"
+                          asp-page="./ExternalLogin"
+                          asp-route-returnUrl="@Model.ReturnUrl"
+                          method="post">
+
+                        @foreach (var provider in Model.ExternalLogins!)
+                        {
+                            <button type="submit"
+                                    class="kaccount-button kaccount-outline"
+                                    name="provider"
+                                    value="@provider.Name">
+
+                                Вход чрез @provider.DisplayName
+
+                            </button>
+                        }
+
+                    </form>
+
+                </div>
+            }
+
+
+            <!-- Registration -->
+
+            <div class="kaccount-bottom">
+
+                <p>Все още нямате профил?</p>
+
+                <a asp-page="./Register"
+                   asp-route-returnUrl="@Model.ReturnUrl"
+                   class="kaccount-button kaccount-outline">
+
+                    Създайте профил
+
+                </a>
+
+            </div>
+
+            <div class="kaccount-home">
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Към началната страница
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
 }

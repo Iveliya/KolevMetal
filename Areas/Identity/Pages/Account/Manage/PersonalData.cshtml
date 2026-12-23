@@ -1,4 +1,4 @@
-@page
+@* @page
 @model PersonalDataModel
 @{
     ViewData["Title"] = "Personal Data";
@@ -24,4 +24,127 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+}
+ *@
+
+ 
+@page
+@model PersonalDataModel
+
+@{
+    ViewData["Title"] = "Лични данни и поверителност";
+    ViewData["ActivePage"] = ManageNavPages.PersonalData;
+}
+
+<div class="kprofile-content-heading">
+
+    <h2>Лични данни и поверителност</h2>
+
+    <p>
+        Управлявайте личните данни,
+        свързани с Вашия профил.
+    </p>
+
+</div>
+
+<div class="kprofile-settings-card">
+
+    <div class="kprofile-settings-icon">
+
+        <i class="bi bi-download"></i>
+
+    </div>
+
+    <div class="kprofile-settings-body">
+
+        <h3>Изтегляне на лични данни</h3>
+
+        <p>
+            Можете да изтеглите копие на личните данни,
+            предоставяни чрез Вашия потребителски профил.
+        </p>
+
+        <form id="download-data"
+              asp-page="./DownloadPersonalData"
+              method="post">
+
+            <button class="kprofile-button kprofile-outline"
+                    type="submit">
+
+                <i class="bi bi-download"></i>
+
+                Изтегли данните
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="kprofile-settings-card kprofile-danger-card">
+
+    <div class="kprofile-settings-icon">
+
+        <i class="bi bi-person-x"></i>
+
+    </div>
+
+    <div class="kprofile-settings-body">
+
+        <h3>Изтриване на профила</h3>
+
+        <p>
+            Можете да заявите окончателно изтриване
+            на Вашия потребителски профил.
+        </p>
+
+        <p class="kprofile-danger-text">
+
+            Това действие е необратимо.
+            След изтриването няма да можете
+            да възстановите профила си.
+
+        </p>
+
+        <a id="delete"
+           asp-page="./DeletePersonalData"
+           class="kprofile-danger-button">
+
+            <i class="bi bi-trash"></i>
+
+            Изтриване на профила
+
+        </a>
+
+    </div>
+
+</div>
+
+<div class="kprofile-info-box">
+
+    <i class="bi bi-shield-lock"></i>
+
+    <p>
+
+        Повече информация за обработката на личните данни
+        можете да намерите в нашата
+
+        <a asp-area=""
+           asp-controller="Home"
+           asp-action="Privacy">
+
+            политика за поверителност.
+
+        </a>
+
+    </p>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
 }

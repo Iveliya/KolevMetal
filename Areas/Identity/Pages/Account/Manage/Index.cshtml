@@ -1,4 +1,4 @@
-@page
+@* @page
 @model IndexModel
 @{
     ViewData["Title"] = "Profile";
@@ -27,4 +27,156 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+}
+ *@
+
+
+
+
+@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Лична информация";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<div class="kprofile-content-heading">
+
+    <h2>Лична информация</h2>
+
+    <p>
+        Преглеждайте и актуализирайте
+        информацията за Вашия профил.
+    </p>
+
+</div>
+
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<form id="profile-form"
+      method="post"
+      class="kprofile-form">
+
+    <div asp-validation-summary="ModelOnly"
+         class="kprofile-validation"
+         role="alert">
+    </div>
+
+    <div class="kprofile-field">
+
+        <label asp-for="Username">
+            Потребителско име
+        </label>
+
+        <input asp-for="Username"
+               class="form-control"
+               disabled />
+
+        <small class="kprofile-field-note">
+
+            Потребителското име не може да бъде
+            редактирано от тази страница.
+
+        </small>
+
+    </div>
+
+    <div class="kprofile-field">
+
+        <label asp-for="Input.PhoneNumber">
+            Телефонен номер
+        </label>
+
+        <input asp-for="Input.PhoneNumber"
+               class="form-control"
+               type="tel"
+               autocomplete="tel"
+               placeholder="Въведете телефонен номер" />
+
+        <span asp-validation-for="Input.PhoneNumber"
+              class="kprofile-error"></span>
+
+    </div>
+
+    <div class="kprofile-form-actions">
+
+        <button id="update-profile-button"
+                type="submit"
+                class="kprofile-button">
+
+            <i class="bi bi-check-lg"></i>
+
+            Запази промените
+
+        </button>
+
+    </div>
+
+</form>
+
+<div class="kprofile-quick-links">
+
+    <h3>Вашата активност</h3>
+
+    <div class="kprofile-quick-grid">
+
+        <a asp-area=""
+           asp-controller="Order"
+           asp-action="MyOrders"
+           class="kprofile-quick-card">
+
+            <div class="kprofile-quick-icon">
+
+                <i class="bi bi-bag"></i>
+
+            </div>
+
+            <div>
+
+                <strong>Моите поръчки</strong>
+
+                <span>
+                    История и статус на поръчките
+                </span>
+
+            </div>
+
+            <i class="bi bi-chevron-right"></i>
+
+        </a>
+
+        <a asp-area=""
+           asp-controller="Inquiry"
+           asp-action="MyInquiries"
+           class="kprofile-quick-card">
+
+            <div class="kprofile-quick-icon">
+
+                <i class="bi bi-file-earmark-text"></i>
+
+            </div>
+
+            <div>
+
+                <strong>Моите запитвания</strong>
+
+                <span>
+                    Преглед на индивидуалните проекти
+                </span>
+
+            </div>
+
+            <i class="bi bi-chevron-right"></i>
+
+        </a>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
 }

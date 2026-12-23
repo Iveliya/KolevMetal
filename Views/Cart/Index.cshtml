@@ -1,4 +1,4 @@
-﻿@model KolevMetal.ViewModels.Cart.CartViewModel
+﻿@* @model KolevMetal.ViewModels.Cart.CartViewModel
 
 @{
     ViewData["Title"] = "Количка";
@@ -255,6 +255,319 @@
                         <span>→</span>
 
                     </a>
+
+                </aside>
+
+            </div>
+        }
+
+    </div>
+
+</section> *@
+
+
+
+@model KolevMetal.ViewModels.Cart.CartViewModel
+
+@{
+    ViewData["Title"] = "Количка";
+}
+
+<link rel="stylesheet"
+      href="~/css/cart.css"
+      asp-append-version="true" />
+
+<section class="kb-page">
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <div class="kb-heading">
+
+            <h1>Вашата количка</h1>
+
+            @if (Model.Items.Any())
+            {
+                <p>Брой изделия: @Model.TotalQuantity</p>
+            }
+
+        </div>
+
+
+        <!-- Empty cart -->
+        @if (!Model.Items.Any())
+        {
+            <div class="kb-empty">
+
+                <div class="kb-empty-icon">
+
+                    <i class="bi bi-cart3"></i>
+
+                </div>
+
+                <h2>Вашата количка е празна</h2>
+
+                <p>
+                    Разгледайте нашите продукти и изберете
+                    подходящото изделие за Вас.
+                </p>
+
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="kb-button">
+
+                    Разгледайте продуктите →
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="kb-layout">
+
+                <!-- Cart products -->
+
+                <div class="kb-products">
+
+                    <div class="kb-products-header">
+
+                        <h2>Избрани продукти</h2>
+
+                        <span>@Model.TotalQuantity бр.</span>
+
+                    </div>
+
+                    @foreach (var item in Model.Items)
+                    {
+                        <article class="kb-item">
+
+                            <!-- Product image -->
+
+                            <div class="kb-item-image">
+
+                                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                {
+                                    <img src="@Url.Content(item.ImageUrl)"
+                                         alt="@item.Name" />
+                                }
+                                else
+                                {
+                                    <div class="kb-no-image">
+
+                                        <i class="bi bi-image"></i>
+
+                                    </div>
+                                }
+
+                            </div>
+
+
+                            <!-- Product information -->
+
+                            <div class="kb-item-info">
+
+                                <span class="kb-category">
+
+                                    @item.CategoryName
+
+                                </span>
+
+                                <h3>@item.Name</h3>
+
+                                <div class="kb-unit-price">
+
+                                    @item.Price.ToString("F2") € / бр.
+
+                                </div>
+
+
+                                <!-- Quantity -->
+
+                                <form asp-controller="Cart"
+                                      asp-action="Update"
+                                      method="post"
+                                      class="kb-quantity-form">
+
+                                    <input type="hidden"
+                                           name="productId"
+                                           value="@item.ProductId" />
+
+                                    <div class="kb-quantity">
+
+                                        <button type="submit"
+                                                name="quantity"
+                                                value="@(item.Quantity - 1)"
+                                                disabled="@(item.Quantity <= 1)"
+                                                aria-label="Намали количеството">
+
+                                            −
+
+                                        </button>
+
+                                        <span aria-label="Количество">
+
+                                            @item.Quantity
+
+                                        </span>
+
+                                        <button type="submit"
+                                                name="quantity"
+                                                value="@(item.Quantity + 1)"
+                                                disabled="@(item.Quantity >= 999)"
+                                                aria-label="Увеличи количеството">
+
+                                            +
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+
+                            <!-- Total price and remove -->
+
+                            <div class="kb-item-right">
+
+                                <strong class="kb-item-total">
+
+                                    @item.TotalPrice.ToString("F2") €
+
+                                </strong>
+
+                                <form asp-controller="Cart"
+                                      asp-action="Remove"
+                                      method="post">
+
+                                    <input type="hidden"
+                                           name="productId"
+                                           value="@item.ProductId" />
+
+                                    <button type="submit"
+                                            class="kb-remove-button"
+                                            aria-label="Премахни @item.Name">
+
+                                        <i class="bi bi-trash3"></i>
+
+                                        Премахни
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </article>
+                    }
+
+
+                    <!-- Cart actions -->
+
+                    <div class="kb-bottom-actions">
+
+                        <a asp-controller="Product"
+                           asp-action="Index"
+                           class="kb-continue-link">
+
+                            <i class="bi bi-arrow-left"></i>
+
+                            Продължете пазаруването
+
+                        </a>
+
+                        <form asp-controller="Cart"
+                              asp-action="Clear"
+                              method="post"
+                              onsubmit="return confirm('Сигурни ли сте, че искате да изчистите количката?');">
+
+                            <button type="submit"
+                                    class="kb-clear-button">
+
+                                Изчисти количката
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Order summary -->
+
+                <aside class="kb-summary">
+
+                    <h2>Обобщение на поръчката</h2>
+
+                    <div class="kb-summary-row">
+
+                        <span>Брой изделия</span>
+
+                        <strong>
+
+                            @Model.TotalQuantity
+
+                        </strong>
+
+                    </div>
+
+                    <div class="kb-summary-row">
+
+                        <span>Стойност на продуктите</span>
+
+                        <strong>
+
+                            @Model.TotalPrice.ToString("F2") €
+
+                        </strong>
+
+                    </div>
+
+                    <div class="kb-summary-total">
+
+                        <span>Общо</span>
+
+                        <strong>
+
+                            @Model.TotalPrice.ToString("F2") €
+
+                        </strong>
+
+                    </div>
+
+                    <a asp-controller="Order"
+                       asp-action="Checkout"
+                       class="kb-button kb-checkout">
+
+                        Продължете към поръчката
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                    <div class="kb-summary-contact">
+
+                        <i class="bi bi-question-circle"></i>
+
+                        <div>
+
+                            Имате въпрос относно поръчката?
+
+                            <a asp-controller="Contact"
+                               asp-action="Index">
+
+                                Свържете се с нас
+
+                            </a>
+
+                        </div>
+
+                    </div>
 
                 </aside>
 

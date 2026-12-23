@@ -1,4 +1,4 @@
-@{
+@* @{
     if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout !=  null)
     {
         Layout = parentLayout.ToString();
@@ -26,4 +26,82 @@
 
 @section Scripts {
     @RenderSection("Scripts", required: false)
+}
+ *@
+
+
+ 
+@{
+    if (ViewData.TryGetValue("ParentLayout", out var parentLayout)
+        && parentLayout != null)
+    {
+        Layout = parentLayout.ToString();
+    }
+    else
+    {
+        Layout = "/Areas/Identity/Pages/_Layout.cshtml";
+    }
+}
+
+<link rel="stylesheet"
+      href="~/css/profile.css"
+      asp-append-version="true" />
+
+<section class="kprofile-page">
+
+    <div class="container">
+
+        <div class="kprofile-heading">
+
+            <h1>Моят профил</h1>
+
+            <p>
+                Управлявайте личните си данни,
+                поръчки и настройки на профила.
+            </p>
+
+        </div>
+
+        <div class="kprofile-layout">
+
+            <aside class="kprofile-sidebar">
+
+                <div class="kprofile-sidebar-heading">
+
+                    <div class="kprofile-avatar">
+
+                        <i class="bi bi-person"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>Моят профил</strong>
+
+                        <span>Клиентски акаунт</span>
+
+                    </div>
+
+                </div>
+
+                <partial name="_ManageNav" />
+
+            </aside>
+
+            <div class="kprofile-content">
+
+                @RenderBody()
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+
+    @RenderSection("Scripts", required: false)
+
 }

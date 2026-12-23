@@ -1,4 +1,4 @@
-﻿@{
+﻿@* @{
     ViewData["Title"] = "Услуги";
 }
 
@@ -490,4 +490,322 @@
 
     </div>
 
-</section>
+</section> *@
+
+
+@{
+    ViewData["Title"] = "Услуги";
+}
+
+<link rel="stylesheet"
+      href="~/css/services.css"
+      asp-append-version="true" />
+
+<div class="ks-page">
+
+    <!-- Heading -->
+
+    <section class="ks-intro">
+
+        <div class="container">
+
+            <h1>Нашите услуги</h1>
+
+            <p>
+                Лазерно рязане, металообработка и прахово
+                боядисване на метални изделия.
+                Изработка по размер, чертеж или индивидуален проект.
+            </p>
+
+            <div class="ks-navigation">
+
+                <a href="#laser">Лазерно рязане</a>
+
+                <a href="#metal">Металообработка</a>
+
+                <a href="#painting">Прахово боядисване</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Services -->
+
+    <section class="container ks-services">
+
+        <!-- Laser cutting -->
+
+        <article id="laser" class="ks-service">
+
+            <div class="ks-image">
+
+                <img src="~/images/KM19.png"
+                     alt="Лазерно рязане на метал" />
+
+            </div>
+
+            <div class="ks-content">
+
+                <h2>Лазерно рязане</h2>
+
+                <p>
+                    Прецизно изрязване на метални детайли
+                    според зададени размери, технически
+                    чертеж или индивидуален проект.
+                </p>
+
+                <ul class="ks-points">
+
+                    <li>Висока точност</li>
+
+                    <li>Чисти контури</li>
+
+                    <li>Изработка на сложни форми</li>
+
+                    <li>Работа по технически чертеж</li>
+
+                </ul>
+
+                <a asp-area=""
+                   asp-controller="Inquiry"
+                   asp-action="Create"
+                   class="ks-button">
+
+                    Изпратете запитване →
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Metalworking -->
+
+        <article id="metal" class="ks-service ks-reverse">
+
+            <div class="ks-image">
+
+                <img src="~/images/KM18.png"
+                     alt="Металообработка на метални детайли"
+                     loading="lazy" />
+
+            </div>
+
+            <div class="ks-content">
+
+                <h2>Металообработка</h2>
+
+                <p>
+                    Обработка и изработка на метални
+                    детайли според изискванията на клиента,
+                    с внимание към размерите и качеството.
+                </p>
+
+                <ul class="ks-points">
+
+                    <li>Прецизна обработка</li>
+
+                    <li>Изработка по проект</li>
+
+                    <li>Спазване на зададените размери</li>
+
+                    <li>Контрол на готовите детайли</li>
+
+                </ul>
+
+                <a asp-area=""
+                   asp-controller="Inquiry"
+                   asp-action="Create"
+                   class="ks-button">
+
+                    Изпратете запитване →
+
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- Powder coating -->
+
+        <article id="painting" class="ks-service">
+
+            <div class="ks-image">
+
+                <img src="~/images/KM16.png"
+                     alt="Прахово боядисване на метални изделия"
+                     loading="lazy" />
+
+            </div>
+
+            <div class="ks-content">
+
+                <h2>Прахово боядисване</h2>
+
+                <p>
+                    Защитно и декоративно покритие
+                    на метални изделия за равномерна
+                    повърхност и завършен външен вид.
+                </p>
+
+                <ul class="ks-points">
+
+                    <li>Равномерно покритие</li>
+
+                    <li>Устойчивост на покритието</li>
+
+                    <li>Различни цветове</li>
+
+                    <li>Завършен външен вид</li>
+
+                </ul>
+
+                <a asp-area=""
+                   asp-controller="Inquiry"
+                   asp-action="Create"
+                   class="ks-button">
+
+                    Изпратете запитване →
+
+                </a>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- Working process -->
+
+    <section class="ks-process">
+
+        <div class="container">
+
+            <h2>Как работим</h2>
+
+            <div class="ks-process-grid">
+
+                <article class="ks-step">
+
+                    <div class="ks-step-icon">
+
+                        <i class="bi bi-envelope"></i>
+
+                    </div>
+
+                    <h3>1. Запитване</h3>
+
+                    <p>
+                        Изпращате описание, размери
+                        или чертеж на изделието.
+                    </p>
+
+                </article>
+
+
+                <article class="ks-step">
+
+                    <div class="ks-step-icon">
+
+                        <i class="bi bi-clipboard-check"></i>
+
+                    </div>
+
+                    <h3>2. Уточняване</h3>
+
+                    <p>
+                        Разглеждаме проекта и уточняваме
+                        необходимите детайли.
+                    </p>
+
+                </article>
+
+
+                <article class="ks-step">
+
+                    <div class="ks-step-icon">
+
+                        <i class="bi bi-gear"></i>
+
+                    </div>
+
+                    <h3>3. Изработка</h3>
+
+                    <p>
+                        Изработваме изделието според
+                        договорените изисквания.
+                    </p>
+
+                </article>
+
+
+                <article class="ks-step">
+
+                    <div class="ks-step-icon">
+
+                        <i class="bi bi-check-circle"></i>
+
+                    </div>
+
+                    <h3>4. Готов продукт</h3>
+
+                    <p>
+                        Завършеното изделие е готово
+                        за предаване на клиента.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact -->
+
+    <section class="container ks-contact">
+
+        <div>
+
+            <h2>Имате индивидуален проект?</h2>
+
+            <p>
+                Свържете се с нас, за да обсъдим
+                възможностите за неговата изработка.
+            </p>
+
+        </div>
+
+        <div class="ks-actions">
+
+            <a asp-area=""
+               asp-controller="Inquiry"
+               asp-action="Create"
+               class="ks-button">
+
+                Изпратете запитване
+
+            </a>
+
+            <a asp-area=""
+               asp-controller="Contact"
+               asp-action="Index"
+               class="ks-button ks-outline">
+
+                Контакти
+
+            </a>
+
+        </div>
+
+    </section>
+
+</div>

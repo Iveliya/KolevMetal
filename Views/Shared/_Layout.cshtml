@@ -1,4 +1,4 @@
-﻿@using KolevMetal.Services
+﻿@* @using KolevMetal.Services
 
 @inject CartService CartService
 
@@ -291,5 +291,97 @@
 
     @await RenderSectionAsync("Scripts", required: false)
 
+</body>
+</html> *@
+
+@using KolevMetal.Services
+@inject CartService CartService
+@{
+    var cart = await CartService.GetCartAsync();
+    var cartCount = cart.TotalQuantity;
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Колев Метал</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/KolevMetal.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-light.css" asp-append-version="true" />
+</head>
+<body class="km-public">
+    <header class="km-public-header">
+        <nav class="navbar navbar-expand-xl navbar-light" aria-label="Основна навигация">
+            <div class="container-fluid km-public-container">
+                <a class="km-public-brand" asp-area="" asp-controller="Home" asp-action="Index">Колев <span>Метал</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Отвори менюто">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav km-public-links mx-xl-auto">
+                        <li class="nav-item"><a class="nav-link @(controller == "Home" && action == "Index" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">Начало</a></li>
+                        <li class="nav-item"><a class="nav-link @(controller == "Product" ? "active" : "")" asp-area="" asp-controller="Product" asp-action="Index">Продукти</a></li>
+                        <li class="nav-item"><a class="nav-link @(controller == "Home" && action == "Services" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Services">Услуги</a></li>
+                        <li class="nav-item"><a class="nav-link @(controller == "Gallery" ? "active" : "")" asp-area="" asp-controller="Gallery" asp-action="Index">Галерия</a></li>
+                        <li class="nav-item"><a class="nav-link @(controller == "Review" ? "active" : "")" asp-area="" asp-controller="Review" asp-action="Index">Отзиви</a></li>
+                        <li class="nav-item"><a class="nav-link @(controller == "Home" && action == "About" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="About">За нас</a></li>
+                        <li class="nav-item"><a class="nav-link @(controller == "Contact" ? "active" : "")" asp-area="" asp-controller="Contact" asp-action="Index">Контакти</a></li>
+                    </ul>
+                    <div class="km-public-actions">
+                        <a class="km-public-primary" asp-area="" asp-controller="Inquiry" asp-action="Create">Запитване</a>
+                        <a class="km-public-cart" asp-area="" asp-controller="Cart" asp-action="Index" aria-label="Количка: @cartCount изделия" title="Количка">
+                            <i class="bi bi-cart3" aria-hidden="true"></i><span>Количка</span>
+                            @if (cartCount > 0)
+                            {
+                                <span class="km-public-count">@cartCount</span>
+                            }
+                        </a>
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main role="main" class="km-public-main">
+        @RenderBody()
+    </main>
+    <footer class="km-public-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-5">
+                    <a class="km-public-brand" asp-area="" asp-controller="Home" asp-action="Index">Колев <span>Метал</span></a>
+                    <p class="mt-3 mb-1">Метални изделия и металообработка.</p>
+                    <p>Казанлък, България</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2>Продукти и услуги</h2>
+                    <a asp-area="" asp-controller="Product" asp-action="Index">Продукти</a>
+                    <a asp-area="" asp-controller="Home" asp-action="Services">Услуги</a>
+                    <a asp-area="" asp-controller="Gallery" asp-action="Index">Галерия</a>
+                </div>
+                <div class="col-6 col-md-4">
+                    <h2>Връзка с нас</h2>
+                    <a asp-area="" asp-controller="Inquiry" asp-action="Create">Изпрати запитване</a>
+                    <a asp-area="" asp-controller="Contact" asp-action="Index">Контакти</a>
+                    <a asp-area="" asp-controller="Review" asp-action="Index">Отзиви</a>
+                    <a asp-area="" asp-controller="Home" asp-action="About">За нас</a>
+                </div>
+            </div>
+            <div class="km-public-footer-bottom">
+                <span>© @DateTime.Now.Year Колев Метал</span>
+                <a asp-area="" asp-controller="Home" asp-action="Privacy">Политика за поверителност</a>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -1,0 +1,377 @@
+﻿
+/* Services page */
+
+.ks-page {
+    --ks-accent: #b94b00;
+    --ks-accent-dark: #963d00;
+    --ks-text: #242424;
+    --ks-muted: #555;
+    --ks-border: #dedede;
+    background: #fff;
+    color: var(--ks-text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+    .ks-page h1,
+    .ks-page h2,
+    .ks-page h3 {
+        color: var(--ks-text);
+        font-weight: 650;
+        text-transform: none;
+        letter-spacing: normal;
+        line-height: 1.3;
+    }
+
+    .ks-page p {
+        color: var(--ks-muted);
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+
+/* Introduction */
+
+.ks-intro {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient( 100deg, #f2f2f2, #fafafa );
+    border-bottom: 1px solid #e4e4e4;
+    padding: 38px 0;
+}
+
+.ks-page .ks-intro h1 {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    margin: 0 0 14px;
+}
+
+.ks-intro p {
+    max-width: 720px;
+    margin: 0;
+}
+
+.ks-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.ks-page .ks-navigation a {
+    padding: 9px 16px;
+    border: 1px solid #d5d5d5;
+    border-radius: 5px;
+    background: #fff;
+    color: #333;
+    font-size: .9rem;
+    text-decoration: none;
+    transition: border-color .2s, color .2s;
+}
+
+    .ks-page .ks-navigation a:hover {
+        color: var(--ks-accent);
+        border-color: var(--ks-accent);
+    }
+
+
+/* Service list */
+
+.ks-services {
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.ks-service {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+    padding: 30px 0;
+    border-bottom: 1px solid #e5e5e5;
+    scroll-margin-top: 100px;
+}
+
+    .ks-service:first-child {
+        padding-top: 0;
+    }
+
+    .ks-service:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+
+/* Images */
+
+.ks-page .ks-image {
+    width: 100%;
+    height: 300px;
+    border: 1px solid #e0e0e0;
+    border-radius: 7px;
+    background: #f5f5f5;
+    overflow: hidden;
+}
+
+    .ks-page .ks-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+.ks-reverse .ks-image {
+    order: 2;
+}
+
+.ks-reverse .ks-content {
+    order: 1;
+}
+
+
+/* Service description */
+
+.ks-content {
+    min-width: 0;
+}
+
+.ks-page .ks-content h2 {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+    margin: 0 0 16px;
+}
+
+.ks-content p {
+    margin: 0 0 18px;
+}
+
+.ks-points {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+    padding: 0;
+    margin: 0 0 24px;
+    list-style: none;
+}
+
+    .ks-points li {
+        position: relative;
+        padding-left: 21px;
+        color: #444;
+        font-size: .9rem;
+    }
+
+        .ks-points li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--ks-accent);
+            font-weight: 700;
+        }
+
+
+/* Buttons */
+
+.ks-page .ks-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    background: var(--ks-accent);
+    color: #fff;
+    border: 1px solid var(--ks-accent);
+    border-radius: 5px;
+    font-size: .95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+    .ks-page .ks-button:hover {
+        background: var(--ks-accent-dark);
+        border-color: var(--ks-accent-dark);
+        color: #fff;
+    }
+
+.ks-page .ks-outline {
+    background: #fff;
+    color: var(--ks-accent-dark);
+}
+
+    .ks-page .ks-outline:hover {
+        background: #fff3e9;
+        color: var(--ks-accent-dark);
+    }
+
+
+/* Working process */
+
+.ks-process {
+    padding: 36px 0;
+    background: #f5f5f5;
+    border-top: 1px solid #e5e5e5;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.ks-page .ks-process h2 {
+    font-size: 1.8rem;
+    margin: 0 0 24px;
+}
+
+.ks-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.ks-step {
+    padding: 22px 18px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+}
+
+.ks-step-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    background: #fff0e5;
+    color: var(--ks-accent);
+    border-radius: 6px;
+    font-size: 1.35rem;
+}
+
+.ks-page .ks-step h3 {
+    font-size: 1.05rem;
+    margin: 0 0 10px;
+}
+
+.ks-page .ks-step p {
+    font-size: .9rem;
+    margin: 0;
+}
+
+
+/* Contact */
+
+.ks-contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 36px;
+    padding-bottom: 36px;
+}
+
+.ks-page .ks-contact h2 {
+    font-size: 1.5rem;
+    margin: 0 0 8px;
+}
+
+.ks-contact p {
+    margin: 0;
+}
+
+.ks-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* Accessibility */
+
+.ks-page a:focus-visible {
+    outline: 2px solid var(--ks-accent);
+    outline-offset: 3px;
+}
+
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .ks-service {
+        gap: 25px;
+    }
+
+    .ks-page .ks-image {
+        height: 270px;
+    }
+
+    .ks-points {
+        grid-template-columns: 1fr;
+    }
+
+    .ks-process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 767px) {
+
+    .ks-intro {
+        padding: 26px 0;
+    }
+
+    .ks-services {
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .ks-service {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 25px 0;
+    }
+
+    .ks-reverse .ks-image,
+    .ks-reverse .ks-content {
+        order: initial;
+    }
+
+    .ks-page .ks-image {
+        height: 230px;
+    }
+
+        .ks-page .ks-image img {
+            max-height: 230px;
+        }
+
+    .ks-points {
+        grid-template-columns: 1fr;
+    }
+
+    .ks-process {
+        padding: 26px 0;
+    }
+
+    .ks-contact {
+        padding-top: 26px;
+        padding-bottom: 26px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .ks-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ks-navigation {
+        gap: 7px;
+    }
+
+    .ks-page .ks-navigation a {
+        padding: 8px 11px;
+        font-size: .8rem;
+    }
+}

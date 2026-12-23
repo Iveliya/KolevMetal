@@ -1,4 +1,4 @@
-﻿@model IEnumerable<KolevMetal.ViewModels.Product.ProductIndexViewModel>
+﻿@* @model IEnumerable<KolevMetal.ViewModels.Product.ProductIndexViewModel>
 
 @{
     ViewData["Title"] = "Продукти";
@@ -335,6 +335,525 @@
             if (currentValue > 1) {
                 input.value = currentValue - 1;
             }
+        }
+
+    </script>
+} *@
+
+                                                            
+@model IEnumerable<KolevMetal.ViewModels.Product.ProductIndexViewModel>
+
+@{
+    ViewData["Title"] = "Продукти";
+
+    var products = Model.ToList();
+
+    var categories = ViewBag.Categories as List<string>
+        ?? new List<string>();
+
+    string search = ViewBag.Search as string ?? "";
+    string category = ViewBag.Category as string ?? "";
+    string sort = ViewBag.Sort as string ?? "";
+}
+
+<link rel="stylesheet"
+      href="~/css/products.css"
+      asp-append-version="true" />
+
+<div class="kp-page">
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <div class="kp-heading">
+
+            <div>
+                <h1>Продукти</h1>
+
+                <p>
+                    Разгледайте нашите метални изделия.
+                </p>
+            </div>
+
+            <a asp-controller="Inquiry"
+               asp-action="Create"
+               class="kp-button kp-outline">
+
+                Индивидуално запитване
+
+            </a>
+
+        </div>
+
+
+        <!-- Cart message -->
+        @if (TempData["CartMessage"] != null)
+        {
+            <div class="kp-success" role="status">
+
+                <span>
+                    <i class="bi bi-check-circle"></i>
+                    @TempData["CartMessage"]
+                </span>
+
+                <a asp-controller="Cart"
+                   asp-action="Index">
+
+                    Към количката →
+
+                </a>
+
+            </div>
+        }
+
+
+        <!-- Filters -->
+
+        <form asp-controller="Product"
+              asp-action="Index"
+              method="get"
+              class="kp-filters">
+
+            <div class="kp-filter-field">
+
+                <label for="productSearch">
+                    Търсене
+                </label>
+
+                <div class="kp-search">
+
+                    <i class="bi bi-search"></i>
+
+                    <input type="search"
+                           id="productSearch"
+                           name="search"
+                           value="@search"
+                           placeholder="Име на продукт..." />
+
+                </div>
+
+            </div>
+
+            <div class="kp-filter-field">
+
+                <label for="productCategory">
+                    Категория
+                </label>
+
+                <select id="productCategory"
+                        name="category">
+
+                    <option value="">
+                        Всички категории
+                    </option>
+
+                    @foreach (var item in categories)
+                    {
+                        <option value="@item"
+                                selected="@(category == item ? "selected" : null)">
+
+                            @item
+
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="kp-filter-field">
+
+                <label for="productSort">
+                    Подреждане
+                </label>
+
+                <select id="productSort"
+                        name="sort">
+
+                    <option value=""
+                            selected="@(sort == "" ? "selected" : null)">
+                        Най-нови
+                    </option>
+
+                    <option value="price-asc"
+                            selected="@(sort == "price-asc" ? "selected" : null)">
+                        Цена: ниска към висока
+                    </option>
+
+                    <option value="price-desc"
+                            selected="@(sort == "price-desc" ? "selected" : null)">
+                        Цена: висока към ниска
+                    </option>
+
+                    <option value="name"
+                            selected="@(sort == "name" ? "selected" : null)">
+                        По име
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button type="submit"
+                    class="kp-button">
+
+                Търси
+
+            </button>
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="kp-clear">
+
+                Изчисти
+
+            </a>
+
+        </form>
+
+
+        <div class="kp-results">
+
+            Намерени продукти: @products.Count
+
+        </div>
+
+
+        <!-- Products -->
+        @if (!products.Any())
+        {
+            <div class="kp-empty">
+
+                <i class="bi bi-box-seam"></i>
+
+                @if (!string.IsNullOrWhiteSpace(search) ||
+                     !string.IsNullOrWhiteSpace(category))
+                {
+                    <h2>Няма намерени продукти</h2>
+
+                    <p>
+                        Опитайте с друга дума или категория.
+                    </p>
+
+                    <a asp-controller="Product"
+                       asp-action="Index"
+                       class="kp-button">
+
+                        Всички продукти
+
+                    </a>
+                }
+                else
+                {
+                    <h2>Каталогът се подготвя</h2>
+
+                    <p>
+                        За конкретно изделие можете да
+                        изпратите запитване.
+                    </p>
+
+                    <a asp-controller="Inquiry"
+                       asp-action="Create"
+                       class="kp-button">
+
+                        Изпратете запитване
+
+                    </a>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="kp-grid">
+
+                @foreach (var product in products)
+                {
+                    <article class="kp-card">
+
+                        <!-- Gallery -->
+
+                        <div class="kp-image km-product-gallery">
+
+                            @if (product.ImageUrls.Any())
+                            {
+                                @for (int i = 0;
+                                      i < product.ImageUrls.Count;
+                                      i++)
+                                {
+                                    <img src="@Url.Content(product.ImageUrls[i])"
+                                         alt="@product.Name - снимка @(i + 1)"
+                                         class="km-product-slide @(i == 0 ? "active" : "")"
+                                         loading="lazy"
+                                         draggable="false" />
+                                }
+
+                                <button type="button"
+                                        class="km-gallery-expand"
+                                        aria-label="Увеличи снимката"
+                                        title="Увеличи снимката">
+
+                                    <i class="bi bi-arrows-fullscreen"></i>
+
+                                </button>
+
+                                @if (product.ImageUrls.Count > 1)
+                                {
+                                    <button type="button"
+                                            class="km-gallery-arrow km-gallery-prev"
+                                            aria-label="Предишна снимка">
+
+                                        &#10094;
+
+                                    </button>
+
+                                    <button type="button"
+                                            class="km-gallery-arrow km-gallery-next"
+                                            aria-label="Следваща снимка">
+
+                                        &#10095;
+
+                                    </button>
+
+                                    <div class="km-gallery-counter">
+
+                                        <span class="km-gallery-current">
+                                            1
+                                        </span>
+
+                                        / @product.ImageUrls.Count
+
+                                    </div>
+
+                                    <div class="km-gallery-dots">
+
+                                        @for (int i = 0;
+                                              i < product.ImageUrls.Count;
+                                              i++)
+                                        {
+                                            <button type="button"
+                                                    class="km-gallery-dot @(i == 0 ? "active" : "")"
+                                                    data-index="@i"
+                                                    aria-label="Снимка @(i + 1)">
+                                            </button>
+                                        }
+
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="kp-no-image">
+
+                                    <i class="bi bi-image"></i>
+
+                                    <span>Няма снимка</span>
+
+                                </div>
+                            }
+
+                        </div>
+
+
+                        <!-- Product information -->
+
+                        <div class="kp-card-body">
+
+                            <span class="kp-category">
+
+                                @product.CategoryName
+
+                            </span>
+
+                            <h2>@product.Name</h2>
+
+                            @if (!string.IsNullOrWhiteSpace(
+                                product.Description))
+                            {
+                                <p class="kp-description">
+
+                                    @product.Description
+
+                                </p>
+                            }
+
+                            <div class="kp-price">
+
+                                @product.Price.ToString("F2") €
+
+                            </div>
+
+
+                            <!-- Add to cart -->
+
+                            <form asp-controller="Cart"
+                                  asp-action="Add"
+                                  method="post"
+                                  class="kp-purchase">
+
+                                <input type="hidden"
+                                       name="productId"
+                                       value="@product.Id" />
+
+                                <div class="kp-quantity-row">
+
+                                    <label for="quantity-@product.Id">
+                                        Количество
+                                    </label>
+
+                                    <div class="kp-quantity">
+
+                                        <button type="button"
+                                                aria-label="Намали количеството"
+                                                onclick="decreaseQuantity(@product.Id)">
+
+                                            −
+
+                                        </button>
+
+                                        <input type="number"
+                                               id="quantity-@product.Id"
+                                               name="quantity"
+                                               value="1"
+                                               min="1"
+                                               max="999"
+                                               required />
+
+                                        <button type="button"
+                                                aria-label="Увеличи количеството"
+                                                onclick="increaseQuantity(@product.Id)">
+
+                                            +
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="kp-button kp-add">
+
+                                    <i class="bi bi-cart-plus"></i>
+
+                                    Добави в количката
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+
+        <!-- Custom orders -->
+
+        <section class="kp-inquiry">
+
+            <div>
+
+                <h2>
+                    Търсите изделие по индивидуален размер?
+                </h2>
+
+                <p>
+                    Изпратете ни чертеж, размери
+                    или описание на необходимото изделие.
+                </p>
+
+            </div>
+
+            <a asp-controller="Inquiry"
+               asp-action="Create"
+               class="kp-button">
+
+                Изпратете запитване
+
+            </a>
+
+        </section>
+
+    </div>
+
+
+    <!-- Fullscreen gallery -->
+
+    <div id="kmProductLightbox"
+         class="km-product-lightbox"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Галерия на продукта"
+         hidden>
+
+        <button type="button"
+                class="km-lightbox-close"
+                aria-label="Затвори">
+
+            &times;
+
+        </button>
+
+        <button type="button"
+                class="km-lightbox-prev"
+                aria-label="Предишна снимка">
+
+            &#10094;
+
+        </button>
+
+        <img id="kmLightboxImage" alt="" />
+
+        <button type="button"
+                class="km-lightbox-next"
+                aria-label="Следваща снимка">
+
+            &#10095;
+
+        </button>
+
+        <div id="kmLightboxCounter"
+             class="km-lightbox-counter">
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script src="~/js/product-gallery.js"
+            asp-append-version="true">
+    </script>
+
+    <script>
+
+        function increaseQuantity(productId) {
+
+            const input = document.getElementById(
+                "quantity-" + productId
+            );
+
+            const value = parseInt(input.value) || 1;
+
+            input.value = Math.min(999, Math.max(1, value + 1));
+        }
+
+        function decreaseQuantity(productId) {
+
+            const input = document.getElementById(
+                "quantity-" + productId
+            );
+
+            const value = parseInt(input.value) || 1;
+
+            input.value = Math.max(1, Math.min(999, value - 1));
         }
 
     </script>

@@ -1,0 +1,379 @@
+﻿
+/* Customer account pages */
+
+.kaccount-page {
+    --kaccount-accent: #b94b00;
+    --kaccount-accent-dark: #963d00;
+    --kaccount-text: #242424;
+    --kaccount-muted: #666;
+    --kaccount-border: #dedede;
+    background: #f7f7f7;
+    color: var(--kaccount-text);
+    padding: 40px 0 50px;
+    min-height: 70vh;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+
+/* Account card */
+
+.kaccount-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 30px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--kaccount-border);
+    border-radius: 8px;
+}
+
+.kaccount-login {
+    max-width: 440px;
+}
+
+.kaccount-register {
+    max-width: 540px;
+}
+
+
+/* Heading */
+
+.kaccount-heading {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.kaccount-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
+    background: #fff0e5;
+    color: var(--kaccount-accent);
+    border-radius: 50%;
+    font-size: 1.8rem;
+}
+
+.kaccount-page .kaccount-heading h1 {
+    color: var(--kaccount-text);
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    font-weight: 650;
+    line-height: 1.3;
+    text-transform: none;
+    letter-spacing: normal;
+    margin: 0 0 10px;
+}
+
+.kaccount-heading p {
+    color: var(--kaccount-muted);
+    font-size: .9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* Registration grid */
+
+.kaccount-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+}
+
+.kaccount-full {
+    grid-column: 1 / -1;
+}
+
+
+/* Form fields */
+
+.kaccount-field {
+    min-width: 0;
+    margin-bottom: 17px;
+}
+
+.kaccount-page .kaccount-field label {
+    display: block;
+    color: #333;
+    font-size: .88rem;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.kaccount-field label small {
+    color: var(--kaccount-muted);
+    font-size: .78rem;
+    font-weight: 400;
+}
+
+.kaccount-page .kaccount-field input {
+    display: block;
+    width: 100%;
+    height: 44px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    background: #fff;
+    color: var(--kaccount-text);
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: .95rem;
+    transition: border-color .15s;
+}
+
+.kaccount-field input::placeholder {
+    color: #888;
+    opacity: 1;
+}
+
+.kaccount-page .kaccount-field input:focus {
+    border-color: var(--kaccount-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(185, 75, 0, .08);
+}
+
+
+/* Remember me and forgot password */
+
+.kaccount-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 4px 0 22px;
+}
+
+.kaccount-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--kaccount-muted);
+    font-size: .85rem;
+    cursor: pointer;
+}
+
+.kaccount-page .kaccount-checkbox input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--kaccount-accent);
+    cursor: pointer;
+}
+
+.kaccount-page .kaccount-options a {
+    color: var(--kaccount-accent-dark);
+    font-size: .85rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+    .kaccount-page .kaccount-options a:hover {
+        text-decoration: underline;
+    }
+
+
+/* Main buttons */
+
+.kaccount-page .kaccount-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 11px 16px;
+    background: var(--kaccount-accent);
+    color: #fff;
+    border: 1px solid var(--kaccount-accent);
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+    .kaccount-page .kaccount-button:hover {
+        background: var(--kaccount-accent-dark);
+        border-color: var(--kaccount-accent-dark);
+        color: #fff;
+    }
+
+.kaccount-page .kaccount-outline {
+    background: #fff;
+    color: var(--kaccount-accent-dark);
+}
+
+    .kaccount-page .kaccount-outline:hover {
+        background: #fff0e5;
+        color: var(--kaccount-accent-dark);
+    }
+
+
+/* External login */
+
+.kaccount-external {
+    margin-top: 20px;
+}
+
+.kaccount-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    color: var(--kaccount-muted);
+    font-size: .8rem;
+}
+
+    .kaccount-divider::before,
+    .kaccount-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #dedede;
+    }
+
+.kaccount-external form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+/* Privacy */
+
+.kaccount-privacy {
+    color: var(--kaccount-muted);
+    font-size: .78rem;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+
+.kaccount-page .kaccount-privacy a {
+    color: var(--kaccount-accent-dark);
+    text-decoration: underline;
+}
+
+
+/* Bottom section */
+
+.kaccount-bottom {
+    padding-top: 20px;
+    margin-top: 24px;
+    border-top: 1px solid #e5e5e5;
+    text-align: center;
+}
+
+    .kaccount-bottom p {
+        color: var(--kaccount-muted);
+        font-size: .88rem;
+        margin: 0 0 12px;
+    }
+
+
+/* Back to home */
+
+.kaccount-home {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.kaccount-page .kaccount-home a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--kaccount-muted);
+    font-size: .82rem;
+    text-decoration: none;
+}
+
+    .kaccount-page .kaccount-home a:hover {
+        color: var(--kaccount-accent-dark);
+        text-decoration: underline;
+    }
+
+
+/* Validation */
+
+.kaccount-page .field-validation-error {
+    display: block;
+    color: #b42318;
+    font-size: .8rem;
+    margin-top: 6px;
+}
+
+.kaccount-page .field-validation-valid,
+.kaccount-page .validation-summary-valid {
+    display: none;
+}
+
+.kaccount-page .kaccount-field .input-validation-error {
+    background: #fffafa;
+    border-color: #b42318;
+}
+
+.kaccount-page .validation-summary-errors {
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    background: #fff1f1;
+    color: #b42318;
+    border: 1px solid #e8bcbc;
+    border-radius: 5px;
+    font-size: .85rem;
+}
+
+    .kaccount-page .validation-summary-errors ul {
+        padding-left: 18px;
+        margin: 0;
+    }
+
+
+/* Accessibility */
+
+.kaccount-page a:focus-visible,
+.kaccount-page button:focus-visible,
+.kaccount-page input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--kaccount-accent);
+    outline-offset: 3px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 575px) {
+
+    .kaccount-page {
+        padding: 24px 0 30px;
+    }
+
+    .kaccount-card {
+        padding: 22px 18px;
+    }
+
+    .kaccount-heading {
+        margin-bottom: 22px;
+    }
+
+    .kaccount-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .kaccount-options {
+        gap: 10px;
+    }
+
+    .kaccount-icon {
+        width: 56px;
+        height: 56px;
+        font-size: 1.5rem;
+    }
+}
