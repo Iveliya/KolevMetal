@@ -82,9 +82,11 @@
 //    });
 //}
 
+
 using KolevMetal.Data;
 using KolevMetal.Models;
 using KolevMetal.ViewModels.Home;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
@@ -139,12 +141,44 @@ public class HomeController : Controller
 
     public IActionResult Cookies() => View();
 
+    [AllowAnonymous]
+    [IgnoreAntiforgeryToken]
     [ResponseCache(Duration = 0,
         Location = ResponseCacheLocation.None,
         NoStore = true)]
-    public IActionResult Error() => View(new ErrorViewModel
+    public IActionResult StatusCodePage(int code)
     {
-        RequestId = Activity.Current?.Id
-            ?? HttpContext.TraceIdentifier
-    });
+        if (code < 400 || code > 599)
+        {
+            code = 404;
+        }
+
+        Response.StatusCode = code;
+
+        ViewData["StatusCode"] = code;
+
+        return View("Error", new ErrorViewModel
+        {
+            RequestId = Activity.Current?.Id
+                ?? HttpContext.TraceIdentifier
+        });
+    }
+
+    [AllowAnonymous]
+    [IgnoreAntiforgeryToken]
+    [ResponseCache(Duration = 0,
+        Location = ResponseCacheLocation.None,
+        NoStore = true)]
+    public IActionResult Error()
+    {
+        Response.StatusCode = 500;
+
+        ViewData["StatusCode"] = 500;
+
+        return View(new ErrorViewModel
+        {
+            RequestId = Activity.Current?.Id
+                ?? HttpContext.TraceIdentifier
+        });
+    }
 }

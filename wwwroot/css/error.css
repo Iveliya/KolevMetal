@@ -1,0 +1,176 @@
+﻿
+/* =========================================
+   ERROR PAGES
+   ========================================= */
+
+.kerror-body {
+    --ke-accent: #b94b00;
+    --ke-accent-dark: #963d00;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f7f7f7;
+    color: #242424;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+    .kerror-body * {
+        box-sizing: border-box;
+    }
+
+.kerror-header {
+    background: #fff;
+    padding: 22px 5%;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.kerror-brand {
+    color: #242424;
+    font-size: 1.5rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+    .kerror-brand span {
+        color: var(--ke-accent);
+    }
+
+.kerror-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 60px 20px;
+}
+
+.kerror-container {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+}
+
+.kerror-code {
+    color: var(--ke-accent);
+    font-size: clamp(90px, 15vw, 150px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -5px;
+}
+
+.kerror-line {
+    width: 65px;
+    height: 3px;
+    background: var(--ke-accent);
+    margin: 25px auto;
+}
+
+.kerror-container h1 {
+    color: #242424;
+    font-size: 2rem;
+    font-weight: 650;
+    margin: 0 0 16px;
+}
+
+.kerror-description {
+    max-width: 490px;
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0 auto 30px;
+}
+
+.kerror-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.kerror-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 12px 22px;
+    background: var(--ke-accent);
+    color: #fff;
+    border: 1px solid var(--ke-accent);
+    border-radius: 5px;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+}
+
+    .kerror-button:hover {
+        background: var(--ke-accent-dark);
+        border-color: var(--ke-accent-dark);
+        color: #fff;
+    }
+
+.kerror-outline {
+    background: transparent;
+    color: var(--ke-accent);
+}
+
+    .kerror-outline:hover {
+        background: #fff1e5;
+        color: var(--ke-accent-dark);
+    }
+
+.kerror-button:focus-visible,
+.kerror-brand:focus-visible {
+    outline: 2px solid var(--ke-accent);
+    outline-offset: 3px;
+}
+
+.kerror-reference {
+    color: #777;
+    font-size: .75rem;
+    margin-top: 30px;
+    overflow-wrap: anywhere;
+}
+
+    .kerror-reference span {
+        display: block;
+        margin-top: 5px;
+    }
+
+.kerror-footer {
+    background: #fff;
+    border-top: 1px solid #e5e5e5;
+    padding: 20px;
+    color: #777;
+    font-size: .82rem;
+    text-align: center;
+}
+
+@media (max-width: 575px) {
+
+    .kerror-header {
+        padding: 18px 20px;
+    }
+
+    .kerror-page {
+        padding: 40px 18px;
+    }
+
+    .kerror-container h1 {
+        font-size: 1.5rem;
+    }
+
+    .kerror-description {
+        font-size: .9rem;
+    }
+
+    .kerror-actions {
+        flex-direction: column;
+    }
+
+    .kerror-button {
+        width: 100%;
+        max-width: 320px;
+    }
+}

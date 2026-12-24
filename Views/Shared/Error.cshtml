@@ -1,4 +1,4 @@
-﻿@model ErrorViewModel
+﻿@* @model ErrorViewModel
 @{
     ViewData["Title"] = "Error";
 }
@@ -23,3 +23,197 @@
     For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
     and restarting the app.
 </p>
+ *@
+
+
+ 
+@model ErrorViewModel
+
+@{
+    Layout = null;
+
+    var code = ViewData["StatusCode"] is int statusCode
+        ? statusCode
+        : 500;
+
+    var heading = code switch
+    {
+        404 => "Страницата не е намерена",
+        403 => "Достъпът е ограничен",
+        401 => "Необходимо е да влезете в профила си",
+        500 => "Възникна техническа грешка",
+        _ => "Възникна грешка"
+    };
+
+    var description = code switch
+    {
+        404 => "Възможно е страницата да е преместена, изтрита или адресът да е въведен неправилно.",
+
+        403 => "Нямате необходимите права за достъп до тази страница.",
+
+        401 => "Моля, влезте в профила си, за да продължите.",
+
+        500 => "Извиняваме се за неудобството. Моля, опитайте отново по-късно.",
+
+        _ => "Заявката не може да бъде изпълнена. Моля, опитайте отново."
+    };
+
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<!DOCTYPE html>
+
+<html lang="bg">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <meta name="robots" content="noindex" />
+
+    <title>@heading - Колев Метал</title>
+
+    <link rel="icon"
+          type="image/x-icon"
+          href="~/favicon.ico"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/error.css"
+          asp-append-version="true" />
+
+</head>
+
+<body class="kerror-body">
+
+    <header class="kerror-header">
+
+        @if (isAdmin)
+        {
+            <a asp-area="Admin"
+               asp-controller="Dashboard"
+               asp-action="Index"
+               class="kerror-brand">
+
+                Колев <span>Метал</span>
+
+            </a>
+        }
+        else
+        {
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Index"
+               class="kerror-brand">
+
+                Колев <span>Метал</span>
+
+            </a>
+        }
+
+    </header>
+
+    <main class="kerror-page">
+
+        <div class="kerror-container">
+
+            <div class="kerror-code">
+                @code
+            </div>
+
+            <div class="kerror-line"></div>
+
+            <h1>@heading</h1>
+
+            <p class="kerror-description">
+                @description
+            </p>
+
+            <div class="kerror-actions">
+
+                @if (isAdmin)
+                {
+                    <a asp-area="Admin"
+                       asp-controller="Dashboard"
+                       asp-action="Index"
+                       class="kerror-button">
+
+                        Към административния панел
+
+                    </a>
+                }
+                else
+                {
+                    <a asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index"
+                       class="kerror-button">
+
+                        Към началната страница
+
+                    </a>
+
+                    @if (code == 401)
+                    {
+                        <a asp-area="Identity"
+                           asp-page="/Account/Login"
+                           class="kerror-button kerror-outline">
+
+                            Вход в профила
+
+                        </a>
+                    }
+                    else if (code == 404)
+                    {
+                        <a asp-area=""
+                           asp-controller="Product"
+                           asp-action="Index"
+                           class="kerror-button kerror-outline">
+
+                            Разгледайте продуктите
+
+                        </a>
+                    }
+                    else
+                    {
+                        <a asp-area=""
+                           asp-controller="Contact"
+                           asp-action="Index"
+                           class="kerror-button kerror-outline">
+
+                            Свържете се с нас
+
+                        </a>
+                    }
+                }
+
+            </div>
+
+            @if (code >= 500 && Model.ShowRequestId)
+            {
+                <p class="kerror-reference">
+
+                    Номер на заявката:
+
+                    <span>@Model.RequestId</span>
+
+                </p>
+            }
+
+        </div>
+
+    </main>
+
+    <footer class="kerror-footer">
+
+        &copy; @DateTime.Now.Year Колев Метал.
+        Всички права запазени.
+
+    </footer>
+
+</body>
+
+</html>

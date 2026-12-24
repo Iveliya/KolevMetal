@@ -294,94 +294,447 @@
 </body>
 </html> *@
 
+
 @using KolevMetal.Services
 @inject CartService CartService
+
 @{
     var cart = await CartService.GetCartAsync();
     var cartCount = cart.TotalQuantity;
+
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+
+    var pageKey = $"{controller}/{action}";
+
+    var seoTitle = pageKey switch
+    {
+        "Home/Index" => "Лазерно рязане и металообработка в Казанлък",
+        "Home/Services" => "Лазерно рязане, металообработка и прахово боядисване",
+        "Product/Index" => "Метални изделия и продукти",
+        "Gallery/Index" => "Галерия с изработени метални изделия",
+        "Review/Index" => "Отзиви от клиенти",
+        "Home/About" => "За нас – над 20 години опит",
+        "Contact/Index" => "Контакти – Казанлък",
+        "Inquiry/Create" => "Запитване за индивидуална изработка",
+        _ => ViewData["Title"]?.ToString() ?? "Метални изделия"
+    };
+
+    var seoDescription = pageKey switch
+    {
+        "Home/Index" => "Колев Метал ЕООД – лазерно рязане, металообработка, прахово боядисване и метални изделия по поръчка в Казанлък.",
+        
+        "Home/Services" => "Професионално лазерно рязане, обработка на метал и прахово боядисване. Индивидуални решения според вашите изисквания.",
+        
+        "Product/Index" => "Разгледайте металните изделия на Колев Метал. Поръчайте готови продукти или изпратете запитване за индивидуална изработка.",
+        
+        "Gallery/Index" => "Разгледайте реализирани проекти и метални изделия, изработени от Колев Метал.",
+        
+        "Review/Index" => "Мнения и отзиви от клиенти на Колев Метал ЕООД.",
+        
+        "Home/About" => "Колев Метал ЕООД – над 20 години опит в металообработката, качество и индивидуални решения.",
+        
+        "Contact/Index" => "Свържете се с Колев Метал в Казанлък за лазерно рязане, металообработка и прахово боядисване.",
+        
+        "Inquiry/Create" => "Изпратете запитване за метално изделие, лазерно рязане или индивидуален проект.",
+        
+        _ => "Колев Метал ЕООД – метални изделия и професионална металообработка в Казанлък."
+    };
+
+    var isPublicPage = string.IsNullOrEmpty(area) &&
+        (pageKey is
+            "Home/Index" or
+            "Home/Services" or
+            "Home/About" or
+            "Home/Privacy" or
+            "Home/Terms" or
+            "Home/Delivery" or
+            "Home/Returns" or
+            "Home/Cookies" or
+            "Product/Index" or
+            "Gallery/Index" or
+            "Review/Index" or
+            "Contact/Index" or
+            "Inquiry/Create");
+
+    var robots = isPublicPage
+        ? "index, follow"
+        : "noindex, follow";
+
+    var fullTitle = $"{seoTitle} | Колев Метал";
 }
+
 <!DOCTYPE html>
+
 <html lang="bg">
+
 <head>
+
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Колев Метал</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@fullTitle</title>
+
+    <meta name="description"
+          content="@seoDescription" />
+
+    <meta name="robots"
+          content="@robots" />
+
+    <meta name="author"
+          content="Колев Метал ЕООД" />
+
+    <meta name="theme-color"
+          content="#ffffff" />
+
+    <!-- Open Graph -->
+
+    <meta property="og:type"
+          content="website" />
+
+    <meta property="og:site_name"
+          content="Колев Метал" />
+
+    <meta property="og:title"
+          content="@fullTitle" />
+
+    <meta property="og:description"
+          content="@seoDescription" />
+
+    <meta property="og:locale"
+          content="bg_BG" />
+
+    <!-- Favicon -->
+
+    <link rel="icon"
+          type="image/x-icon"
+          href="~/favicon.ico"
+          asp-append-version="true" />
+
     <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/KolevMetal.styles.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/public-light.css" asp-append-version="true" />
+
+    <!-- Styles -->
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/KolevMetal.styles.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/public-light.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/footer.css"
+          asp-append-version="true" />
+
 </head>
+
 <body class="km-public">
+
     <header class="km-public-header">
-        <nav class="navbar navbar-expand-xl navbar-light" aria-label="Основна навигация">
+
+        <nav class="navbar navbar-expand-xl navbar-light"
+             aria-label="Основна навигация">
+
             <div class="container-fluid km-public-container">
-                <a class="km-public-brand" asp-area="" asp-controller="Home" asp-action="Index">Колев <span>Метал</span></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Отвори менюто">
+
+                <a class="km-public-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    Колев <span>Метал</span>
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Отвори менюто">
+
                     <span class="navbar-toggler-icon"></span>
+
                 </button>
-                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <div class="collapse navbar-collapse"
+                     id="mainNavbar">
+
                     <ul class="navbar-nav km-public-links mx-xl-auto">
-                        <li class="nav-item"><a class="nav-link @(controller == "Home" && action == "Index" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index">Начало</a></li>
-                        <li class="nav-item"><a class="nav-link @(controller == "Product" ? "active" : "")" asp-area="" asp-controller="Product" asp-action="Index">Продукти</a></li>
-                        <li class="nav-item"><a class="nav-link @(controller == "Home" && action == "Services" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Services">Услуги</a></li>
-                        <li class="nav-item"><a class="nav-link @(controller == "Gallery" ? "active" : "")" asp-area="" asp-controller="Gallery" asp-action="Index">Галерия</a></li>
-                        <li class="nav-item"><a class="nav-link @(controller == "Review" ? "active" : "")" asp-area="" asp-controller="Review" asp-action="Index">Отзиви</a></li>
-                        <li class="nav-item"><a class="nav-link @(controller == "Home" && action == "About" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="About">За нас</a></li>
-                        <li class="nav-item"><a class="nav-link @(controller == "Contact" ? "active" : "")" asp-area="" asp-controller="Contact" asp-action="Index">Контакти</a></li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Home" && action == "Index" ? "active" : "")"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Начало
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Product" ? "active" : "")"
+                               asp-area=""
+                               asp-controller="Product"
+                               asp-action="Index">
+                                Продукти
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Home" && action == "Services" ? "active" : "")"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="Services">
+                                Услуги
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Gallery" ? "active" : "")"
+                               asp-area=""
+                               asp-controller="Gallery"
+                               asp-action="Index">
+                                Галерия
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Review" ? "active" : "")"
+                               asp-area=""
+                               asp-controller="Review"
+                               asp-action="Index">
+                                Отзиви
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Home" && action == "About" ? "active" : "")"
+                               asp-area=""
+                               asp-controller="Home"
+                               asp-action="About">
+                                За нас
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link @(controller == "Contact" ? "active" : "")"
+                               asp-area=""
+                               asp-controller="Contact"
+                               asp-action="Index">
+                                Контакти
+                            </a>
+                        </li>
+
                     </ul>
+
                     <div class="km-public-actions">
-                        <a class="km-public-primary" asp-area="" asp-controller="Inquiry" asp-action="Create">Запитване</a>
-                        <a class="km-public-cart" asp-area="" asp-controller="Cart" asp-action="Index" aria-label="Количка: @cartCount изделия" title="Количка">
-                            <i class="bi bi-cart3" aria-hidden="true"></i><span>Количка</span>
+
+                        <a class="km-public-primary"
+                           asp-area=""
+                           asp-controller="Inquiry"
+                           asp-action="Create">
+
+                            Запитване
+
+                        </a>
+
+                        <a class="km-public-cart"
+                           asp-area=""
+                           asp-controller="Cart"
+                           asp-action="Index"
+                           aria-label="Количка: @cartCount изделия"
+                           title="Количка">
+
+                            <i class="bi bi-cart3"
+                               aria-hidden="true"></i>
+
+                            <span>Количка</span>
+
                             @if (cartCount > 0)
                             {
-                                <span class="km-public-count">@cartCount</span>
+                                <span class="km-public-count">
+                                    @cartCount
+                                </span>
                             }
+
                         </a>
+
                         <partial name="_LoginPartial" />
+
                     </div>
+
                 </div>
+
             </div>
+
         </nav>
+
     </header>
+
     <main role="main" class="km-public-main">
+
         @RenderBody()
+
     </main>
-    <footer class="km-public-footer">
+
+    <footer class="km-public-footer km-final-footer">
+
         <div class="container">
-            <div class="row gy-4">
-                <div class="col-md-5">
-                    <a class="km-public-brand" asp-area="" asp-controller="Home" asp-action="Index">Колев <span>Метал</span></a>
-                    <p class="mt-3 mb-1">Метални изделия и металообработка.</p>
-                    <p>Казанлък, България</p>
+
+            <div class="kf-grid">
+
+                <div class="kf-company">
+
+                    <a class="km-public-brand"
+                       asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index">
+
+                        Колев <span>Метал</span>
+
+                    </a>
+
+                    <p class="mt-3">
+                        Метални изделия и професионална
+                        металообработка.
+                    </p>
+
+                    <p>КОЛЕВ МЕТАЛ ЕООД</p>
+
+                    <p>ЕИК: 201934170</p>
+
+                    <p>ДДС: BG201934170</p>
+
                 </div>
-                <div class="col-6 col-md-3">
-                    <h2>Продукти и услуги</h2>
-                    <a asp-area="" asp-controller="Product" asp-action="Index">Продукти</a>
-                    <a asp-area="" asp-controller="Home" asp-action="Services">Услуги</a>
-                    <a asp-area="" asp-controller="Gallery" asp-action="Index">Галерия</a>
+
+                <div>
+
+                    <h2>Навигация</h2>
+
+                    <a asp-area="" asp-controller="Product" asp-action="Index">
+                        Продукти
+                    </a>
+
+                    <a asp-area="" asp-controller="Home" asp-action="Services">
+                        Услуги
+                    </a>
+
+                    <a asp-area="" asp-controller="Gallery" asp-action="Index">
+                        Галерия
+                    </a>
+
+                    <a asp-area="" asp-controller="Home" asp-action="About">
+                        За нас
+                    </a>
+
+                    <a asp-area="" asp-controller="Review" asp-action="Index">
+                        Отзиви
+                    </a>
+
+                    <a asp-area="" asp-controller="Inquiry" asp-action="Create">
+                        Изпрати запитване
+                    </a>
+
                 </div>
-                <div class="col-6 col-md-4">
-                    <h2>Връзка с нас</h2>
-                    <a asp-area="" asp-controller="Inquiry" asp-action="Create">Изпрати запитване</a>
-                    <a asp-area="" asp-controller="Contact" asp-action="Index">Контакти</a>
-                    <a asp-area="" asp-controller="Review" asp-action="Index">Отзиви</a>
-                    <a asp-area="" asp-controller="Home" asp-action="About">За нас</a>
+
+                <div>
+
+                    <h2>Полезна информация</h2>
+
+                    <a asp-area="" asp-controller="Home" asp-action="Terms">
+                        Общи условия
+                    </a>
+
+                    <a asp-area="" asp-controller="Home" asp-action="Privacy">
+                        Политика за поверителност
+                    </a>
+
+                    <a asp-area="" asp-controller="Home" asp-action="Delivery">
+                        Доставка и плащане
+                    </a>
+
+                    <a asp-area="" asp-controller="Home" asp-action="Returns">
+                        Връщане и рекламации
+                    </a>
+
+                    <a asp-area="" asp-controller="Home" asp-action="Cookies">
+                        Политика за бисквитки
+                    </a>
+
                 </div>
+
+                <div class="kf-contacts">
+
+                    <h2>Контакти</h2>
+
+                    <p>
+                        <i class="bi bi-geo-alt"></i>
+                        гр. Казанлък,
+                        ул. „Цар Освободител“ № 27
+                    </p>
+
+                    <a href="tel:+359898681085">
+                        <i class="bi bi-telephone"></i>
+                        0898 681 085
+                    </a>
+
+                    <a href="mailto:nnn_kolev@abv.bg">
+                        <i class="bi bi-envelope"></i>
+                        nnn_kolev@abv.bg
+                    </a>
+
+                    <p>
+                        <i class="bi bi-clock"></i>
+                        Понеделник – Петък
+                        <br />
+                        08:00 – 20:00
+                    </p>
+
+                </div>
+
             </div>
-            <div class="km-public-footer-bottom">
-                <span>© @DateTime.Now.Year Колев Метал</span>
-                <a asp-area="" asp-controller="Home" asp-action="Privacy">Политика за поверителност</a>
+
+            <div class="kf-bottom">
+
+                <span>
+                    © @DateTime.Now.Year Колев Метал ЕООД
+                </span>
+
+                <span>
+                    Всички права запазени.
+                </span>
+
             </div>
+
         </div>
+
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script src="~/js/site.js"
+            asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
+
 </html>
+

@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /Admin/
+Disallow: /Identity/
+Disallow: /Cart/
+Disallow: /Order/
+Disallow: /Inquiry/MyInquiries
+Disallow: /Inquiry/Details
+Disallow: /Inquiry/DownloadFile
+Disallow: /Inquiry/Success

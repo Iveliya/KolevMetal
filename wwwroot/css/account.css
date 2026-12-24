@@ -377,3 +377,225 @@
         font-size: 1.5rem;
     }
 }
+
+/* =========================================
+   PASSWORD RECOVERY
+   ========================================= */
+
+.kpassword-page {
+    --kpassword-accent: #b94b00;
+    --kpassword-dark: #963d00;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 65vh;
+    padding: 45px 16px;
+    background: #f7f7f7;
+    color: #242424;
+}
+
+    .kpassword-page .kpassword-card {
+        width: 100%;
+        max-width: 440px;
+        background: #fff;
+        border: 1px solid #dedede;
+        border-radius: 8px;
+        padding: 32px;
+        box-shadow: 0 3px 15px rgba(0, 0, 0, .04);
+    }
+
+    .kpassword-page .kpassword-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        background: #fff1e5;
+        color: var(--kpassword-accent);
+        font-size: 1.65rem;
+    }
+
+    .kpassword-page .kpassword-success-icon {
+        background: #e8f5ec;
+        color: #278348;
+        width: 68px;
+        height: 68px;
+        font-size: 2rem;
+    }
+
+    .kpassword-page h1 {
+        color: #242424;
+        font-family: inherit;
+        font-size: 1.65rem;
+        font-weight: 650;
+        text-align: center;
+        text-transform: none;
+        letter-spacing: normal;
+        margin: 0 0 12px;
+    }
+
+    .kpassword-page .kpassword-description {
+        color: #666;
+        font-size: .92rem;
+        line-height: 1.7;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .kpassword-page .kpassword-field {
+        margin-bottom: 18px;
+    }
+
+        .kpassword-page .kpassword-field label {
+            display: block;
+            color: #333;
+            font-size: .9rem;
+            font-weight: 550;
+            margin-bottom: 7px;
+        }
+
+        .kpassword-page .kpassword-field input {
+            display: block;
+            width: 100%;
+            height: 44px;
+            padding: 10px 12px;
+            background: #fff;
+            color: #242424;
+            border: 1px solid #d5d5d5;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: .92rem;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+            .kpassword-page .kpassword-field input::placeholder {
+                color: #999;
+            }
+
+            .kpassword-page .kpassword-field input:focus {
+                outline: none;
+                border-color: var(--kpassword-accent);
+                box-shadow: 0 0 0 3px rgba(185, 75, 0, .1);
+            }
+
+    .kpassword-page .kpassword-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 44px;
+        padding: 12px 18px;
+        background: var(--kpassword-accent);
+        color: #fff;
+        border: 1px solid var(--kpassword-accent);
+        border-radius: 5px;
+        font-family: inherit;
+        font-size: .92rem;
+        font-weight: 600;
+        text-decoration: none;
+        text-transform: none;
+        letter-spacing: normal;
+        cursor: pointer;
+        transition: background .2s;
+    }
+
+        .kpassword-page .kpassword-button:hover {
+            background: var(--kpassword-dark);
+            border-color: var(--kpassword-dark);
+            color: #fff;
+        }
+
+    .kpassword-page .kpassword-back {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        margin-top: 20px;
+        color: #666;
+        font-size: .88rem;
+        text-decoration: none;
+    }
+
+        .kpassword-page .kpassword-back:hover {
+            color: var(--kpassword-accent);
+        }
+
+    .kpassword-page .kpassword-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: #f5f5f5;
+        border: 1px solid #e8e8e8;
+        border-radius: 5px;
+        padding: 12px;
+        margin: 18px 0;
+    }
+
+        .kpassword-page .kpassword-info i {
+            color: var(--kpassword-accent);
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+
+        .kpassword-page .kpassword-info p {
+            color: #666;
+            font-size: .83rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+    .kpassword-page .text-danger {
+        display: block;
+        font-size: .82rem;
+        margin-top: 5px;
+    }
+
+    .kpassword-page .validation-summary-errors {
+        background: #fff1f1;
+        border: 1px solid #f1c5c5;
+        border-radius: 5px;
+        padding: 12px;
+        margin-bottom: 18px;
+    }
+
+        .kpassword-page .validation-summary-errors ul {
+            padding-left: 18px;
+            margin: 0;
+        }
+
+    .kpassword-page .validation-summary-valid,
+    .kpassword-page .field-validation-valid {
+        display: none;
+    }
+
+    .kpassword-page .input-validation-error {
+        border-color: #dc3545 !important;
+    }
+
+    .kpassword-page a:focus-visible,
+    .kpassword-page button:focus-visible {
+        outline: 2px solid var(--kpassword-accent);
+        outline-offset: 3px;
+    }
+
+@media (max-width: 575px) {
+
+    .kpassword-page {
+        padding: 28px 14px;
+    }
+
+        .kpassword-page .kpassword-card {
+            padding: 24px 20px;
+        }
+
+        .kpassword-page h1 {
+            font-size: 1.4rem;
+        }
+
+        .kpassword-page .kpassword-description {
+            font-size: .88rem;
+        }
+}
